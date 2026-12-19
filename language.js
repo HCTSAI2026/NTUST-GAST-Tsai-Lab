@@ -224,7 +224,24 @@
     return output;
   }
 
+  // Keep the full source node intact for the next language switch.
+  const protectedNames = new Map();
+  function protectName(node) {
+    const match = /Hsieh-Chih Tsai(?: 蔡協致)?|蔡協致/.exec(node.data);
+    if (!match) return;
+    const wrapper = document.createElement('span');
+    const name = document.createElement('span');
+    name.translate = false;
+    name.className = 'notranslate';
+    name.textContent = match[0] === 'Hsieh-Chih Tsai' ? 'Hsieh-Chih Tsai (蔡協致)' : match[0];
+    wrapper.append(node.data.slice(0, match.index), name, node.data.slice(match.index + match[0].length));
+    node.replaceWith(wrapper);
+    protectedNames.set(wrapper, node);
+  }
+
   function applyLanguage(lang) {
+    for (const [wrapper, node] of protectedNames) wrapper.replaceWith(node);
+    protectedNames.clear();
     const isZh = lang === 'zh';
     document.documentElement.lang = isZh ? 'zh-Hant' : 'en';
     document.title = isZh ? (titleZh[originalTitle] || originalTitle) : (titleEn[originalTitle] || originalTitle);
@@ -238,10 +255,14 @@
       if (!originalText.has(node)) originalText.set(node, node.nodeValue);
       const source = originalText.get(node);
       node.nodeValue = isZh ? zhText(source) : source;
+      if (!node.parentElement.closest('.brand h1')) protectName(node);
     }
 
     const brandTitle = document.querySelector('.brand h1');
-    if (brandTitle) brandTitle.textContent = isZh ? LAB_TITLE_ZH : LAB_TITLE_EN;
+    if (brandTitle) {
+      brandTitle.textContent = isZh ? LAB_TITLE_ZH : LAB_TITLE_EN;
+      protectName(brandTitle.firstChild);
+    }
 
     const yearNav = document.querySelector('.year-nav');
     if (yearNav) yearNav.setAttribute('aria-label', isZh ? '出版年度' : 'Publication years');
