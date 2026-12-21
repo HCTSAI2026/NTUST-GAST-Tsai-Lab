@@ -51,7 +51,7 @@ function topology(x,y,r,cols,rows,disordered=false,stack=1){
  return G(x,y,a)
 }
 const isHome=key.startsWith('home'), isFunction=key==='home-function';
-const mechanismAsset = name => resource.startsWith('data:image/')?resource:(isHome?'./research/mechanisms/':'./mechanisms/')+name+'.webp?v=20';
+const mechanismAsset = name => resource.startsWith('data:image/')?resource:(isHome?'./research/mechanisms/':'./mechanisms/')+name+'.webp?v='+(name==='membrane'?21:20);
 const renderImage=(x,y,w,h,src,attr='')=>`<image x="${x}" y="${y}" width="${w}" height="${h}" xlink:href="${src}" preserveAspectRatio="none" ${attr}/>`;
 const editorialTitle=(s,ref)=>text(18,29,s,21,navy,'start',650,ser)+R(622,29,ref,12,muted,500)+line(18,41,622,41,'#e0e7eb',1);
 function mic(x,y,r,kind='n',payload=false,phase=0){
@@ -146,24 +146,54 @@ if(d===4&&b){
  })
  art+=arrow(328,347,166,347,deep)+L(343,352,f('越負，堆疊越穩定','More negative = more stable'),18,deep)
 }
+// The charge belongs to the whole ion. Keep it in the same moving group.
+function mobileAcids(){
+ const violet='#63428c',water='#356684';
+ defs+=gradient('oxygen',['#ffdbcf','#d95349','#9f3137'])+gradient('sulfur',['#fff4b5','#efbe37','#a26a0b'])
+      +gradient('nitrogen',['#bddaff','#357ccb','#153970'])+gradient('hydrogen',['#fff','#fbfdff','#d7e4ee']);
+ defs+='<linearGradient id="'+key+'electrolyte" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e1f3fc"/><stop offset=".77" stop-color="#ecf8ff" stop-opacity=".75"/><stop offset="1" stop-color="#ecf8ff" stop-opacity="0"/></linearGradient>';
+ const atom=(x,y,r,id)=>dot(x,y,r,url(id),id==='hydrogen'?'#8099ac':'#ffffff',.42);
+ function anion(bisulfate){
+  // Projected tetrahedral HSO4- with one O-H, or trigonal planar NO3-.
+  const O=bisulfate?[[-6,-9],[10,-3],[-10,4],[4,9]]:[[0,-10],[-8.66,5],[8.66,5]];
+  const bond=(a,b,c,d)=>line(a,b,c,d,'#f7fcff',3.1)+line(a,b,c,d,'#6d8297',1.75);
+  let model=O.map(([x,y])=>bond(0,0,x,y)).join('');
+  if(bisulfate)model+=bond(-10,4,-15.2,9)+atom(-15.2,9,2.7,'hydrogen');
+  model+=atom(0,0,bisulfate?5.8:5.3,bisulfate?'sulfur':'nitrogen');
+  model+=O.map(([x,y])=>atom(x,y,4.35,'oxygen')).join('');
+  return model+dot(13,-12.3,6.4,violet,light,1.05)+path('M9.8 -12.3 H16.2',light,1.85);
+ }
+ let v=T(119,62,f('小分子酸摻雜','Mobile acid dopants'),16,violet,650)
+      +T(119,81,f('H₂SO₄ 或 HNO₃','H₂SO₄ or HNO₃'),13.5,navy,600);
+ const surface='M24 91 Q47 87 72 91 T119 91 T166 91 T214 91';
+ v+=path(surface+' V167 H24 Z','none',0,url('electrolyte'))+path(surface,'#a4cedf',.9);
+ v+=T(119,104,f('電解液','Electrolyte'),11.5,water,550);
+ for(const [x,bisulfate,delay] of [[70,true,-2.75],[166,false,-.95]]){
+  const model=anion(bisulfate),formula=bisulfate?'HSO₄⁻':'NO₃⁻';
+  // Keep the shaft and the tip on one axis, from inside the PBI into the liquid.
+  const up='M-1.9 197 V155 H-6.5 L0 143 L6.5 155 H1.9 V197 Z';
+  v+=G(x,0,path(up,light,2.4,light)+path(up,'none',0,violet));
+  v+=G(x,216,model,'',1.13);
+  v+=G(x,126,mov('anion-release',model,delay));
+  v+=T(x,256,formula,17.5,violet,700).replace('<text ','<text paint-order="stroke" stroke="white" stroke-width="3.3" stroke-linejoin="round" ');
+ }
+ return '<g class="acid-release">'+v+T(119,299,f('陰離子由膜內溶出至電解液','Anion leaching into electrolyte'),12,violet,600)+'</g>';
+}
 if(d===5&&!b){
  const blue='#334e77',teal='#3f7775',gold='#9b753f',slate='#6d8192';
  art+=editorialTitle(isFunction?f('穿越複合膜的質子傳輸','Proton transport through composite membranes'):f('固定酸性位點與質子傳輸','Acid-site immobilization and proton transport'),'Scheme 2')
  const src=mechanismAsset('membrane');
  art+=renderImage(12,75,616,237,src);
- art+=T(109,62,f('游離小分子添加劑','Mobile additive'),16,gold,600)
+ art+=mobileAcids()
  art+=T(318,62,'PBI / sCOF',17,blue,650)+T(525,62,'PBI / sCOP',17,teal,650)
  // Three separated periodic layers; the proton guide runs through their aligned pore centres, normal to the sheets.
  art+=topology(318,79,10.3,7,2,false,3)
- art+=G(525,106,topology(0,0,9.7,6,3,true),'',.93)
+ art+=G(525,101,topology(0,0,9.7,6,3,true),'',.86)
  const hcol='#007d8a',phalo='#e7ffff';
  art+=path('M318 70 V127',phalo,5.5)+path('M318 70 V127',hcol,2.2,'none','stroke-dasharray="4 3"')+G(318,127,path('M-4 -6 L0 0 4 -6',hcol,1.8))
  art+=mov('pore-inset',dot(318,71,3.5,hcol,'#fff',1),-.2)
  art+=T(318,140,f('孔道對齊｜垂直穿層','Aligned pores · through layers'),11,blue,650)
  art+=T(525,140,f('無序交聯｜曲折孔隙','Disordered, tortuous network'),11,teal,650)
- art+=L(24,101,f('游離酸性分子','Mobile acidic molecules'),12,gold)+L(24,116,f('可隨電解液流失','May leach into electrolyte'),11,muted)
- art+=path('M137 150 Q151 126 159 112',gold,1.4,'none','stroke-dasharray="3 4"')+G(159,112,path('M-4 5 L0 0 3 6',gold,1.4))
- art+=mov('premium-leach',dot(137,150,4.1,'#c8a66a','#fff',.7),-.4);
  // Gold markers in the rendered frameworks are qualitative fixed acid positions, labels are SVG.
  art+=path('M351 192 L377 159 H406',gold,1.3,'none')+dot(351,192,3,'#fff',gold,1.5)+R(405,156,'–SO₃H',13,gold,650);
  art+=path('M532 208 L560 163 H608',gold,1.3,'none')+dot(532,208,3,'#fff',gold,1.5)+R(608,159,'–SO₃H',13,gold,650)
@@ -171,19 +201,19 @@ if(d===5&&!b){
  // to the plane of the sheets. The COP guide bends through the disordered network; no rate comparison implied.
  const route1='M318 163 L318 271',route2='M505 163 L519 185 L496 206 L521 230 L510 249 L521 271';
  for(const [dpath,x,y,dx,dy] of [[route1,318,163,318,271],[route2,505,163,521,271]]){
-  art+=path(dpath,'#103c59',6.3,'none','opacity=".72"')+path(dpath,'#e2ffff',2.6,'none','stroke-dasharray="5 3" stroke-linecap="round"')
+  art+=path(dpath,'#103c59',6.3,'none','opacity=".72"')+path(dpath,'#e2ffff',2.6,'none','stroke-dasharray="5 3"')
   art+=G(dx,dy,path('M-5 -7 L0 0 5 -7','#dfffff',2.6))
   const particle=dot(x,y,8.4,'#0d6879','#d4ffff',1.2)+dot(x,y,12.2,'none','#d4ffff',1.3,'opacity=".66"')+T(x,y+3.2,'H⁺',8.8,'#fff',700);
   art+=mov(x===318?'pore-through':'cop-through',particle,-.35)
   art+=mov(x===318?'pore-through':'cop-through',particle,-1.70)
  }
  art+=T(286,228,'H⁺',13,'#fff',700)+T(548,237,'H⁺',13,'#fff',700)
- art+=T(109,299,f('游離添加劑：流失風險','Mobile additive: leaching risk'),12,gold,550)
  art+=T(318,299,f('孔道方向・H⁺ 穿層','H⁺ through aligned pores'),12,blue,550)
  art+=T(525,299,f('無序孔隙・H⁺ 傳遞','H⁺ through irregular pores'),12,teal,550)
  art+=line(18,316,622,316,'#e1e7ea')
- art+=dot(24,335,4,gold)+L(34,339,f('骨架固定磺酸基','Tethered sulfonic acid'),12,muted)
- art+=line(257,335,279,335,'#5f98a3',1.6,'stroke-dasharray="3 3"')+L(286,339,f('H⁺ 穿膜路徑','H⁺ transport path'),12,muted)
+ art+=dot(24,335,5.8,'#63428c')+path('M21 335 H27',light,1.6)+L(35,339,f('游離陰離子','Mobile anion'),12,muted)
+ art+=dot(149,335,4,gold)+L(159,339,f('骨架固定磺酸基','Tethered sulfonic acid'),12,muted)
+ art+=line(312,335,334,335,'#5f98a3',1.6,'stroke-dasharray="3 3"')+L(342,339,f('H⁺ 穿膜路徑','H⁺ transport path'),12,muted)
  art+=R(622,339,f('結構示意・非等比例','Conceptual · not to scale'),11,slate)
  art+=L(18,358,f('路徑為機制示意，非原子模型；動效不表示傳輸速率。','Conceptual trajectories, not atomistic models or relative transport rates.'),11,muted)
 }
@@ -299,11 +329,53 @@ if(d===8&&!b){
  art+=L(18,360,f('虛線為親和作用，鏈長及接枝數量為示意；非原子結構式。','Dashed lines show affinity; chain lengths and grafting density are schematic.'),10,muted)
 }
 if(d===8&&b){
- art+=a1(f('檢體  /  混合臨床血漿','Pooled clinical plasma'))+R(619,36,'0.5 mL',21,muted)
- art+=T(320,97,'mPEG/Hep-GMs   vs.   Hep-GMs',24,navy)
- let r=[[f('粒子／蛋白質比','Particle-to-protein ratio'),f('較高','Higher')],[f('ExoCarta 相關蛋白占比','ExoCarta protein fraction'),f('較高','Higher')],[f('高豐度血漿蛋白訊號','Abundant plasma proteins'),f('較低','Lower')]]
- art+=r.map(([label,k],i)=>{let y=149+56*i,col=i===2?amber:aqua;return line(23,y-36,617,y-36)+L(28,y,label,22,navy,550)+R(570,y,k,22,col,600)+arrow(595,i===2?y-21:y+2,595,i===2?y+2:y-21,col)}).join('')
- art+=line(23,281,617,281)+T(320,314,f('背景蛋白包括白蛋白、免疫球蛋白、','Albumin, immunoglobulins, transferrin'),20,muted,450)+T(320,343,f('轉鐵蛋白和載脂蛋白 A1','and apolipoprotein A1'),20,muted,450)
+ // Qualitative illustrations only. The arrows below refer to the mPEG group.
+ const sea='#006f71',blue='#275879',rim='#98bbce';
+ defs+=gradient('db',['#badce7','#f9feff','#bfdeec'],true);
+ art+=T(320,25,f('ExoCarta 是什麼？','What is ExoCarta?'),22,navy,700);
+ art+=T(320,46,f('這個資料庫收錄研究人員在小型細胞外囊泡中發現的蛋白質、RNA 和脂質。','A database of proteins, RNA and lipids reported in small extracellular vesicles.'),14.2,ink,480);
+ // A plasma tube, a spectrum and the proteins identified in the sample.
+ let sample=path('M-43 -21 V17 A10 10 0 0 0 -23 17 V-21Z',blue,1.8,'#e4f1f8');
+ sample+=path('M-40 -7 Q-34 -4 -26 -7 V17 A7 7 0 0 1 -40 17Z','none',0,'#edb55c');
+ sample+=rect(-46,-28,26,10,blue,2)+line(-38,-15,-38,15,light,1.8);
+ sample+=rect(-14,-18,57,42,'#f2f8fc',4,'stroke="'+rim+'" stroke-width="1.4"');
+ sample+=line(-9,16,38,16,blue,1.2)+[6,15,8,25,4,12,19,7,10].map((h,i)=>line(-6+5*i,15,-6+5*i,15-h,i%3?blue:sea,2.4)).join('');
+ art+=G(106,91,sample);
+ // The bilayer and the cylinder represent an EV and the reference database.
+ let db='';
+ for(let y of [6,-7,-20]){
+  db+=path('M-10 '+y+' v11 a26 8 0 0 0 52 0 v-11Z',blue,1.4,url('db'));
+  db+=ellipse(16,y,26,8,'#e2f5fa',blue,1.45)+dot(33,y+8,1.35,sea);
+ }
+ db+=EV(-18,5,24);
+ art+=G(320,91,db);
+ // A matching record rather than a numeric pie: no fabricated shares.
+ let hits=rect(-35,-26,50,52,'#eff7fa',4,'stroke="'+blue+'" stroke-width="1.6"');
+ for(let j=0;j<3;j++){
+  const yy=-14+14*j;
+  hits+=dot(-26,yy,2.7,j===1?sea:rim)+line(-20,yy,6,yy,j===1?sea:rim,2.7);
+ }
+ hits+=path('M27 12 L41 26',blue,6)+dot(15,0,18,light,navy,2.8)+dot(15,0,14.7,'#dcf5ed');
+ hits+=mov('exo-match',path('M6 0 L12 6 24 -7',sea,3.6));
+ art+=G(534,91,hits);
+ for(const x of [211,429]){
+  art+=path('M'+(x-34)+' 91 h66','#9eb9c8',1.9)+path('M'+(x+24)+' 85 l9 6 -9 6',blue,2.2);
+  art+=G(x,91,mov('exo-lookup',dot(0,0,3.3,sea,light,.8),x===211?0:-2.6));
+ }
+ art+=T(106,142,f('分析血漿樣本','Identify proteins'),15,navy,650)+T(106,160,f('用質譜鑑定蛋白質','by mass spectrometry'),12.5,muted,450);
+ art+=T(320,142,f('比對 ExoCarta','Look up each protein'),15,navy,650)+T(320,160,f('找出資料庫收錄的蛋白質','in ExoCarta'),12.5,muted,450);
+ art+=T(534,142,f('計算訊號占比','Calculate the share'),15,sea,650)+T(534,160,f('這些蛋白占多少質譜訊號？','linked to listed proteins'),12.5,muted,450);
+ art+=rect(16,177,608,38,'#eaf3f8',3)+L(26,202,'mPEG/Hep-GMs vs. Hep-GMs',18,navy,650)
+     +R(611,201,f('混合臨床血漿  0.5 mL','Pooled clinical plasma · 0.5 mL'),13.5,muted,500);
+ const rows=[f('粒子／蛋白質比','Particle-to-protein ratio'),f('ExoCarta 收錄蛋白的訊號占比（PSM%）','Share linked to ExoCarta proteins (PSM%)'),f('高豐度血漿蛋白的訊號','Abundant plasma protein signals')];
+ rows.forEach((label,i)=>{
+  const y=240+37*i,up=i!==2,col=up?sea:amber;
+  if(i===1)art+=rect(16,y-25,608,36,'#e8f7f4')+rect(16,y-25,3,36,sea);
+  art+=L(27,y,label,16.7,i===1?sea:navy,i===1?650:520)+R(578,y,up?f('較高','Higher'):f('較低','Lower'),16.6,col,650);
+  art+=G(600,y-6,path('M0 9 V-9 M-5.5 -3 L0 -10 L5.5 -3',col,2.4),'',1,up?0:180);
+ });
+ art+=line(18,328,622,328,'#d6e3eb',1);
+ art+=T(320,350,f('常見背景蛋白包括白蛋白、免疫球蛋白、轉鐵蛋白和載脂蛋白 A1。','Examples include albumin, immunoglobulins, transferrin and apolipoprotein A1.'),13,muted,450);
 }
 return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 368" width="640" height="368" focusable="false" aria-hidden="true"><defs>${defs}</defs>${rect(0,0,640,368,light)}${art}</svg>`
 }

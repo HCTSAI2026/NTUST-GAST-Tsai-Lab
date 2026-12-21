@@ -324,8 +324,8 @@ const studies = [
    [
     "酸基固定，質子仍能傳遞",
     "Fixed sites, mobile protons",
-    "游離小分子添加劑可能隨電解液流失。固定在 sCOF 或 sCOP 骨架上的磺酸基仍留在填料上；PBI 的苯並咪唑位點與水合氫鍵網絡有助於質子傳遞。圖為材料尺度示意，並非化學結構式。",
-    "Mobile additives may leach. Sulfonic acid sites tethered to sCOF or sCOP remain on the filler; hydrated hydrogen-bond networks and PBI benzimidazole sites support proton transport. This is a conceptual diagram, not a structural formula."
+    "左圖以硫酸或硝酸為例，紫色箭頭表示硫酸氫根（HSO₄⁻）或硝酸根（NO₃⁻）可能從膜內溶出，進入電解液。中、右圖的金色磺酸基（–SO₃H）固定在 sCOF 或 sCOP 骨架上，仍能參與質子傳遞。",
+    "The left panel illustrates possible leaching with sulfuric or nitric acid as examples. Purple arrows show hydrogen sulfate (HSO₄⁻) or nitrate (NO₃⁻) leaving the membrane for the electrolyte. The gold sulfonic acid groups (–SO₃H) remain attached to sCOF or sCOP and support proton transport."
    ],
    [
     "兩種複合膜皆優於純 PBI",
@@ -536,10 +536,10 @@ const studies = [
     "Heparin saccharide chains and mPEG2000 are independently attached to gelatin. Dashed lines indicate noncovalent affinity for EV surface proteins; free methoxy termini (–OCH₃) and hydration/steric barriers reduce nonspecific plasma protein adsorption. Chain lengths, counts and grafting positions are schematic."
    ],
    [
-    "混合臨床血漿的分析結果",
-    "Pooled clinical plasma",
-    "蛋白質體分析可辨認哪些蛋白隨囊泡一起富集。這項探索性比較評估檢體前處理的選擇性，未測定臨床診斷準確率。",
-    "Proteomics identifies proteins co-enriched with EVs. This exploratory comparison addresses sample preparation, not diagnostic accuracy."
+    "血漿蛋白質與 ExoCarta 比對結果",
+    "Plasma proteins and ExoCarta matches",
+    "ExoCarta 收錄過去研究在小型細胞外囊泡中發現的蛋白質、RNA 和脂質。這裡比對的是蛋白質。加上 mPEG 後，對應到資料庫所列蛋白質的胜肽與質譜圖配對占比（PSM%）較高，背景蛋白訊號較低。這個占比反映樣本的相對蛋白組成，不能直接換算成囊泡純度。",
+    "ExoCarta catalogs proteins, RNA and lipids reported in small extracellular vesicles. Here we compare proteins. With mPEG, a larger share of peptide–spectrum matches (PSM%) mapped to proteins listed in ExoCarta, while plasma background signals fell. This describes relative protein composition and does not measure vesicle purity."
    ]
   ],
   "journal": "Int. J. Biol. Macromol.",

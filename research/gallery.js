@@ -39,6 +39,12 @@ by('switch').onclick=()=>{pins=!pins;setPins()}
 by('play').onclick=()=>{if(playing){stop();return}pins=true;setPins();let n=0;annotate(0);playing=setInterval(()=>{if(++n===3){stop();return}annotate(n)},6000);playLabel()}
 by('lang').onclick=()=>{const atEvidence=by('evidence').getBoundingClientRect().top<60;en=!en;let u=new URL(location.href);en?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u);render();if(atEvidence)by("evidence").scrollIntoView()}
 const box=by('box'),body=by('modal-body')
+function panelText(k){
+ const s=here.panels[k][en?3:2]
+ if(here.id!=='08'||k!==1)return s
+ return s.replace('ExoCarta','<a href="https://www.exocarta.org/" target="_blank" rel="noopener noreferrer"><u>ExoCarta</u></a>')
+}
+const plateUrl=()=> './figures/'+here.id+(en?'-en':'')+'.webp?v='+(['05','08'].includes(here.id)?21:20)
 function openModal(mode){
  stop();body.classList.remove('zoom');by('magnify').hidden=mode==='all';put('close',tr('關閉','Close'));put('magnify',tr('放大','Zoom in'))
  put('modal-title',mode==='all'?tr('研究代表作','Selected work'):tr(here.title,here.eng))
@@ -46,12 +52,12 @@ function openModal(mode){
  body.innerHTML='<div id="mosaic">'+studies.map(d=>thumb(d,true)).join('')+'</div>'
  }else if(mode.startsWith('part')){
  let k=Number(mode.slice(-1)),p=here.panels[k];put('modal-title',p[en?1:0])
- body.innerHTML="<div class=\"graphic\">"+plateGraphic(here.id,k,en,'./figures/brain.jpg','mod')+'</div><p class="detail">'+p[en?3:2]+'</p>'
- }else{body.innerHTML='<img class="large" src="./'+(mode==='art'?'art':'figures')+'/'+here.id+((mode!=='art'&&en)?'-en':'')+'.webp?v=20" alt="'+tr(here.headline,here.line)+'">'}
+ body.innerHTML="<div class=\"graphic\">"+plateGraphic(here.id,k,en,'./figures/brain.jpg','mod')+'</div><p class="detail">'+panelText(k)+'</p>'
+ }else{body.innerHTML='<img class="large" src="'+(mode==='art'?'./art/'+here.id+'.webp?v=20':plateUrl())+'" alt="'+tr(here.headline,here.line)+'">'}
  box.showModal();body.scrollTop=body.scrollLeft=0
 }
 by('close').onclick=()=>box.close()
-box.addEventListener('click',e=>{if(e.target.closest('a')){box.close();window.scrollTo(0,0)}else if(e.target===box){let r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}})
+box.addEventListener('click',e=>{if(e.target.closest('#mosaic a')){box.close();window.scrollTo(0,0)}else if(e.target===box){let r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}})
 by('magnify').onclick=()=>{const v=body.classList.toggle('zoom');put('magnify',v?tr('縮小','Zoom out'):tr('放大','Zoom in'))}
 by('expand').onclick=()=>openModal('art')
 by('plate').onclick=()=>openModal('plate')
@@ -96,7 +102,7 @@ const comparisons=[
 ['G-HA-L','G-HA-L','再引入 L-離胺酸，G′/G″ 在測試範圍內最高。右圖的百分比則來自接枝溫敏層之後的細胞貼附試驗。','With L-lysine, G′/G″ is highest throughout the tested window. The percentages refer separately to cell attachment after coating.',[430,64,207,291]]],
 [['只有肝素','Heparin only','肝素可以抓到囊泡，但暴露的表面也容易吸附血漿中的其他蛋白，部分蛋白會跟著 EV 一起被回收。','Heparin recognizes vesicles, but exposed surfaces can adsorb plasma proteins that are then collected with the EVs.',[3,107,314,257]],
 ['加上 mPEG','Add mPEG','mPEG2000 的水合層減少蛋白靠近表面，肝素鏈仍可與 EV 膜蛋白結合。','The hydrated mPEG2000 layer limits protein contact while heparin remains accessible to EV membrane proteins.',[323,107,314,257]],
-['檢體結果','Plasma findings','比較混合血漿檢體可見，加入 mPEG 後，粒子／蛋白質比和 ExoCarta 相關蛋白占比均提高，背景蛋白共分離減少。','In pooled plasma the dual modification increased both the particle-to-protein ratio and the ExoCarta-associated fraction, with lower protein background.',null,[9,110,620,170]]]
+['檢體結果','Plasma findings','加入 mPEG 後，粒子／蛋白質比更高，來自 ExoCarta 收錄蛋白的訊號占比也更高，血漿背景蛋白訊號則降低。','With mPEG, the particle-to-protein ratio and the share of signals from proteins listed in ExoCarta rose, while plasma background signals fell.',null,[10,173,620,155]]]
 ]
 function compare(j){
 const ii=Number(here.id)-1,o=comparisons[ii][j]
@@ -110,7 +116,7 @@ function evidence(){
  let i=Number(here.id)-1
  put('measurement',tr('研究觀察','STUDY FINDINGS')+'     /     '+here.ref)
  put('headline',tr(here.q,here.qe));put('evidence-para',tr(here.evidence,here.evEn))
- by('panels').innerHTML=here.panels.map((o,k)=>`<figure><figcaption><b>${k?'B':'A'}</b>${o[en?1:0]}</figcaption><button class="inspect" aria-label="${tr('放大','Enlarge')} ${o[en?1:0]}" data-panel="${k}"><div class="graphic">${plateGraphic(here.id,k,en,'./figures/brain.jpg','ev'+k).replace('</defs>','</defs>').replace(/<\/svg>$/,'<g class="hi"></g></svg>')}</div></button><p>${o[en?3:2]}</p></figure>`).join('')
+ by('panels').innerHTML=here.panels.map((o,k)=>`<figure><figcaption><b>${k?'B':'A'}</b>${o[en?1:0]}</figcaption><button class="inspect" aria-label="${tr('放大','Enlarge')} ${o[en?1:0]}" data-panel="${k}"><div class="graphic">${plateGraphic(here.id,k,en,'./figures/brain.jpg','ev'+k).replace('</defs>','</defs>').replace(/<\/svg>$/,'<g class="hi"></g></svg>')}</div></button><p>${panelText(k)}</p></figure>`).join('')
  by('panels').querySelectorAll('.inspect').forEach(btn=>btn.onclick=()=>openModal('part'+btn.dataset.panel))
  by('cmpnav').innerHTML=comparisons[i].map((v,k)=>`<button data-opt="${k}">${v[en?1:0]}</button>`).join('')
  by('cmpnav').querySelectorAll('button').forEach((v,k)=>v.onclick=()=>compare(k))
@@ -119,7 +125,7 @@ function evidence(){
  put('back',tr('回到主圖','Illustration'))
  put('navigate',tr('其他研究代表作','Explore all studies'))
  put('grounds',tr('圖版依據','Figure sources')+'   /   '+here.ref+(here.slide?tr('　·　蔡協致專題演講，投影片 ','  ·  H.-C. Tsai, plenary slides ')+here.slide:'')+(i===0?tr('　·　腦部影像節錄自 Andrgie et al. (2025), Fig. 8b，保留原色階。','  ·  Cropped brain images from Andrgie et al. (2025), Fig. 8b, original color scale.'):'')+(i===5?tr('　·　成形潤滑與硬度依研究團隊的設計說明。','  ·  Lubrication and hardness are design considerations supplied by the team.'):''))
- put('dl',tr('下載高清圖版','Download plate'));by('dl').href='./figures/'+here.id+(en?'-en':'')+'.webp?v=20';by('dl').download='F2-'+here.slug+(en?'-en':'')+'.webp'
+ put('dl',tr('下載高清圖版','Download plate'));by('dl').href=plateUrl();by('dl').download='F2-'+here.slug+(en?'-en':'')+'.webp'
  refreshPause()
 }
 

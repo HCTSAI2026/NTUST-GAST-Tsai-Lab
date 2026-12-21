@@ -37,14 +37,19 @@ html[data-motion=off] .mv.chart-reveal,.freeze .mv.chart-reveal{animation:none}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}
 
 /* Journal-illustration layer: preserve the original scientific illustration and animate only transport / capture. */
-.mv.premium-leach{animation:premium-leach 3.2s ease-in-out infinite}
+.mv.anion-release{animation:anion-release 4.4s ease-in-out infinite}
+.mv.exo-lookup{animation:exo-lookup 4.8s ease-in-out infinite}
+.mv.exo-match{animation:exo-match 4.8s ease-in-out infinite}
 .mv.premium-proton{animation:premium-proton 2.5s linear infinite}
 .mv.premium-ev-dock{animation:premium-ev-dock 5s ease-in-out infinite}
 .mv.premium-adsorb{animation:premium-adsorb 4s ease-in-out infinite}
 .mv.premium-repel{animation:premium-repel 3.6s ease-in-out infinite}
 .mv.premium-affinity{animation:premium-affinity 5s ease-in-out infinite}
 .mv.premium-exclude{animation:premium-exclude 3s ease-in-out infinite}
-@keyframes premium-leach{0%,12%{opacity:1;transform:translate(0,0)}82%{opacity:.9;transform:translate(19px,-43px)}100%{opacity:0;transform:translate(23px,-51px)}}
+/* The ion and its minus sign cross from y=216 inside PBI to y=126 in the electrolyte. */
+@keyframes anion-release{0%,7%{opacity:0;transform:translateY(90px)}19%{opacity:1}60%,90%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes exo-lookup{0%{transform:translateX(-33px);opacity:0}6%,32%{opacity:1}41%,100%{transform:translateX(25px);opacity:0}}
+@keyframes exo-match{0%,74%,100%{opacity:.65}84%,94%{opacity:1}}
 @keyframes premium-proton{0%{opacity:0;transform:translateX(0)}10%,84%{opacity:1}95%,100%{opacity:0;transform:translateX(151px)}}
 @keyframes premium-ev-dock{0%,12%{transform:translateY(-12px)}52%,87%{transform:translateY(0)}100%{transform:translateY(-12px)}}
 @keyframes premium-affinity{0%,22%,100%{opacity:.1}50%,90%{opacity:1}}
