@@ -1,0 +1,852 @@
+{
+  "checked_on": "2026-12-21",
+  "author": "Hsieh-Chih Tsai",
+  "orcid": "0000-0002-7034-6205",
+  "source": "OpenAlex authorship flags; supplemental publications and institutional metadata for ambiguous entries",
+  "records": [
+    {
+      "doi": "https://doi.org/10.1016/j.jtice.2026.107049",
+      "title": "Interfacial design of bimetallic Co/Ni-MOF/PI-based catalytic membrane for dye and Cr(VI) contaminated wastewater treatment",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Adhimoorthy Prasannan"
+      ],
+      "openalex_record": "https://openalex.org/W7222831900",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2026.155218",
+      "title": "Sugar-assisted separation of pectin/polyvinyl alcohol/carbohydrate microneedle patch enabling n-butylidenephthalide/resiquimod Co-delivery for chemo-immunotherapy of glioma",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7225816782",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.inoche.2026.117497",
+      "title": "Highly sensitive plasmonic coupling in metal-semiconductor heterostructure revealed by surface-enhanced Raman spectroscopy",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Temesgen Geremew Tefery"
+      ],
+      "openalex_record": "https://openalex.org/W7204946398",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.7150/ijms.132180",
+      "title": "Effectiveness of Structured Skin Care Using Silicone Barrier Spray Compared with Zinc Oxide Ointment for Incontinence-Associated Dermatitis in Long-Term Care Residents: A Randomized Controlled Trial",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Po-Jen Hsiao",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7207601215",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1088/1758-5090/ae959b",
+      "title": "Viscoelasticity-tuned hyaluronic acid–gelatin microcarriers with thermoresponsive polymer grafts for scalable cell expansion and gentle harvesting",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7172493252",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jddst.2026.108710",
+      "title": "Encapsulation of Hemin Chloride and Doxorubicin in Two-Compartment Polycaprolactone Micro- and Nanoparticles for Sequential Redox Priming and Enhanced Lung Cancer Treatment",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Szu‐Yuan Wu",
+        "Chen‐Yu Kao",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7169673044",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2026.152782",
+      "title": "Surface-engineered heparin- and methoxy poly(ethylene glycol)-modified gelatin microspheres for enhanced extracellular vesicle enrichment",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7162644486",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.bioadv.2026.214791",
+      "title": "Biofunctional thermoresponsive gelatin-PNIPAm microcarriers with embedded zero-valent iron nanoparticles for enhanced human adipose-derived stem cell expansion and differentiation",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Tsai Hsieh-Chih",
+        "Dar-Bin Shieh"
+      ],
+      "openalex_record": "https://openalex.org/W7131783822",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match",
+      "additional_source": "https://scholar.nycu.edu.tw/en/publications/biofunctional-thermoresponsive-gelatinpnipam-microcarriers-with-e/",
+      "note": "Institutional repository independently identifies Hsieh Chih Tsai and Dar Bin Shieh as corresponding. OpenAlex used reversed name."
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jtice.2026.106872",
+      "title": "Carboxyl and amine-functionalized Pluronic F127-coated PCL/PDLLA microparticles for targeted osteoarthritic intervention",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Adhimoorthy Prasannan",
+        "Po‐Da Hong"
+      ],
+      "openalex_record": "https://openalex.org/W7165446099",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.colsurfb.2026.115498",
+      "title": "Hierarchical Pluronic F127-chitosan hydrogel embedding gallium-doxorubicin co-loaded nanocapsules enables dual-responsive release and apoptosis in triple-negative breast cancer cells",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7126443155",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jece.2026.122384",
+      "title": "Polyimide-MOF catalytic membrane for synergistic degradation of dyes, pharmaceutical pollutants, and industrial wastewater contaminants",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Adhimoorthy Prasannan"
+      ],
+      "openalex_record": "https://openalex.org/W7140197624",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jclepro.2026.148430",
+      "title": "A green approach to photocatalysis: Silk-sericin-exfoliated MoS2 modified silk fabric for degradation of doxorubicin and textile wastewater",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Varghese Lincy",
+        "Po‐Da Hong"
+      ],
+      "openalex_record": "https://openalex.org/W7161850605",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2026.151906",
+      "title": "Liposomal composition tuning improves intranasal brain drug delivery: Role of cholesterol and formulation rheology",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen"
+      ],
+      "openalex_record": "https://openalex.org/W7151530029",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2026.150701",
+      "title": "Reactive oxygen species-responsive Pluronic F127 hyaluronic hydrogel for targeted doxorubicin delivery in glioblastoma and enhanced survival with radiotherapy",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7127278499",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsami.5c06877",
+      "title": "Enhanced Fuel Cell Performance with Robust Pyridinium-Derivative-Functionalized SBS Triblock Copolymer Anion-Exchange Membranes",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W7124887878",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2025.149093",
+      "title": "Development of heparinized agarose microspheres for the recovery of exosomes curing acute myocardial infarction",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Chia‐Ti Tsai",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4416409298",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsami.5c00568",
+      "title": "Polybenzimidazole Membranes Doped with Sulfonic Acid-Containing Covalent Organic Frameworks and Polymers for Enhanced Performance in Vanadium Redox Flow Batteries",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4411531728",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1002/adhm.202403743",
+      "title": "State-of-the-Art Synthesis of Porous Polymer Materials and Their Several Fantastic Biomedical Applications: a Review",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4405798082",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.7150/ijms.108397",
+      "title": "Comparative Efficacy of Silicone Sheets and Hyperbaric Oxygen Therapy in Post-Surgical Scar Prevention: A Prospective Observational Study",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Po-Jen Hsiao",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4407776707",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsami.4c17284",
+      "title": "Nano- and Micro-SiO2 With Integrated Green Chemistry-Based Superhydrophobic Coating for Robust Antifouling and Anticorrosion Properties",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Kinjal J. Shah",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4406597287",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1002/cbdv.202501094",
+      "title": "In Vitro Antioxidant and Anti-Inflammatory Activities of Seaweeds From the Bay of Bengal Coastal Region in Lipopolysaccharide-Induced RAW264.7 Cells",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Jayaraman Vinayagam",
+        "Ashok Kumar Balaraman"
+      ],
+      "openalex_record": "https://openalex.org/W4414051478",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2025.146297",
+      "title": "Development of a sprayable thermosensitive lysine-modified pluronic hyaluronic acid hydrogel for enhanced wound healing and adhesion prevention in laparoscopic applications",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hao‐Ming Chang",
+        "Hsieh-Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4412657436",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.colsurfa.2024.135715",
+      "title": "Tailoring polythiophene nanocomposites with MnS/CoS nanoparticles for enhanced SERS detection of mercury ions in water",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Adhimoorthy Prasannan",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4404058982",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.seppur.2024.129663",
+      "title": "Cross-linked copolyimide-P84/CAU-10-H/branched polyethyleneimine membranes for organic solvent nanofiltration",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chien‐Chieh Hu",
+        "Dun‐Yen Kang"
+      ],
+      "openalex_record": "https://openalex.org/W4402494503",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.fpsl.2025.101655",
+      "title": "Optimized development of lysozyme-functionalized nanofiber membranes with reusable antibacterial performance for food packaging applications",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Shen‐Long Tsai",
+        "Kuei-Hsiang Chen",
+        "Yu-Kaung Chang"
+      ],
+      "openalex_record": "https://openalex.org/W4415565758",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsami.5c16578",
+      "title": "Heterogeneous Doping of Nanodiamond Grains with Exfoliated 2D NbSe2 nanostructures for Highly Sensitive Ammonia Gas Sensors at Room Temperature",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Adhimoorthy Saravanan",
+        "Bohr‐Ran Huang",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4414757353",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.memsci.2024.123682",
+      "title": "Aminosilane modification of MOF-74 improves the organic solvent nanofiltration performance of AS-MOF-74 (M)/P84 composite membrane",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chien‐Chieh Hu"
+      ],
+      "openalex_record": "https://openalex.org/W4406064334",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsanm.5c03887",
+      "title": "Membranes with Nanoparticles of Tungsten Oxide-Iron Oxide for CO2-selective Permeation and Degradation of Azo Phenols",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Po‐Da Hong"
+      ],
+      "openalex_record": "https://openalex.org/W4415281638",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jece.2025.119788",
+      "title": "Ultra-sensitive and enhanced SERS detection of As3+ and R6G from self-assembled WO3-PDA/Ag NPs composite",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Adhimoorthy Prasannan",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4415197483",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jddst.2025.107255",
+      "title": "Synergistic local delivery of gemcitabine and resiquimod (R848) via Janus micelles encapsulated in a dual-responsive hydrogel for subcutaneous glioblastoma treatment models",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4412076898",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1039/d4nr03299c",
+      "title": "An advanced plasmonic bimetallic nanostar composite for ultra-sensitive SERS detection of crystal violet",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4404595957",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.2147/IJN.S507362",
+      "title": "Carboxylic Acid- and Amine-Modified Pluronic F127-Based Thermoresponsive Nanogels as Smart Carriers for Brain Drug Delivery",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4410138455",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.bioadv.2023.213722",
+      "title": "Mucin-mediated mucosal retention via end-terminal modified Pluronic F127-based hydrogel to increase drug accumulation in the lungs",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Yu-Shuan Chen"
+      ],
+      "openalex_record": "https://openalex.org/W4389340461",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jtice.2023.105294",
+      "title": "Dual role of silk fabric functionalized with polymer/GO-tungsten oxide nanocomposites as superwettable membranes and photocatalysts for removing dye contaminants and emulsion separation",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Po‐Da Hong"
+      ],
+      "openalex_record": "https://openalex.org/W4389836481",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1039/d4ma00122b",
+      "title": "Hydrogels as local depots for on-demand therapeutic delivery: potential therapeutic approaches for tumor metastasis",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4393954682",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2024.135894",
+      "title": "A thermo-responsive chemically crosslinked long-term-release chitosan hydrogel system increases the efficiency of synergy chemo-immunotherapy in treating brain tumors",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4402732807",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.micromeso.2023.112903",
+      "title": "pH dependent biocompatible room temperature covalent organic polymers for selective chemotherapeutic drug delivery",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Weiliang Chen",
+        "Jem-Kun Chen"
+      ],
+      "openalex_record": "https://openalex.org/W4388714491",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.matchemphys.2023.128612",
+      "title": "Flower-shaped covalent organic framework synthesis and its anticancer drug delivery application",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Jen‐Ming Yang"
+      ],
+      "openalex_record": "https://openalex.org/W4388112527",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.colsurfa.2024.134620",
+      "title": "Determining stemness and exosome production from nutrient-dependent cells: Influence of the molecular weight cut-off in hollow fiber membrane systems",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen"
+      ],
+      "openalex_record": "https://openalex.org/W4400088676",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match",
+      "note": "Removed incorrect corresponding-author asterisk after checking the indexed author-role metadata."
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.colsurfb.2024.114028",
+      "title": "Doxorubicin-loaded Polymeric Biotin-PEG-SeSe-PBLA Micelles with surface Binding of Biotin-Mediated Cancer Cell Targeting and Redox-Responsive Drug release for enhanced anticancer efficacy",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Szu‐Yuan Wu"
+      ],
+      "openalex_record": "https://openalex.org/W4399597151",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.dyepig.2023.111812",
+      "title": "Enhanced tumor targeting with near-infrared light-activated indocyanine green encapsulated in covalent organic framework for combined photodynamic therapy (PDT) and photothermal therapy (PTT)",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Weiliang Chen",
+        "Jem-Kun Chen"
+      ],
+      "openalex_record": "https://openalex.org/W4388486948",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jddst.2024.105477",
+      "title": "A Green method for fabrication of a biocompatible gold-decorated-bacterial cellulose nanocomposite in spent coffee grounds kombucha: A sustainable approach for augmented wound healing",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Andy Candra",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4392435076",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.mtsust.2024.100818",
+      "title": "Synergistic effect of combining UiO-66 nanoparticles and MXene nanosheets in Pebax mixed-matrix membranes for CO2 capture",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chien‐Chieh Hu"
+      ],
+      "openalex_record": "https://openalex.org/W4396698660",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsomega.3c09817",
+      "title": "Actively Targeting Redox-Responsive Multifunctional Micelles for Synergistic Chemotherapy of Cancer",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Szu‐Yuan Wu"
+      ],
+      "openalex_record": "https://openalex.org/W4401084082",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.colsurfa.2024.133398",
+      "title": "Fabrication of polydopamine functionalized AgNF SERS substrate: Applications for sensitive detection of nivalenol in food samples and cell biocompatibility",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4391888177",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.cej.2023.147358",
+      "title": "A study on photocatalytic Janus membrane reactor for direct conversion of low concentration carbon dioxide in air to methane: Effects of combination of two-dimensional carbon nanosheets",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chien‐Chieh Hu"
+      ],
+      "openalex_record": "https://openalex.org/W4388626080",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match",
+      "note": "Removed incorrect corresponding-author asterisk after checking the indexed author-role metadata."
+    },
+    {
+      "doi": "https://doi.org/10.1039/d3ma00341h",
+      "title": "Role of thermal and reactive oxygen species-responsive synthetic hydrogels in localized cancer treatment (bibliometric analysis and review)",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Yu-Shuan Chen"
+      ],
+      "openalex_record": "https://openalex.org/W4388765594",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.bioadv.2023.213504",
+      "title": "Hofmeister effect-based soaking strategy for gelatin hydrogels with adjustable gelation temperature, mechanical properties, and ionic conductivity",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Chun‐Chiang Huang",
+        "Shuian‐Yin Lin"
+      ],
+      "openalex_record": "https://openalex.org/W4379618169",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.porgcoat.2023.107494",
+      "title": "An eco-friendly method to prepare superwetting composites by modifying cotton with TA/FeIII/PDDA coatings for highly effective separations of emulsions",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chih‐Feng Wang"
+      ],
+      "openalex_record": "https://openalex.org/W4321484929",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ejps.2023.106608",
+      "title": "Preconditioning of exosomes derived from human olfactory ensheathing cells improved motor coordination and balance in an SCA3/MJD mouse model: A new therapeutic approach",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Tsung‐Jung Ho",
+        "Tzyy‐Wen Chiou"
+      ],
+      "openalex_record": "https://openalex.org/W4387516797",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2023.123423",
+      "title": "Fabrication and characterization of hybrid eco-friendly high methoxyl pectin/gelatin/TiO2/curcumin (PGTC) nanocomposite biofilms for salmon fillet packaging",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4318205618",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2023.124540",
+      "title": "Multifunctional thermosensitive hydrogel based on alginate and P(NIPAM-co-HEMIN) composites for accelerated diabetic wound healing",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Kefyalew Dagnew Addisu",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4366525584",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jddst.2023.104170",
+      "title": "Fabrication of amino acid conjugated polymeric micelles for controlled anticancer drug delivery using radiation and pH-stimuli-triggering systems",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Szu‐Yuan Wu"
+      ],
+      "openalex_record": "https://openalex.org/W4314935902",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2023.126869",
+      "title": "Eco-benign synthesis of nano-gold chitosan-bacterial cellulose in spent ground coffee kombucha consortium: Characterization, microbiome community, and biological performance",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4386615733",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.envres.2023.115247",
+      "title": "Plasmonic surface-enhanced Raman scattering nano-substrates for detection of anionic environmental contaminants: Current progress and future perspectives",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4315644271",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.saa.2023.123113",
+      "title": "Fabrication of Ag nanostar and PEI-based SERS substrate for sensitive and rapid detection of SO2: Application for detection of sulfite residues in beer",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4383315645",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acs.langmuir.2c01688",
+      "title": "Antiblood Cell Adhesion of Mussel-Inspired Chondroitin Sulfate- and Caffeic Acid-Modified Polycarbonate Membranes",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Chih‐Feng Wang"
+      ],
+      "openalex_record": "https://openalex.org/W4313339884",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.eurpolymj.2023.112238",
+      "title": "Preparation of thermosensitive PNIPAm-based copolymers with tertiary amino and hydroxyl monomer for cell attachment and detachment study",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4381187669",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.2217/nnm-2023-0010",
+      "title": "Plasmonic nanoparticle-based surface-enhanced Raman spectroscopy-guided photothermal therapy: emerging cancer theranostics",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Tapas Sen",
+        "Rakesh S Moirangthem"
+      ],
+      "openalex_record": "https://openalex.org/W4377010504",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match",
+      "additional_source": "https://knowledge.lancashire.ac.uk/id/eprint/46770/1/nnm-2023-0010_final%20proof%20before%20publication.pdf",
+      "note": "Accepted author proof explicitly identifies Tapas Sen and Rakesh S Moirangthem as corresponding."
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.seppur.2023.124349",
+      "title": "Constructing superwetting membranes by sodium lignosulfonate-modified carbon nanotube for highly efficient crude oil-in-water emulsions separations",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chih‐Feng Wang"
+      ],
+      "openalex_record": "https://openalex.org/W4381163128",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.polymer.2023.126257",
+      "title": "Size-controlled synthesis of unusual hydrogen-bonded imine-linked covalent organic framework for trypsin immobilization and drug delivery",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4385721036",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jtice.2022.104503",
+      "title": "MnO2 nanoparticle encapsulated in polyelectrolytic hybrids from alkyl functionalized carboxymethyl cellulose and azide functionalized gelatin to treat tumors by photodynamic therapy and photothermal therapy",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Chien‐Hsing Lu",
+        "Jem-Kun Chen"
+      ],
+      "openalex_record": "https://openalex.org/W4295836124",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1002/aoc.6459",
+      "title": "A trinuclear copper (II) complex of naproxen-appended salicylhydrazide: Synthesis, crystal structure, DNA binding and molecular docking study",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Rohith P. John"
+      ],
+      "openalex_record": "https://openalex.org/W3203841898",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match",
+      "additional_source": "https://doi.org/10.1002/aoc.6459",
+      "note": "Article text explicitly states correspondence to Rohith P. John."
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.memsci.2022.121080",
+      "title": "Exfoliation of MoS2 nanosheets using stimuli responsive poly(N-isopropylacrylamide-co-allylamine) for multi-functional nanofiltration membranes preparation",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chien‐Chieh Hu"
+      ],
+      "openalex_record": "https://openalex.org/W4306411443",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1002/app.52327",
+      "title": "Biotin-decorated redox-responsive micelles from diselenide-linked star-shaped copolymers for the targeted delivery and controlled release of doxorubicin in cancer cells",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Ming‐Chien Yang",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4220751235",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jhazmat.2022.129567",
+      "title": "Sustainable, biocompatible, and mass-producible superwetting water caltrop shell biochars for emulsion separations",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Chih‐Feng Wang",
+        "Hong‐Ping Lin"
+      ],
+      "openalex_record": "https://openalex.org/W4285046310",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.aca.2022.339567",
+      "title": "Protein-assisted biomimetic synthesis of nanoscale gadolinium-integrated polypyrrole for synergetic and ultrasensitive electrochemical assays of nicardipine in biological samples",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4210780425",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.bioadv.2022.213008",
+      "title": "Thermo/redox-responsive dissolvable gelatin-based microsphere for efficient cell harvesting during 3D cell culturing",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Tsai Hsieh-Chih",
+        "Shuian‐Yin Lin",
+        "Ming‐Chien Yang"
+      ],
+      "openalex_record": "https://openalex.org/W4283779652",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match",
+      "additional_source": "https://pubmed.ncbi.nlm.nih.gov/35882154/",
+      "note": "Author identity checked via PubMed; corresponding flag is OpenAlex for the reversed name Tsai Hsieh-Chih."
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.jclepro.2022.133094",
+      "title": "Integrated multifunctional photothermal membrane for oil/water emulsion separation, dye effluent removal, and solar water purification",
+      "tsai_corresponding": false,
+      "corresponding_authors_indexed": [
+        "Po‐Da Hong"
+      ],
+      "openalex_record": "https://openalex.org/W4285096862",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.bioadv.2022.213015",
+      "title": "pH/redox-responsive core cross-linked based prodrug micelle for enhancing micellar stability and controlling delivery of chemo drugs: An effective combination drug delivery platform for cancer therapy",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Szu‐Yuan Wu"
+      ],
+      "openalex_record": "https://openalex.org/W4284881268",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.cej.2021.131920",
+      "title": "Biodegradable, superwettable caffeic acid/chitosan polymer coated cotton fibers for the simultaneous removal of oils, dyes, and metal ions from water",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Chih‐Feng Wang"
+      ],
+      "openalex_record": "https://openalex.org/W3194554623",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.colsurfb.2022.112391",
+      "title": "Combination of ovalbumin-coated iron oxide nanoparticles and poly(amidoamine) dendrimer-cisplatin nanocomplex for enhanced anticancer efficacy",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai",
+        "Yu-Shuan Chen"
+      ],
+      "openalex_record": "https://openalex.org/W4210329694",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsanm.2c02571",
+      "title": "Cu/Ag Nanoparticle-Based Surface-Enhanced Raman Scattering Substrates for Label-Free Bacterial Detection",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Wei-Nien Joe Su",
+        "Hsieh‐Chih Tsai",
+        "Bing‐Joe Hwang"
+      ],
+      "openalex_record": "https://openalex.org/W4290649643",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acs.langmuir.1c03492",
+      "title": "Fluorine-Free Superhydrophobic Covalent-Organic-Polymer Nanosheet Coating for Selective Dye and Emulsion Separation",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4223427552",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsanm.2c03219",
+      "title": "Rational Assembly of Polymer-Metal Coordination Hierarchical Superstructures for Azathioprine-Responsive Electrodes in Biological Samples",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Fang‐Chyou Chiu",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4307201564",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1021/acsbiomaterials.2c00171",
+      "title": "PAMAM Dendritic Nanoparticle-Incorporated Hydrogel to Enhance the Immunogenic Cell Death and Immune Response of Immunochemotherapy",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Chih‐Chia Cheng",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4281873982",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.3390/polym14112178",
+      "title": "Poly(vinylidene Fluoride) Intestinal Sleeve Implants for the Treatment of Obesity and Type 2 Diabetes",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4281822965",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    },
+    {
+      "doi": "https://doi.org/10.1016/j.cej.2021.134062",
+      "title": "Separable double-layered microneedle-based transdermal codelivery of DOX and LPS for synergistic immunochemotherapy of a subcutaneous glioma tumor",
+      "tsai_corresponding": true,
+      "corresponding_authors_indexed": [
+        "Yu-Shuan Chen",
+        "Hsieh‐Chih Tsai"
+      ],
+      "openalex_record": "https://openalex.org/W4200473559",
+      "evidence": "OpenAlex authorships.is_corresponding; exact DOI/title match"
+    }
+  ]
+}
