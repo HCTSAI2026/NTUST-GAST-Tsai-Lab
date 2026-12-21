@@ -39,8 +39,16 @@ by('switch').onclick=()=>{pins=!pins;setPins()}
 by('play').onclick=()=>{if(playing){stop();return}pins=true;setPins();let n=0;annotate(0);playing=setInterval(()=>{if(++n===3){stop();return}annotate(n)},6000);playLabel()}
 by('lang').onclick=()=>{const atEvidence=by('evidence').getBoundingClientRect().top<60;en=!en;let u=new URL(location.href);en?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u);render();if(atEvidence)by("evidence").scrollIntoView()}
 const box=by('box'),body=by('modal-body')
+let conductivityOption=2
+function chartTemperature(){
+ return comparisons[4][conductivityOption][5]?.temperature ?? null
+}
 function panelText(k){
  const s=here.panels[k][en?3:2]
+ if(here.id==='05'&&k===1&&chartTemperature()!==null){
+  const at=chartTemperature()+' °C'
+  return tr('淡藍色區域標出 '+at+' 時四種膜的質子導電度。圖中三個溫度下，兩種複合膜的導電度均高於純 PBI。原文與 Fig. 6a 的最低溫度標示不一致，因此省略該點。','The blue band marks the four conductivity readings at '+at+'. Both composites conduct protons better than neat PBI at all three temperatures shown. The lowest point is omitted because the text and Fig. 6a disagree on its temperature.')
+ }
  if(here.id!=='08'||k!==1)return s
  return s.replace('ExoCarta','<a href="https://www.exocarta.org/" target="_blank" rel="noopener noreferrer"><u>ExoCarta</u></a>')
 }
@@ -52,7 +60,7 @@ function openModal(mode){
  body.innerHTML='<div id="mosaic">'+studies.map(d=>thumb(d,true)).join('')+'</div>'
  }else if(mode.startsWith('part')){
  let k=Number(mode.slice(-1)),p=here.panels[k];put('modal-title',p[en?1:0])
- body.innerHTML="<div class=\"graphic\">"+plateGraphic(here.id,k,en,'./figures/brain.jpg','mod')+'</div><p class="detail">'+panelText(k)+'</p>'
+ body.innerHTML="<div class=\"graphic\">"+plateGraphic(here.id,k,en,'./figures/brain.jpg','mod',here.id==='05'&&k===1?chartTemperature():null)+'</div><p class="detail">'+panelText(k)+'</p>'
  }else{body.innerHTML='<img class="large" src="'+(mode==='art'?'./art/'+here.id+'.webp?v=20':plateUrl())+'" alt="'+tr(here.headline,here.line)+'">'}
  box.showModal();body.scrollTop=body.scrollLeft=0
 }
@@ -90,9 +98,9 @@ const comparisons=[
 [['芳香族溶劑','Aromatic','以二氯苯為例，C–H···S 距離約 2.800 Å，堆疊能約 −3.04 eV/晶胞。形成的 USCOF 具有清晰的 (100) 峰。','For dichlorobenzene, DFT gives a C–H···S distance of about 2.800 Å and a stacking energy near −3.04 eV/unit cell. USCOF exhibits a distinct (100) peak.',[328,65,309,291],[3,68,634,130]],
 ['非芳香族溶劑','Non-aromatic','乙腈中，模型的 C–H···S 距離增至約 2.822 Å，堆疊能約 −2.87 eV/晶胞。同一組單體在實驗中形成 USCOP。','In acetonitrile, the model gives about 2.822 Å and −2.87 eV/unit cell. The same monomers yield USCOP experimentally.',[3,65,309,291],[3,201,634,87]],
 ['孔隙驗證','Porosity','氮氣吸附測得的 BET 比表面積，二氯苯組為 637.94 m²/g，乙腈組為 16.959 m²/g。這項結果與結構差異相符。','Nitrogen sorption gives BET areas of 637.94 m²/g in the DCB group and 16.959 m²/g in the ACN group, consistent with the structural contrast.',[3,65,634,291]]],
-[['50 °C','50 °C','50 °C 時，純 PBI 約 25 mS/cm，加入 COP 約 34，加入 COF 約 36。','At 50 °C, conductivity is approximately 25 mS/cm in PBI, 34 with COP and 36 with COF.',null,[58,65,31,249]],
-['70 °C','70 °C','70 °C 時，純 PBI 約 34 mS/cm，加入 COP 約 46，加入 COF 約 57。','At 70 °C, conductivity is approximately 34 mS/cm in PBI, 46 with COP and 57 with COF.',null,[323,65,32,249]],
-['80 °C','80 °C','80 °C 時，兩種複合膜都超過 80 mS/cm，純 PBI 約為 50 mS/cm。數值取自原圖的溫度比較。','At 80 °C both composites exceed 80 mS/cm, versus about 50 mS/cm for neat PBI. Values are read from the plot.',null,[456,65,32,249]],
+[['50 °C','50 °C','50 °C 時，PBI/COF 約 36、PBI/COP 約 34、Nafion 約 51、純 PBI 約 25 mS/cm。','At 50 °C, conductivity is about 36 mS/cm for PBI/COF, 34 for PBI/COP, 51 for Nafion and 25 for neat PBI.',null,{temperature:50}],
+['70 °C','70 °C','70 °C 時，PBI/COF 約 57、PBI/COP 約 46、Nafion 約 62、純 PBI 約 34 mS/cm。','At 70 °C, conductivity is about 57 mS/cm for PBI/COF, 46 for PBI/COP, 62 for Nafion and 34 for neat PBI.',null,{temperature:70}],
+['80 °C','80 °C','80 °C 時，PBI/COF 約 83、純 PBI 約 50 mS/cm。PBI/COP 與 Nafion 都約為 80 mS/cm，兩個標記重疊。','At 80 °C, conductivity is about 83 mS/cm for PBI/COF and 50 for neat PBI. The PBI/COP and Nafion markers overlap at about 80 mS/cm.',null,{temperature:80}],
 ['釩離子穿透','Vanadium crossover','另見 Fig. 6b。在約 1,440 小時，接收側 VO²⁺ 濃度由低到高依次為 PBI/COF、PBI/COP、PBI、Nafion。','In the separate crossover test at about 1,440 h, receiver-side VO²⁺ concentration increased in the order PBI/COF, PBI/COP, PBI, Nafion (Fig. 6b).',[198,65,439,291]]],
 [['成形與穿刺','Forming the tips','針體使用甘露醇，兼顧成形潤滑與乾態支撐。穿刺後針體留在組織中，降低植入物位移的風險。','Mannitol supports forming and dry integrity. The tips anchor in tissue after penetration.',[11,155,274,173]],
 ['背板遇水','Wetting the backing','蔗糖溶出，背板逐漸崩解。在不含果膠酶的水相中，60 分鐘內已有約 82% 的背板質量流失。','Sucrose dissolves as the backing disintegrates. About 82% of backing mass was lost within 60 min without pectinase.',[11,79,299,76],[5,76,630,123]],
@@ -108,8 +116,14 @@ function compare(j){
 const ii=Number(here.id)-1,o=comparisons[ii][j]
 by('cmpnav').querySelectorAll('button').forEach((v,k)=>v.setAttribute('aria-pressed',j===k))
 put('insight',o[en?3:2])
-document.querySelectorAll('#panels .hi').forEach((v,i)=>{
-  const win=o[4+i];v.innerHTML=win?`<rect x="${win[0]}" y="${win[1]}" width="${win[2]}" height="${win[3]}" rx="6" fill="none" stroke="#1674a2" stroke-width="2.8"/>`:''
+document.querySelectorAll('#panels .graphic').forEach((v,i)=>{
+  if(here.id==='05'&&i===1){
+   conductivityOption=j
+   v.innerHTML=plateGraphic(here.id,i,en,'./figures/brain.jpg','ev1',chartTemperature())
+   v.closest('figure').querySelector('p').textContent=panelText(i)
+   return
+  }
+  const win=o[4+i];v.querySelector('.hi').innerHTML=win?`<rect x="${win[0]}" y="${win[1]}" width="${win[2]}" height="${win[3]}" rx="6" fill="none" stroke="#1674a2" stroke-width="2.8"/>`:''
 })
 }
 function evidence(){
@@ -120,7 +134,7 @@ function evidence(){
  by('panels').querySelectorAll('.inspect').forEach(btn=>btn.onclick=()=>openModal('part'+btn.dataset.panel))
  by('cmpnav').innerHTML=comparisons[i].map((v,k)=>`<button data-opt="${k}">${v[en?1:0]}</button>`).join('')
  by('cmpnav').querySelectorAll('button').forEach((v,k)=>v.onclick=()=>compare(k))
- compare([2,1,1,0,2,0,2,1][i])
+ compare([2,1,1,0,conductivityOption,0,2,1][i])
  put('compareTitle',tr('對照圖中細節','Compare details'))
  put('back',tr('回到主圖','Illustration'))
  put('navigate',tr('其他研究代表作','Explore all studies'))

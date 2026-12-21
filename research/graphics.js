@@ -1,6 +1,6 @@
 'use strict';
 // A and B are isolated coordinate systems. All scientific lettering, comparisons and graphs are live vector elements.
-function plateGraphic(n,side,en=false,resource='./figures/brain.jpg',key='g'){
+function plateGraphic(n,side,en=false,resource='./figures/brain.jpg',key='g',temperature=null){
 const d=Number(n),b=side===1,f=(z,e)=>en?e:z;
 const navy='#102f51',ink='#254f7b',aqua='#008589',deep='#1158b0',mint='#62bfb8',amber='#a95417',warm='#e5964f',coral='#c2444a',muted='#506b80',pale='#c9dce7',ice='#edf6fa',light='#ffffff',purple='#7954a5';
 const font='Arial, Noto Sans CJK TC, PingFang TC, sans-serif',ser='Georgia, Liberation Serif, Noto Serif CJK TC, serif';
@@ -222,9 +222,23 @@ if(d===5&&b){
  const series=[['PBI',[25,34,50],gray],['Nafion',[51,62,80],gold],['PBI/COP',[34,46,80],teal],['PBI/COF',[36,57,83],blue]];
  art+=editorialTitle(f('溫度與質子傳導','Temperature-dependent proton conductivity'),'Fig. 6a')
  art+=L(18,62,'mS cm⁻¹',12,muted,500)
- const X=[57,305,429],Y=v=>294-v*2.10;
+ const temperatures=[50,70,80],X=temperatures.map(t=>57+(t-50)*12.4),Y=v=>294-v*2.10;
+ const selected=temperatures.indexOf(temperature),column=selected<0?temperatures.length-1:selected;
+ const accent='#12628a';
  for(let i=0;i<6;i++){let val=i*20;art+=line(51,Y(val),438,Y(val),i===0?'#97a7b4':'#e7ecef',i===0?1.2:0.8)+R(42,Y(val)+4,String(val),12,muted)}
- for(let i=0;i<3;i++){art+=line(X[i],Y(0),X[i],Y(0)+4,'#8999a5',1)+T(X[i],315,['50','70','80'][i],13,muted)}
+ // Draw the selection underneath the traces, using the exact same scales as the points.
+ if(selected>=0){
+  const x=X[selected],ys=series.map(([,values])=>Y(values[selected]));
+  const top=Math.min(...ys)-11,bottom=Math.max(...ys)+11;
+  art+=rect(x-11,top,22,bottom-top,'#d6ecf8',10,'fill-opacity=".86"');
+  art+=line(x,bottom,x,Y(0),accent,1.2,'stroke-dasharray="3 3"');
+ }
+ X.forEach((x,i)=>{
+  const active=i===selected;
+  art+=line(x,Y(0),x,Y(0)+4,active?accent:'#8999a5',1);
+  if(active)art+=rect(x-16,299,32,20,accent,5);
+  art+=T(x,314,String(temperatures[i]),13,active?light:muted,active?700:600);
+ })
  art+=R(438,333,f('溫度 / °C','Temperature / °C'),11,muted)
  function sym(x,y,i,c){
   if(i===1)return G(x,y,path('M0 -4 L4 0 0 4 -4 0Z',c,1.2,'#fff'));
@@ -236,13 +250,18 @@ if(d===5&&b){
  // No invented uncertainty intervals; points read approximately from Fig. 6a.
  series.forEach(([name,vals,c],i)=>{
   chartTrace+=path('M'+X.map((x,k)=>x+' '+Y(vals[k])).join(' L'),c,i>=2?2.5:1.8,'none',i===1?'stroke-dasharray="6 4"':'')
-  chartTrace+=X.map((x,k)=>`<g><title>${name} · ${[50,70,80][k]} °C · ≈${vals[k]} mS cm⁻¹</title>${sym(x,Y(vals[k]),i,c)}</g>`).join('')
+  chartTrace+=X.map((x,k)=>`<g><title>${name} · ${temperatures[k]} °C · ≈${vals[k]} mS cm⁻¹</title>${sym(x,Y(vals[k]),i,c)}</g>`).join('')
  })
- art+=mov('chart-reveal',chartTrace)
- art+=line(460,64,460,318,'#e1e7eb',1)+L(477,77,f('80°C 讀值','At 80 °C'),13,muted,500)
+ // Keep both markers visible at an identical rounded value without moving either point.
+ X.forEach((x,k)=>{
+  if(series[1][1][k]===series[2][1][k])chartTrace+=G(x,Y(series[1][1][k]),path('M0 -2.4 L2.4 0 0 2.4 -2.4 0Z','none',0,gold));
+ })
+ art+=selected<0?mov('chart-reveal',chartTrace):chartTrace
+ const at=temperatures[column]+' °C';
+ art+=line(460,64,460,318,'#e1e7eb',1)+L(477,77,f(at+' 讀值','At '+at),13,selected<0?muted:accent,selected<0?500:700)
  for(const [j,i] of [3,2,1,0].entries()){
   let [name,vals,c]=series[i],y=105+j*53;
-  art+=sym(480,y+7,i,c)+L(491,y+8,name,12,c,550)+text(621,y+18,'≈'+vals[2],27,c,'end',500,ser)
+  art+=sym(480,y+7,i,c)+L(491,y+8,name,12,c,550)+text(621,y+18,'≈'+vals[column],27,c,'end',500,ser)
   if(j<3)art+=line(477,y+30,622,y+30,'#e4eaee',.9)
  }
  art+=R(622,315,'mS cm⁻¹',11,muted)
