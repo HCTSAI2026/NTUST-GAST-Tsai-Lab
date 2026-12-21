@@ -1,0 +1,6 @@
+F² — Form & Function in Materials | NTUST Tsai Lab
+2026-12-19 independent redesigned website, bilingual static HTML with offline assets.
+Migrated to the existing NTUST-GAST-Tsai-Lab GitHub Pages URL. Private portrait review drafts excluded. Legacy HTML paths redirect to the current bilingual site sections.
+Portraits: students and other members use cartoon portraits → semi-realistic art portraits; the principal investigator has only a fixed semi-realistic art portrait, never a cartoon. Original authentic photos in separate mode/link. 林盈君 and 李定安 retain source poses; no facial reconstruction.
+Equipment: JASCO NRS-5100 manufacturer reference photo, from *The use of dual spatial filtration to improve spatial resolution in Raman imaging micro-spectroscopy*, p. 1, https://jascoinc.com/wp-content/uploads/2017/04/RM-Dual-SFR.pdf ; © JASCO. All other models and photos follow the existing website as provisional references.
+The eight research pages pair conceptual illustrations with measurements and paper references. The DiR brain specimens are crops from Andrgie et al. (2025), Fig. 8b, supplied in the lecture. All 16 downloadable full plates are 3840 x 2160. DFT and conductivity plot readings are approximate. Motion depicts mechanisms only.
