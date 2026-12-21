@@ -35,3 +35,20 @@ html[data-motion=off] .mv,.freeze .mv{animation-play-state:paused}
 @keyframes chart-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 html[data-motion=off] .mv.chart-reveal,.freeze .mv.chart-reveal{animation:none}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}
+
+/* Journal-illustration layer: preserve the original scientific illustration and animate only transport / capture. */
+.mv.premium-leach{animation:premium-leach 3.2s ease-in-out infinite}
+.mv.premium-proton{animation:premium-proton 2.5s linear infinite}
+.mv.premium-ev-dock{animation:premium-ev-dock 5s ease-in-out infinite}
+.mv.premium-adsorb{animation:premium-adsorb 4s ease-in-out infinite}
+.mv.premium-repel{animation:premium-repel 3.6s ease-in-out infinite}
+.mv.premium-affinity{animation:premium-affinity 5s ease-in-out infinite}
+.mv.premium-exclude{animation:premium-exclude 3s ease-in-out infinite}
+@keyframes premium-leach{0%,12%{opacity:1;transform:translate(0,0)}82%{opacity:.9;transform:translate(19px,-43px)}100%{opacity:0;transform:translate(23px,-51px)}}
+@keyframes premium-proton{0%{opacity:0;transform:translateX(0)}10%,84%{opacity:1}95%,100%{opacity:0;transform:translateX(151px)}}
+@keyframes premium-ev-dock{0%,12%{transform:translateY(-12px)}52%,87%{transform:translateY(0)}100%{transform:translateY(-12px)}}
+@keyframes premium-affinity{0%,22%,100%{opacity:.1}50%,90%{opacity:1}}
+@keyframes premium-adsorb{0%,10%{transform:translateY(0);opacity:1}72%{transform:translateY(46px);opacity:1}95%,100%{transform:translateY(46px);opacity:0}}
+@keyframes premium-repel{0%,100%{transform:translateY(-4px)}50%{transform:translateY(28px)}}
+@keyframes premium-exclude{0%,100%{transform:translateY(8px);opacity:.3}50%{transform:translateY(-8px);opacity:1}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}
