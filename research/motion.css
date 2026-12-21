@@ -16,3 +16,22 @@ html[data-motion=off] .mv,.freeze .mv{animation-play-state:paused}
 @keyframes mw{0%,17%,100%{opacity:1;clip-path:inset(0)}68%,87%{opacity:.12;clip-path:inset(0 87% 0 0)}}
 @keyframes ms{0%,28%,73%,100%{transform:scale(1)}46%{transform:scale(1.06,.9)}}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}
+
+/* Research in Motion: transport and selective affinity, only mechanisms move. */
+.mv.acid-leach{animation:acid-leach 3s ease-in-out infinite}
+.mv.proton-route{animation:proton-route 2.6s linear infinite}
+.mv.ev-dock{animation:ev-dock 5s ease-in-out infinite}
+.mv.protein-adsorb{animation:protein-adsorb 4.3s ease-in-out infinite}
+.mv.protein-repel{animation:protein-repel 3s ease-in-out infinite}
+@keyframes acid-leach{0%,10%{transform:translateY(0);opacity:1}80%{transform:translateY(-65px);opacity:1}95%,100%{transform:translateY(-84px);opacity:0}}
+@keyframes proton-route{0%{transform:translateX(0);opacity:0}10%,84%{opacity:1}93%,100%{transform:translateX(142px);opacity:0}}
+@keyframes ev-dock{0%,12%{transform:translateY(-21px)}52%,90%{transform:translateY(0)}100%{transform:translateY(-21px)}}
+@keyframes protein-adsorb{0%,10%{transform:translateY(-38px)}55%,90%{transform:translateY(0)}100%{transform:translateY(-38px)}}
+@keyframes protein-repel{0%,100%{transform:translateY(-22px)}47%{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}
+.mv.affinity-contact{animation:affinity-contact 5s ease-in-out infinite}
+@keyframes affinity-contact{0%,25%,100%{opacity:.12}52%,90%{opacity:1}}
+.mv.chart-reveal{animation:chart-reveal 1.6s cubic-bezier(.2,.6,.25,1) both}
+@keyframes chart-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html[data-motion=off] .mv.chart-reveal,.freeze .mv.chart-reveal{animation:none}
+@media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}

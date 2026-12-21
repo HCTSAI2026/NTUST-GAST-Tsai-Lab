@@ -124,37 +124,83 @@ if(d===4&&b){
  art+=arrow(328,347,166,347,deep)+L(343,352,f('越負，堆疊越穩定','More negative = more stable'),18,deep)
 }
 if(d===5&&!b){
- art+=a1(f('游離添加劑與骨架固定酸基','Mobile additive vs. bound acid sites'))
- art+=rect(3,67,182,288,'#fff6e9')+rect(199,67,441,288,'#edf7fa')
- art+=T(94,100,f('小分子','Small solutes'),21,amber)+T(416,100,f('磺酸化 COF 或 COP  /  PBI','Sulfonated COF or COP  /  PBI'),22,ink)
- for(let j=0;j<6;j++) art+=path(`M16 ${184+j*22} q45 -32 77 -2 t76 -4`,'#c1ada0',3)
- for(let j=0;j<3;j++) art+=mov('escape',dot(40+49*j,184+j*31,9,url('o')),-j*.86)
- art+=arrow(90,223,103,129,amber)+T(94,333,f('可隨液體流失','Can leach out'),19,amber)
- const n=3
- for(let i=0;i<n;i++){
- let x=265+137*i
- art+=hex(x,146,26,deep,2.8)+hex(x,146,15,'#83adc4',1.8)+line(x,169,x,182,deep,2.3)+T(x,204,'SO₃⁻',21,amber)
- if(i>0)art+=path(`M${x-111} 146 h18 l9 -11 17 22 10 -11 h31`,deep,2.7)
- art+=line(x,209,x,252,muted,1.6,dash)
- art+=T(x,275,'N–H⁺',20,ink,600)
- }
- art+=path('M220 286 Q259 267 302 290 T384 290 T472 290 T558 290 L615 285',ink,3)
- art+=line(238,231,589,231,aqua,2.3,dash)+arrow(587,231,612,231,aqua)+rep(3,i=>mov('hop',dot(249+123*i,231,14,url('t'))+T(249+123*i,238,'+',21,light),-i*.5))
- art+=T(417,333,f('H⁺ 沿酸鹼對與水分子傳遞','H⁺ relay via water and acid–base pairs'),20,aqua)
+ const bg='#f7fafb',soft='#edf4f7',blue='#365982',teal='#367f80',gold='#b0763f',slate='#738799';
+ art+=L(18,27,f('固定酸基，建立質子傳遞路徑','Tethered acid sites support proton transport'),19,navy,650)
+ art+=R(622,27,'Scheme 2',13,slate)+line(18,40,622,40,'#d7e2e7');
+ const cols=[{x:18,w:154,title:f('游離添加劑','Mobile additive'),sub:f('小分子摻雜','Small molecule'),c:gold},{x:182,w:215,title:'PBI / sCOF',sub:f('有序多孔骨架','Ordered framework'),c:blue},{x:407,w:215,title:'PBI / sCOP',sub:f('無定形聚合網絡','Disordered network'),c:teal}];
+ const mesh=(x,y,c)=>rep(4,i=>path(`M${x+5} ${y+i*32} C${x+32} ${y+i*32-21} ${x+55} ${y+i*32+14} ${x+82} ${y+i*32} S${x+137} ${y+i*32-15} ${x+201} ${y+i*32+2}`,c,1.65,'none','opacity=".38"'));
+ cols.forEach(({x,w,title,sub,c},j)=>{
+  art+=rect(x,52,w,254,j?'#f0f5f7':'#faf5ed',7)+L(x+11,75,title,17,c,650)+L(x+11,94,sub,12,muted,450);
+  let X=x+10,Y=117,W=w-20,H=146;
+  art+=rect(X,Y,W,H,j?'#dce9f0':'#e9ded1',5,'stroke="#c6d4dc" stroke-width="1"');
+  if(!j){
+   art+=rep(5,i=>path(`M${X+5} ${Y+17+i*26} Q${X+34} ${Y+i*26-2} ${X+66} ${Y+17+i*26} T${X+W-6} ${Y+17+i*26}`,'#b3a08a',2));
+   art+=rep(3,i=>dot(X+25+i*34,Y+98-i*17,5,gold,'#fff',1));
+   art+=line(X+W/2,173,X+W/2,120,gold,1.5,dash)+G(X+W/2,120,path('M-4 7 L0 0 4 7',gold,1.5))
+   art+=mov('acid-leach',dot(X+W/2,179,6,gold,'#fff',1));
+   art+=T(x+w/2,283,f('可能隨電解液流失','Risk of leaching'),13,gold,600)
+  }else{
+   art+=mesh(X,Y+19,'#8cabc0');
+   let shape='';
+   if(j===1){
+    // Geometric pore motifs, not an atom-resolved structural formula.
+    for(let row=0;row<2;row++)for(let k=0;k<4;k++){
+     let q=X+36+k*42+(row?9:0),r=Y+34+row*35;
+     shape+=hex(q,r,22,blue,2,30,'#eaf2f7');
+    }
+   }else{
+    const pts=[[18,18],[46,38],[62,10],[82,58],[114,30],[145,47],[176,19],[176,77],[122,82],[87,88],[40,84],[19,67]];
+    let links=[[0,1],[1,2],[1,3],[1,11],[2,4],[3,4],[3,9],[4,5],[5,6],[5,7],[5,8],[7,8],[8,9],[9,10],[10,11]];
+    shape+=links.map(([a,b])=>line(X+pts[a][0],Y+pts[a][1],X+pts[b][0],Y+pts[b][1],teal,2.1)).join('');
+    shape+=pts.map(([a,b])=>dot(X+a,Y+b,3,teal)).join('')
+   }
+   art+=shape;
+   const acidX=j===1?X+120-22*Math.cos(Math.PI/6):X+114,acidY=j===1?Y+23:Y+30;
+   art+=path(`M${acidX} ${acidY} l9 12 h7`,gold,1.6)+dot(acidX,acidY,4.3,gold,'#fff',1)
+   art+=rect(acidX+14,acidY+7,54,22,'#fffaf2',3,'stroke="#dbbf9e" stroke-width=".6"')+T(acidX+41,acidY+22,'–SO₃H',13,gold,700);
+   let routeY=Y+115,from=X+17,to=X+W-16;
+   art+=rect(X+6,routeY-17,W-12,34,'#fbfdfd',5,'opacity=".92"')+line(from,routeY,to,routeY,teal,1.8,dash)+G(to,routeY,path('M-7 -4 L0 0 -7 4',teal,2));
+   for(let i=0;i<5;i++)art+=dot(from+20+i*30,routeY,3.8,'#b8d8dc','#83aeb7',.8);
+   const ion=dot(from+3,routeY,9.4,teal,'#fff',1.2)+T(from+3,routeY+4,'H⁺',9,'#fff',700)
+   art+=mov('proton-route',ion,-j*.7);
+   art+=L(X+11,Y+139,f('PBI 基材','PBI matrix'),11,blue,600)
+   art+=T(x+w/2,283,f('酸基固定・H⁺ 傳遞','Fixed sites · H⁺ relay'),13,c,600)
+  }
+ });
+ art+=line(18,319,622,319,'#d7e2e7')+dot(26,336,4.5,gold)+L(36,340,f('骨架上的磺酸基','Tethered sulfonic acid'),12,muted)+dot(245,336,4.5,teal)+L(255,340,f('質子傳遞方向','Proton transport'),12,muted)+R(622,340,f('示意，非分子結構式','Conceptual; not a bond diagram'),11,slate)
+ art+=L(18,358,f('COF 與 COP 為分別摻雜的兩種膜；非游離硫酸根。','COF and COP are separate membrane formulations.'),11,muted)
 }
 if(d===5&&b){
- art+=a1(f('質子傳導率  ·  mS/cm','Proton conductivity  ·  mS/cm'))+R(616,36,'Fig. 6a',20,muted)
- // Approximate graphical readout. The 25 °C point is excluded because prose and x axis differ.
- const series=[['PBI/COF',[36,57,83],deep],['PBI/COP',[34,46,81],aqua],['PBI',[25,34,50],muted]]
- const X=[73,339,472],Y=v=>311-v*2.48;
- art+=rep(5,i=>line(64,Y(20*i),485,Y(20*i),'#ccdae4',1,dash)+R(49,Y(20*i)+7,''+i*20,20,muted))
- art+=rep(3,i=>T(X[i],341,['50','70','80'][i],19,ink,500))+R(620,342,'°C',21,muted)
- series.forEach(([label,vs,c],i)=>{
- let y=[83,154,221][i]
- art+=path('M'+X.map((x,k)=>x+' '+Y(vs[k])).join(' L'),c,3.4)+line(477,Y(vs[2]),500,y+3,c,1.6)
- art+=rep(3,k=>i===1?rect(X[k]-5,Y(vs[k])-5,10,10,c,1,'stroke="#fff" stroke-width="1.5"'):dot(X[k],Y(vs[k]),5.8,c,light,1.4))
- art+=L(508,y,label,21,c,650)+L(509,y+26,'≈ '+vs[2],21,c)
+ const blue='#365982',teal='#367f80',gold='#b07843',gray='#758695';
+ // Fig. 6a visual readout (mS cm−1). Round near-coincident high-temperature values to ≈80 rather than infer precision.
+ // The lowest temperature point is omitted because the prose specifies 30 °C while plotted abscissa appears at 25 °C.
+ const series=[['PBI',[25,34,50],gray],['Nafion',[51,62,80],gold],['PBI/COP',[34,46,80],teal],['PBI/COF',[36,57,83],blue]];
+ art+=L(18,27,f('質子傳導率','Proton conductivity'),20,navy,650)+R(622,27,'Fig. 6a',13,muted)+line(18,40,622,40,'#d7e2e7')
+ art+=L(18,60,'mS cm⁻¹',13,muted,500)
+ const X=[60,294,411],Y=v=>296-v*2.15;
+ for(let i=0;i<=5;i++){let val=i*20;art+=line(54,Y(val),419,Y(val),'#dbe4e9',1,i?dash:'')+R(44,Y(val)+4,String(val),12,muted)}
+ for(let i=0;i<3;i++){art+=line(X[i],Y(100),X[i],Y(0),'#edf2f5',0.9)+T(X[i],315,['50','70','80'][i],13,muted)}
+ art+=R(419,332,f('溫度 / °C','Temperature / °C'),12,muted);
+ function sym(x,y,i,c){
+  if(i===1)return G(x,y,path('M0 -5 L5 0 0 5 -5 0Z',c,1.4,'#fff'));
+  if(i===2)return rect(x-4.5,y-4.5,9,9,'#fff',1,'stroke="'+c+'" stroke-width="2"');
+  if(i===3)return dot(x,y,4.2,c,'#fff',1.2);
+  return dot(x,y,4,'#fff',c,1.6)
+ }
+ let chartTrace='';
+ series.forEach(([name,vals,c],i)=>{
+  chartTrace+=path('M'+X.map((x,k)=>x+' '+Y(vals[k])).join(' L'),c,i>=2?2.8:2.15,'none',i===1?'stroke-dasharray="7 4"':'')
+  chartTrace+=X.map((x,k)=>`<g><title>${name} · ${[50,70,80][k]} °C · ≈${vals[k]} mS cm⁻¹</title>${sym(x,Y(vals[k]),i,c)}</g>`).join('')
  })
+ art+=mov('chart-reveal',chartTrace)
+ art+=rect(442,55,180,260,'#f2f6f8',7)+L(455,79,f('80 °C 對照','At 80 °C'),15,navy,650);
+ [3,2,1,0].forEach((i,j)=>{
+  let [name,vals,c]=series[i],y=113+j*48;
+  art+=sym(458,y-5,i,c)+L(471,y,name,15,c,650)+R(609,y+1,'≈'+vals[2],20,c,650)
+  if(j<3)art+=line(455,y+15,609,y+15,'#dce5ea')
+ })
+ art+=L(455,306,'mS cm⁻¹',11,muted);
+ art+=line(18,340,622,340,'#d7e2e7')+L(18,357,f('依原圖讀取約值；高溫接近的數值取整，非原始數據表。','Approximate plot readings; near-coincident values rounded.'),11,muted);
 }
 if(d===6&&!b){
  art+=a1(f('果膠 / PVA  ·  兩種添加物','Pectin / PVA  ·  two additives'))
@@ -210,17 +256,72 @@ function EV(x,y,r){
  return G(x,y,dot(0,0,45,'#fff2dc','#ecac65',7)+dot(0,0,39,'none',amber,1.6)+rep(36,i=>G(0,0,dot(46,0,2.5,'#fff0cc','#a7642b',.8)+dot(39,0,2,warm)+line(41,0,44,0,amber,1.1),'',1,10*i))+rep(7,i=>G(0,0,rect(36,-4,17,8,url('t'),3),'',1,20+i*51))+rep(7,i=>dot(...rad(12+i*2,i*4.3),3,warm)),'',r/50)
 }
 if(d===8&&!b){
- art+=a1(f('血漿中的蛋白與細胞外囊泡','Proteins and vesicles in plasma'))
- art+=frame(27,92,'EV',warm)+frame(120,92,f('血漿蛋白','Proteins'),'#8d9db3')+frame(309,92,f('肝素','Heparin'),ink)+frame(457,92,'mPEG2000',aqua)
- art+=rep(2,j=>{
- let v=path('M-152 56 Q0 20 152 56 V89 H-152Z','#5c97bf',1.9,url('blur'))
- v+=path('M-21 42 C-43 5 27 5 -2 -28 Q-12 -36 0 -39 M23 42 C3 19 50 0 30 -44',ink,4.6)
- v+=EV(5,-84,48)
- if(j)v+=rep(35,k=>{let a=-143+k*8.4;return G(a,39+17*(a/152)**2,path('M0 0 q-7 -6 0 -15 t0 -15 t0 -16',k%2?aqua:'#74c9c9',3.1)+dot(0,-45,3,mint))})
- v+=rep(8,k=>{let x=[-130,-104,-77,-48,55,81,107,133][k];let y=j?-57+21*Math.sin(k*3.7):22+x*x*.00094;let h=protein(x,y,.94,k%3===1);return j?mov('hovering',h,-k*.7):h})
- if(!j)v+=rep(5,k=>protein([-85,-52,52,89,119][k],-5+6*Math.sin(k*7),.91,k===3))
- return G(160+320*j,243,v)+T(160+j*320,355,j?'mPEG/Hep-GMs':'Hep-GMs',21,j?aqua:ink)
- })
+ const gel='#dbe9ef',blue='#365982',peg='#4a8889',gold='#b9874e',grey='#8d9eae';
+ art+=L(18,27,f('肝素親和捕捉與 mPEG 抗沾附','Heparin affinity and mPEG antifouling'),20,navy,650)+line(18,40,622,40,'#d7e2e7')
+ const ring=(x,y,r,c)=>hex(x,y,r,c,1.5,30,'#fafcfd');
+ function sugarChain(x,y,ang=0,len=5){
+  let h='';
+  // Linked saccharide symbols, not an exact heparin sequence or linkage map.
+  for(let k=0;k<len;k++){
+   const xx=(k%2?3:-3),yy=-k*10.5-7;
+   if(k)h+=line(k%2?-3:3,yy+7,xx,yy+4,blue,1.2)
+   h+=ring(xx,yy,5.2,blue)+line(xx+5,yy,xx+9,yy,blue,1.1)+dot(xx+10,yy,1.5,blue)
+  }
+  return G(x,y,dot(0,0,2.7,blue,'#fff',.7)+h,'',1,ang)
+ }
+ function pegChain(x,y,h,k){
+  const sway=(k%2?1:-1)*(3+k%4),d=`M0 0 C${sway} ${-h*.18} ${-sway*1.4} ${-h*.32} ${sway} ${-h*.49} S${-sway*1.1} ${-h*.79} ${sway*.22} ${-h}`;
+  return G(x,y,path(d,peg,1.75)+dot(0,0,2.1,peg)+dot(sway*.22,-h,1.8,peg),'',1,(k%5-2)*3)
+ }
+ const protein2=(x,y,scale=1,ig=false)=>G(x,y,ig?path('M0 10 V0 L-7 -9 M0 0 L7 -9',grey,4.6):path('M-10 -4 Q-12 -12 -4 -10 Q1 -16 8 -8 Q15 -8 12 0 Q16 8 4 10 Q-4 15 -9 7 Q-15 1 -10 -4Z','#a0afbb',.9,'#c4cfd7')+path('M-6 -3 Q0 -8 5 -1 T8 5','#8da0b0',1.1),'',scale);
+ function vesicle(x,y){
+  let h=dot(0,0,34,'#fff7e9','#c99a64',1.7)+dot(0,0,29,'none','#d8b889',1.2);
+  h+=rep(32,k=>G(0,0,dot(34,0,1.6,'#fff6e5','#bc945d',.7)+dot(29,0,1.25,'#b98652')+line(30.4,0,32.3,0,'#c6a16e',.8),'',1,k*11.25));
+  h+=rep(6,k=>G(0,0,rect(28,-2.5,13,5,'#6b9bab',2),'',1,k*60+30))
+  h+=path('M-14 -5 Q-6 -15 3 -4 T12 8','#d2a56e',1.5,'none','opacity=".7"')+dot(-8,9,2.4,gold)+dot(12,-11,2.4,gold);
+  return G(x,y,h)
+ }
+ for(let j=0;j<2;j++){
+  const x=18+j*308,w=296,base=(x0)=>246+19*((x0-148)/134)**2;
+  art+=rect(x,50,w,264,j?'#eef7f7':'#f7f8fa',7)+L(x+12,72,j?'mPEG2000 / Hep-GMs':'Hep-GMs',16,j?peg:blue,650)
+  art+=L(x+12,89,j?f('抗沾附水合層','Hydrated antifouling layer'):f('易共分離血漿蛋白','Plasma protein co-isolation'),12,muted)
+  // Curved bead interface; all polymer attachment points sit on the exact curve.
+  art+=G(x,0,path('M14 265 Q148 227 282 265 L282 292 H14Z','#91afc1',1.3,gel)+path('M14 265 Q148 227 282 265','#7e9eb3',1.7))
+  const surf=u=>246+19*((u-148)/134)**2;
+  if(j){
+   art+=G(x,0,path('M20 235 Q148 196 276 235 L282 265 Q148 227 14 265Z','none',0,'#b5d9d9','opacity=".34"'));
+   for(let k=0;k<21;k++){
+    let u=24+k*12.2;
+    // Leave heparin roots independent; no PEG chain is painted through a heparin attachment point.
+    if(Math.abs(u-124)<8||Math.abs(u-169)<8)continue;
+    art+=pegChain(x+u,surf(u),30+5*Math.sin(k*1.8),k)
+   }
+  }
+  art+=sugarChain(x+124,surf(124),-7,5)+sugarChain(x+169,surf(169),8,5);
+  // Draw EV receptor contact as dashed noncovalent interactions, outside vesicle bilayer.
+  art+=mov('ev-dock',vesicle(x+147,151),-j*.5)
+  art+=mov('affinity-contact',line(x+115,195,x+130,182,gold,1.5,'stroke-dasharray="2.5 3.5"')+line(x+177,195,x+165,182,gold,1.5,'stroke-dasharray="2.5 3.5"'),-j*.5)
+  art+=path(`M${x+171} 191 L${x+201} 169 H${x+279}`,gold,1.1,'none')
+  art+=R(x+279,148,f('親和作用','Affinity binding'),12,gold,700)
+  art+=R(x+279,161,f('非共價','Noncovalent'),10,gold)
+  if(!j){
+   art+=protein2(x+30,surf(30)-7,.88,true)+protein2(x+64,surf(64)-10,.92)+protein2(x+212,surf(212)-9,.95)+protein2(x+258,surf(258)-9,.95,true)
+   art+=mov('protein-adsorb',protein2(x+91,surf(91)-11,.88),-.4)+mov('protein-adsorb',protein2(x+238,surf(238)-11,.9),-1.9)
+   art+=protein2(x+55,170,.9)+protein2(x+241,185,.86)
+  }else{
+   art+=mov('protein-repel',protein2(x+39,202,.92,true),-.6)+mov('protein-repel',protein2(x+78,195,.92),-1.8)+mov('protein-repel',protein2(x+228,195,.9),-1)+mov('protein-repel',protein2(x+261,202,.92,true),-2.3)
+   art+=G(x+46,219,path('M-4 -6 L0 -12 4 -6 M0 -12 V5',peg,1.55))+G(x+245,216,path('M-4 -6 L0 -12 4 -6 M0 -12 V5',peg,1.55))
+   art+=L(x+12,288,f('mPEG 水合與空間阻隔','Hydration + steric exclusion'),11,peg,650)
+  }
+  art+=R(x+281,304,f('明膠微球','Gelatin microsphere'),10,muted)
+ }
+ art+=line(18,325,622,325,'#d7e2e7')
+ art+=dot(23,341,5,'#fff7e9',gold,1.5)+L(34,345,'EV',12,navy)
+ art+=protein2(100,341,.6)+L(111,345,f('血漿蛋白','Plasma protein'),12,navy)
+ art+=ring(259,341,5,blue)+L(270,345,f('肝素醣鏈','Heparin'),12,blue)
+ art+=path('M391 345 q-5 -4 0 -8 t0 -7',peg,1.7)+L(402,345,'mPEG –OCH₃',12,peg)
+ art+=R(622,345,f('示意圖','Schematic'),11,muted)
+ art+=L(18,361,f('鏈長與數量僅示意；虛線表肝素與 EV 表面蛋白的親和作用。','Chain lengths/counts illustrative; dashed lines show heparin–EV affinity.'),10,muted)
 }
 if(d===8&&b){
  art+=a1(f('檢體  /  混合臨床血漿','Pooled clinical plasma'))+R(619,36,'0.5 mL',21,muted)

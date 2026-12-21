@@ -298,8 +298,8 @@ const studies = [
    [
     "固定酸基",
     "Tethered sites",
-    "金色位點代表骨架上的磺酸基。相較於游離小分子，固定在高分子填料上的酸基較不易隨液體溢散。此圖說明設計原理，未量化流失率。",
-    "Gold sites represent sulfonic acids bound to the framework. Immobilizing them is intended to limit loss into the liquid. No leaching percentage is inferred.",
+    "金色位點是共價連在 COF 或 COP 骨架上的磺酸基（–SO₃H），不是游離硫酸根。兩種填料分別摻入 PBI 膜；固定酸基的設計降低流失風險，圖中不代表實測流失率。",
+    "Gold sites denote tethered sulfonic acid groups (–SO₃H), not free sulfate. COF and COP are separate PBI composite formulations; leaching is qualitative.",
     43,
     63
    ],
@@ -324,14 +324,14 @@ const studies = [
    [
     "酸基固定，質子仍能傳遞",
     "Fixed sites, mobile protons",
-    "小分子可以整個擴散出去。把磺酸基連在 COF 或 COP 骨架上，質子就能在水與 PBI 位點之間轉移，酸基仍留在骨架上。",
-    "Mobile additives can diffuse out. Tethered sulfonic groups stay on the filler while protons transfer through water and PBI sites."
+    "游離小分子添加劑可能隨電解液流失。固定在 sCOF 或 sCOP 骨架上的磺酸基仍留在填料上；PBI 的苯並咪唑位點與水合氫鍵網絡有助於質子傳遞。圖為材料尺度示意，並非化學結構式。",
+    "Mobile additives may leach. Sulfonic acid sites tethered to sCOF or sCOP remain on the filler; hydrated hydrogen-bond networks and PBI benzimidazole sites support proton transport. This is a conceptual diagram, not a structural formula."
    ],
    [
     "兩種複合膜皆優於純 PBI",
     "Both composites exceed neat PBI",
-    "80 °C 時，PBI/COF、PBI/COP 和 PBI 的質子傳導率分別約為 83、81 和 50 mS/cm，均依 Fig. 6a 讀圖。",
-    "At 80 °C the approximate conductivities were 83, 81 and 50 mS/cm for PBI/COF, PBI/COP and PBI respectively, read from Fig. 6a."
+    "Fig. 6a 顯示兩種複合膜皆提升質子傳導；80 °C 時 PBI/COF 約 83、PBI/COP 與 Nafion 均約 80、純 PBI 約 50 mS/cm。數值為原圖約讀值，高溫接近的數值取整；低溫點因正文與圖軸溫度標示不一致未列入。",
+    "Fig. 6a shows higher conductivity for both composites than neat PBI. At 80 °C: PBI/COF ≈83, PBI/COP and Nafion ≈80, neat PBI ≈50 mS/cm. Plot readings, close endpoint values rounded; the lowest-temperature point is omitted because the text and plot differ."
    ]
   ],
   "journal": "ACS Appl. Mater. Interfaces",
@@ -532,8 +532,8 @@ const studies = [
    [
     "非特異性吸附",
     "Plasma interface • Fouling",
-    "兩側皆有肝素。左側可見背景蛋白黏附，右側 mPEG 水合層減少直接接觸，肝素仍可抓住 EV。分子數量僅示意。",
-    "Both surfaces present heparin. On the right a hydrated brush limits contact with unwanted proteins while retaining EV binding. Counts are illustrative."
+    "肝素醣鏈及 mPEG2000 分別固定於明膠微球表面；肝素與 EV 表面蛋白產生非共價親和作用（虛線），mPEG 的游離端為甲氧基（–OCH₃），水合與空間阻隔減少血漿蛋白非特異性吸附。鏈長、數量與接枝位置為示意，非實測分子結構。",
+    "Heparin saccharide chains and mPEG2000 are independently attached to gelatin. Dashed lines indicate noncovalent affinity for EV surface proteins; free methoxy termini (–OCH₃) and hydration/steric barriers reduce nonspecific plasma protein adsorption. Chain lengths, counts and grafting positions are schematic."
    ],
    [
     "混合臨床血漿的分析結果",
