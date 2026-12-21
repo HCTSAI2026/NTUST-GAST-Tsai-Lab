@@ -168,61 +168,25 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 .mail-actions a:focus-visible,.mail-actions button:focus-visible{outline:2px solid #436c88;outline-offset:3px;}
 #draftStatus:empty{display:none;}
 </style><style>
-#peopleGrid .portrait-switch .portrait-layer{transform-origin:50% 0;transition:opacity .55s cubic-bezier(.25,.7,.3,1);object-fit:cover}
-#peopleGrid .portrait-switch.is-toggled :is(.portrait-art,.portrait-art-label){opacity:1}
+/* F² portraits. Equal aspect ratio in the gallery, the editor and the pair view. */
+#peopleGrid .portrait-switch{touch-action:manipulation;background:#c8d9e6}
+.ps-surface,.ps-image{position:absolute;inset:0;display:block;pointer-events:none;background:#c8d9e6}
+.ps-surface{overflow:hidden;isolation:isolate}
+.ps-image{transform-origin:50% 0;transition:none!important}
+.ps-surface .ps-image>canvas{position:absolute;display:block;top:-10%;left:-12.5%;width:125%;height:120%;max-width:none;pointer-events:none}
+.ps-surface .ps-image>img,#portraitEditor .pe-preview .ps-image>img,#peopleGrid .portrait-switch .ps-image>img{position:absolute;inset:0;margin:0;max-height:none;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0;pointer-events:none;opacity:1;transform:none;transition:none}
+.ps-surface.ps-ink{opacity:0;transition:opacity .4s cubic-bezier(.44,.08,.56,.92)}
+#peopleGrid .portrait-switch.is-toggled :is(.ps-ink,.portrait-art-label){opacity:1}
 #peopleGrid .portrait-switch.is-toggled .portrait-flat-label{opacity:0}
-#peopleGrid .portrait-switch .portrait-flat{filter:contrast(1.055) saturate(1.04)}
-#peopleGrid .portrait-edition{font-size:12px;line-height:1.35}
-#peopleGrid .portrait-original{font-size:13px;min-height:34px}
-#peopleGrid .portrait-switch{touch-action:manipulation}
-#peopleGrid .portrait-switch img[src="./assets/portrait-yohannis-flat-v20.webp"]{filter:none;transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-yohannis-semi-v20.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-ritta-flat-v17.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-02-semi-v7.webp"]{transform:translate(1.1%,-2.74%) scale(1.07);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-rizka-flat-v21.webp"]{transform:translate(-0.95%,-2.58%) scale(1.134);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-rizka-semi-v21.webp"]{transform:translate(2.42%,-2.78%) scale(1.147);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-04-flat-v7.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-04-semi-v7.webp"]{transform:translate(-0.35%,-0.45%) scale(1.01);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-pha-flat-v17.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-pha-semi-v17.webp"]{transform:translate(-0.55%,-1.08%) scale(1.015);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-shiferaw-flat-v21.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-shiferaw-semi-v21.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-bong-flat-v22.webp"]{transform:translate(-1.88%,-10%) scale(1.44);mask-image:none;object-position:50% 0%;object-fit:cover;filter:none}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-bong-semi-v22.webp"]{transform:translate(-1.25%,-10.06%) scale(1.44);mask-image:none;object-position:50% 0%;object-fit:cover;filter:none}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-hank-flat-v17.webp"]{transform:translate(0.4%,-0.5%) scale(1.018);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-08-semi-v7.webp"]{transform:translate(6.28%,-3.49%) scale(1.223);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-yingjun-flat-v22.webp"]{transform:translate(-3.75%,-0.66%) scale(1.106);mask-image:none;object-position:50% 0%;object-fit:cover;filter:none}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-yingjun-semi-v22.webp"]{transform:translate(-1.8%,0%) scale(1.108);mask-image:none;object-position:50% 0%;object-fit:cover;filter:none}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-wen-flat-v17.webp"]{transform:translate(2.2%,-0.68%) scale(1.066);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-10-semi-v7.webp"]{transform:translate(3.27%,-2.14%) scale(1.09);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-mira-flat-v17.webp"]{transform:translate(0%,-0.25%) scale(1.077);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-11-semi-v7.webp"]{transform:translate(1.45%,-4.2%) scale(1.184);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-tim-flat-v17.webp"]{transform:translate(2.3%,-0.5%) scale(1.226);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-tim-semi-v17.webp"]{transform:translate(3.2%,-1.02%) scale(1.223);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-justin-flat-v16.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-justin-semi-v14.webp"]{transform:translate(0.1%,-3.64%) scale(1.132);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-nasya-flat-v17.webp"]{transform:translate(0%,-1.5%) scale(1.017);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-14-semi-v7.webp"]{transform:translate(-1.24%,-0.29%) scale(1.11);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-harry-flat-v21.webp"]{transform:translate(-2.85%,-3.18%) scale(1.105);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-harry-semi-v21.webp"]{transform:translate(-2.21%,-3.35%) scale(1.106);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-chiu-flat-v17.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-16-semi-v7.webp"]{transform:translate(2.05%,-2.38%) scale(1.07);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-huang-flat-v17.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-semi-17.webp"]{transform:translate(-1.71%,-4.36%) scale(1.225);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-annie-flat-v17.webp"]{transform:none;mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-18-semi-v7.webp"]{transform:translate(-1.08%,-0.1%) scale(1.025);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-student-willa-flat-v17.webp"]{transform:translate(-1.56%,-0.57%) scale(1.04);mask-image:none;object-position:50% 0%;object-fit:cover}
-#peopleGrid .portrait-switch img[src="./assets/portrait-framed-19-semi-v7.webp"]{transform:translate(5.86%,-1.39%) scale(1.129);mask-image:none;object-position:50% 0%;object-fit:cover}
-</style><style>
-#peopleGrid .portrait-switch{background:#c8d9e6}
-#peopleGrid .portrait-switch::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to top,#c8d9e6 0%,rgba(200,217,230,.78) 7%,transparent 22%),linear-gradient(90deg,#c8d9e6,transparent 14%,transparent 86%,#c8d9e6);opacity:.87}
-#peopleGrid .portrait-switch:has(.portrait-flat:is([src^="./assets/portrait-student-"],[src="./assets/portrait-yohannis-flat-v20.webp"],[src="./assets/portrait-framed-04-flat-v7.webp"]))::after{display:none}
-#peopleGrid .portrait-switch.is-toggled .portrait-flat{opacity:0}
-/* Fade the opaque artwork over a fixed base so the background never flashes. */
-#peopleGrid :is(#bong-lai-zhi,#yingjun) .portrait-switch:not(.pe-custom) .portrait-flat{opacity:1}
+.ps-surface .ps-image.ps-print{filter:contrast(1.055) saturate(1.04)}
 #peopleGrid .portrait-switch .portrait-edition{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#eef5f9ed;color:#25405a;padding:4px 8px;font-size:12px}
-</style><style>
-</style><style>#peopleGrid .portrait-switch:has(img[src="./assets/portrait-justin-flat-v16.webp"])::after{display:none}</style><style>#portraitEditToolbar{display:flex;justify-content:flex-end;margin:16px 0 24px}
+#peopleGrid .portrait-edition{font-size:12px;line-height:1.35}
+@media (max-width:560px){#peopleGrid .portrait-switch .portrait-edition{font-size:clamp(8px,2.5vw,11px);letter-spacing:0}}
+#peopleGrid .portrait-original{font-size:13px;min-height:34px}
+[data-motion=off] .ps-surface.ps-ink{transition:none}
+@media(prefers-reduced-motion:reduce){.ps-surface.ps-ink{transition:none}}
+
+#portraitEditToolbar{display:flex;justify-content:flex-end;margin:16px 0 24px}
 #portraitEditToolbar button,.person .portrait-adjust{font:inherit;color:#284a6b;border:1px solid #a8bac8;background:#f4f7f9;border-radius:4px;padding:8px 12px;cursor:pointer}
 .person .portrait-adjust{font-size:12px;margin:8px 0 0;display:block;padding:5px 9px}
 #portraitEditor{width:min(900px,calc(100% - 24px));max-height:94dvh;border:1px solid #c0cdd7;background:#fcfdfd;color:#223648;padding:0;border-radius:12px;overflow:auto;box-shadow:0 16px 80px #13283a33}
@@ -251,7 +215,37 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 #portraitEditor .pe-guides[hidden]{display:none}
 #peopleGrid .portrait-switch.pe-custom::after{display:none!important}
 @media(max-width:650px){#portraitEditor .pe-main{grid-template-columns:1fr;gap:12px}#portraitEditor .pe-pair{max-width:420px;margin:auto}#portraitEditor .pe-preview{max-height:34dvh}#portraitEditor h2{font-size:20px}#portraitEditor .pe-info{margin-bottom:10px}}
-</style><style>#peopleGrid .portrait-switch img[src="./assets/portrait-ganesh-flat-v13.webp"]{transform:translate(0%,-0.3%) scale(1.095);mask-image:none;object-position:50% 0%;object-fit:cover}#peopleGrid .portrait-switch img[src="./assets/portrait-ganesh-semi-v13.webp"]{transform:translate(0%,-0.47%) scale(1.11);mask-image:none;object-position:50% 0%;object-fit:cover}#peopleGrid .portrait-switch:has(img[src="./assets/portrait-ganesh-flat-v13.webp"])::after{display:none}</style><link rel="stylesheet" href="./research/home.css"><link rel="stylesheet" href="./research/motion.css?v=21"><style>
+#portraitEditToolbar{gap:8px;flex-wrap:wrap}
+#portraitEditor .pe-preview{max-height:none}
+#portraitEditor .pe-preview .pe-guides,.ps-window .pe-guides{z-index:2}
+#portraitEditor .ps-image>img{transform:none!important}
+#portraitEditor .pe-guides,.ps-window .pe-guides{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - .5px),#fff9 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(4% - .6px),#fffc 4%,transparent calc(4% + .6px),transparent calc(36% - .6px),#fffc 36%,transparent calc(36% + .6px),transparent calc(66.4% - .6px),#fffc 66.4%,transparent calc(66.4% + .6px))}
+#psCompare{width:min(1120px,calc(100vw - 40px),max(690px,calc(149dvh - 284px)));max-width:calc(100vw - 24px);max-height:96dvh;background:#fff;color:#132e42;border:none;border-radius:10px;padding:0 28px;box-shadow:0 12px 70px #12283a26;font-size:14px;margin:auto}
+#psCompare::backdrop{background:#14243199;backdrop-filter:blur(5px)}
+#psCompare .ps-head,#psCompare .ps-foot,#psCompare .ps-pager,#psCompare label{display:flex;align-items:center;gap:12px}
+#psCompare .ps-head,#psCompare .ps-foot{justify-content:space-between;background:#fff;position:sticky;z-index:3}
+#psCompare .ps-head{top:0;padding:13px 0 12px;border-bottom:1px solid #cad5db}
+#psCompare .ps-foot{bottom:0;padding:10px 0;margin-top:16px;border-top:1px solid #cad5db}
+#psCompare h2{font:600 20px/1.3 var(--sans);letter-spacing:.02em;margin:0}
+#psCompare .ps-key{margin-left:auto;font-size:14px;color:#38536a}
+#psCompare button{background:#fff;color:#253f55;cursor:pointer;border:1px solid #b6c9d4;border-radius:50%;font:400 20px/1 var(--sans);width:36px;height:36px;display:grid;place-items:center;padding:0}
+#psCompare button:hover{background:#f1f5f8}
+#psCompare button:focus-visible{outline:2px solid #355c78;outline-offset:1px}
+#psCompare button:disabled{opacity:.33;cursor:default}
+#psCompare label{cursor:pointer;font-size:13px;color:#485f70;gap:6px}
+#psCompare input{margin:0;accent-color:#1d4e6f}
+#psCompare .ps-count{font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+#psPairs{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;padding-top:16px}
+#psPairs figure{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+#psPairs figcaption{grid-column:1/-1;font:600 16px/1.35 var(--sans);color:#142c40;text-align:left}
+#psPairs .ps-index{display:inline-block;font:italic 16px/1.3 var(--serif);color:#4e708a;margin-right:10px}
+#psPairs .ps-window{position:relative;background:#c9dce9;overflow:hidden;aspect-ratio:4/5;isolation:isolate}
+#psPairs:not(.ps-lines) .pe-guides{display:none}
+@media(max-width:740px){#psCompare{width:calc(100% - 24px);padding:0 14px}#psPairs{grid-template-columns:1fr}#psCompare h2{font-size:16px}#psCompare .ps-key{font-size:11px;line-height:1.5}#psCompare .ps-head{gap:8px}#psCompare .ps-close{flex-shrink:0}#psCompare .ps-foot{gap:4px}#psCompare .ps-pager{gap:8px}#psPairs figcaption{font-size:14px}}
+@media(max-width:650px){#portraitEditor .pe-pair{max-width:min(420px,54dvh)}}
+@media(max-width:410px){#portraitEditToolbar button{font-size:12px;padding:8px}}
+</style>
+<link rel="stylesheet" href="./research/home.css"><link rel="stylesheet" href="./research/motion.css?v=21"><style>
 #science .story-art{background:#f5f9fc;min-height:0;height:auto;aspect-ratio:1.38}
 #science .story-art::before{display:none}#storySvg{position:absolute;inset:10% 2% 10%;display:grid;place-items:center}
 #science #storySvg svg,#science #storySvg img{position:static;display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;max-height:100%}
@@ -552,11 +546,12 @@ const key='f2-portrait-settings-v1', people=DATA.people, editable=people.filter(
 const loc=(z,e)=>document.documentElement.dataset.locale==='en'?e:z;
 const defaults={"./assets/portrait-yohannis-flat-v20.webp":{"x":0,"y":0,"z":1},"./assets/portrait-yohannis-semi-v20.webp":{"x":0,"y":0,"z":1},"./assets/portrait-ganesh-flat-v13.webp":{"x":0,"y":-0.3,"z":1.095},"./assets/portrait-ganesh-semi-v13.webp":{"x":0,"y":-0.47,"z":1.11},"./assets/portrait-student-ritta-flat-v17.webp":{"x":0,"y":0,"z":1},"./assets/portrait-framed-02-semi-v7.webp":{"x":1.1,"y":-2.74,"z":1.07},"./assets/portrait-student-rizka-flat-v21.webp":{"x":-1,"y":2,"z":0.93},"./assets/portrait-student-rizka-semi-v21.webp":{"x":9,"y":-3.5,"z":1.13},"./assets/portrait-framed-04-flat-v7.webp":{"x":0,"y":0,"z":1},"./assets/portrait-framed-04-semi-v7.webp":{"x":-0.35,"y":-0.45,"z":1.01},"./assets/portrait-student-pha-flat-v17.webp":{"x":0,"y":0,"z":1},"./assets/portrait-student-pha-semi-v17.webp":{"x":-0.55,"y":-1.08,"z":1.015},"./assets/portrait-student-shiferaw-flat-v21.webp":{"x":0,"y":0,"z":1},"./assets/portrait-student-shiferaw-semi-v21.webp":{"x":0,"y":0,"z":1},"./assets/portrait-student-bong-flat-v22.webp":{"x":-1.1,"y":-1.4,"z":1.044},"./assets/portrait-student-bong-semi-v22.webp":{"x":-1.55,"y":-2.2,"z":1.052},"./assets/portrait-student-hank-flat-v17.webp":{"x":0.4,"y":-0.5,"z":1.018},"./assets/portrait-framed-08-semi-v7.webp":{"x":6.28,"y":-3.49,"z":1.223},"./assets/portrait-student-yingjun-flat-v22.webp":{"x":-4.1,"y":-0.35,"z":1.092},"./assets/portrait-student-yingjun-semi-v22.webp":{"x":-3.39,"y":-0.03,"z":1.089},"./assets/portrait-student-wen-flat-v17.webp":{"x":2.2,"y":-0.68,"z":1.066},"./assets/portrait-framed-10-semi-v7.webp":{"x":3.27,"y":-2.14,"z":1.09},"./assets/portrait-student-mira-flat-v17.webp":{"x":0,"y":-0.25,"z":1.077},"./assets/portrait-framed-11-semi-v7.webp":{"x":1.45,"y":-4.2,"z":1.184},"./assets/portrait-student-tim-flat-v17.webp":{"x":2.3,"y":-0.5,"z":1.226},"./assets/portrait-student-tim-semi-v17.webp":{"x":3.2,"y":-1.02,"z":1.223},"./assets/portrait-justin-flat-v16.webp":{"x":0,"y":0,"z":1},"./assets/portrait-justin-semi-v14.webp":{"x":0.1,"y":-3.64,"z":1.132},"./assets/portrait-student-nasya-flat-v17.webp":{"x":0,"y":-1.5,"z":1.017},"./assets/portrait-framed-14-semi-v7.webp":{"x":-1.24,"y":-0.29,"z":1.11},"./assets/portrait-student-harry-flat-v21.webp":{"x":-2.85,"y":-3.18,"z":1.105},"./assets/portrait-student-harry-semi-v21.webp":{"x":-2.21,"y":-3.35,"z":1.106},"./assets/portrait-student-chiu-flat-v17.webp":{"x":0,"y":0,"z":1},"./assets/portrait-framed-16-semi-v7.webp":{"x":2.05,"y":-2.38,"z":1.07},"./assets/portrait-student-huang-flat-v17.webp":{"x":0,"y":0,"z":1},"./assets/portrait-semi-17.webp":{"x":-1.71,"y":-4.36,"z":1.225},"./assets/portrait-student-annie-flat-v17.webp":{"x":0,"y":0,"z":1},"./assets/portrait-framed-18-semi-v7.webp":{"x":-1.08,"y":-0.1,"z":1.025},"./assets/portrait-student-willa-flat-v17.webp":{"x":-1.56,"y":-0.57,"z":1.04},"./assets/portrait-framed-19-semi-v7.webp":{"x":5.86,"y":-1.39,"z":1.129}};
 // Map saved framing onto the new portraits without modifying local adjustments.
-const expandedFrames={"./assets/portrait-student-rizka-flat-v21.webp":{"x":-0.95,"y":-2.58,"z":1.134},"./assets/portrait-student-rizka-semi-v21.webp":{"x":2.42,"y":-2.78,"z":1.147},"./assets/portrait-student-bong-flat-v22.webp":{"x":-1.88,"y":-10,"z":1.44},"./assets/portrait-student-bong-semi-v22.webp":{"x":-1.25,"y":-10.06,"z":1.44},"./assets/portrait-student-yingjun-flat-v22.webp":{"x":-3.75,"y":-0.66,"z":1.106},"./assets/portrait-student-yingjun-semi-v22.webp":{"x":-1.8,"y":0,"z":1.108}};
+const flatSources=new Set(Object.values(DATA.portraitFlat));
+const expandedFrames={"./assets/portrait-yohannis-flat-v20.webp":{"x":0,"y":0.199,"z":0.95025},"./assets/portrait-yohannis-semi-v20.webp":{"x":-0.118,"y":0.505,"z":0.9436},"./assets/portrait-ganesh-flat-v13.webp":{"x":-0.114,"y":0.322,"z":1.10802,"a":-0.115},"./assets/portrait-ganesh-semi-v13.webp":{"x":-0.264,"y":0.955,"z":1.10748,"a":0.115},"./assets/portrait-student-ritta-flat-v17.webp":{"x":-0.833,"y":1.466,"z":0.95025},"./assets/portrait-framed-02-semi-v7.webp":{"x":0.005,"y":-0.737,"z":1.00965},"./assets/portrait-student-rizka-flat-v21.webp":{"x":-0.177,"y":-4.417,"z":1.20616},"./assets/portrait-student-rizka-semi-v21.webp":{"x":3.694,"y":-4.604,"z":1.21267},"./assets/portrait-framed-04-flat-v7.webp":{"x":0.422,"y":3.35,"z":0.92217,"a":0.435},"./assets/portrait-framed-04-semi-v7.webp":{"x":-0.586,"y":2.719,"z":0.90624,"a":-0.435},"./assets/portrait-student-pha-flat-v17.webp":{"x":-0.447,"y":1.489,"z":0.91765,"a":0.365},"./assets/portrait-student-pha-semi-v17.webp":{"x":-0.848,"y":1.266,"z":0.90906,"a":-0.365},"./assets/portrait-student-shiferaw-flat-v21.webp":{"x":0,"y":-0.004,"z":1.00107},"./assets/portrait-student-shiferaw-semi-v21.webp":{"x":0.317,"y":-0.204,"z":1.00107},"./assets/portrait-student-bong-flat-v22.webp":{"x":-1.88,"y":-10,"z":1.44},"./assets/portrait-student-bong-semi-v22.webp":{"x":-1.25,"y":-10.06,"z":1.44},"./assets/portrait-student-hank-flat-v17.webp":{"x":0.051,"y":-0.224,"z":1.03011,"a":-0.36},"./assets/portrait-framed-08-semi-v7.webp":{"x":6.704,"y":-2.919,"z":1.24868,"a":0.36},"./assets/portrait-student-yingjun-flat-v22.webp":{"x":-3.75,"y":-0.66,"z":1.106},"./assets/portrait-student-yingjun-semi-v22.webp":{"x":-1.8,"y":0,"z":1.108},"./assets/portrait-student-wen-flat-v17.webp":{"x":-1.123,"y":-0.165,"z":1.1535,"a":1.53},"./assets/portrait-framed-10-semi-v7.webp":{"x":-3.031,"y":-1.403,"z":1.16296,"a":-1.53},"./assets/portrait-student-mira-flat-v17.webp":{"x":0,"y":-0.663,"z":1.09573},"./assets/portrait-framed-11-semi-v7.webp":{"x":1.743,"y":-3.532,"z":1.17929},"./assets/portrait-student-tim-flat-v17.webp":{"x":5.16,"y":-1.866,"z":1.30692},"./assets/portrait-student-tim-semi-v17.webp":{"x":4.715,"y":-2.283,"z":1.29198},"./assets/portrait-justin-flat-v16.webp":{"x":1.808,"y":1.403,"z":0.96495,"a":1.85},"./assets/portrait-justin-semi-v14.webp":{"x":-1.537,"y":-2.241,"z":1.09451,"a":-1.85},"./assets/portrait-student-nasya-flat-v17.webp":{"x":-0.717,"y":0.951,"z":0.97632,"a":0.12},"./assets/portrait-framed-14-semi-v7.webp":{"x":-1.337,"y":2.655,"z":1.04855,"a":-0.12},"./assets/portrait-student-harry-flat-v21.webp":{"x":-3.534,"y":-3.999,"z":1.12422,"a":0.185},"./assets/portrait-student-harry-semi-v21.webp":{"x":-3.443,"y":-4.042,"z":1.11511,"a":-0.185},"./assets/portrait-student-chiu-flat-v17.webp":{"x":0.833,"y":0.896,"z":0.93134},"./assets/portrait-framed-16-semi-v7.webp":{"x":4.427,"y":-1.318,"z":0.99255},"./assets/portrait-student-huang-flat-v17.webp":{"x":-0.833,"y":1.206,"z":0.93134},"./assets/portrait-semi-17.webp":{"x":-2.339,"y":-2.61,"z":1.14546},"./assets/portrait-student-annie-flat-v17.webp":{"x":0.524,"y":1.282,"z":1.01189,"a":0.525},"./assets/portrait-framed-18-semi-v7.webp":{"x":-2.04,"y":1.568,"z":1.02682,"a":-0.525},"./assets/portrait-student-willa-flat-v17.webp":{"x":-1.962,"y":1.124,"z":1.0301},"./assets/portrait-framed-19-semi-v7.webp":{"x":4.518,"y":-0.29,"z":1.13949}};
 function artworkFrame(img,v){
  const src=img.getAttribute("src"), to=expandedFrames[src];if(!to)return v;
  const from=defaults[src], r=v.z/from.z;
- return {x:v.x+(to.x-from.x)*r,y:v.y+(to.y-from.y)*r,z:to.z*r};
+ return {x:v.x+(to.x-from.x)*r,y:v.y+(to.y-from.y)*r,z:to.z*r,a:to.a||0};
 }
 let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
 const layers=['flat','art'];let active=null,draft=null,mode='both';
@@ -566,28 +561,167 @@ function sanitize(obj){const result={};if(!obj||typeof obj!=='object')return res
 saved=sanitize(saved);
 function base(p,k){const src=(k==='flat'?DATA.portraitFlat:DATA.portraitIllustrations)[p.img];return defaults[src]||{z:1,x:0,y:0}}
 function full(p){return clone(saved[p.img]||{flat:base(p,'flat'),art:base(p,'art')})}
-function style(img,v){v=artworkFrame(img,v);img.style.setProperty('transform','translate('+v.x+'%,'+v.y+'%) scale('+v.z+')','important');img.style.setProperty('transform-origin','50% 0%','important');img.style.setProperty('mask-image','none','important');img.style.setProperty('object-position','50% 0%','important');img.style.setProperty('object-fit','cover','important')}
-function clear(img){for(const k of ['transform','transform-origin','mask-image','object-position','object-fit'])img.style.removeProperty(k)}
-const toolbar=document.createElement('div');toolbar.id='portraitEditToolbar';toolbar.innerHTML='<button type="button" id="peOpen"></button>';get('#peopleGrid').before(toolbar);
+// One rigid frame per illustration. Only the second, full-bleed surface fades.
+function style(img,v){
+ const src=img.getAttribute('src'),frame=artworkFrame(img,v);
+ let surface=img.closest('.ps-surface');
+ if(!surface){
+  surface=document.createElement('span');
+  surface.className='ps-surface'+(img.classList.contains('portrait-art')?' ps-ink':'');
+  const imageBox=document.createElement('span');imageBox.className='ps-image';
+  img.before(surface);surface.append(imageBox);imageBox.append(img);
+ }
+ const box=img.parentElement;
+ box.classList.toggle('ps-print',flatSources.has(src)&&!/yohannis-|bong-|yingjun-/.test(src));
+ box.style.transform='translate('+frame.x+'%,'+frame.y+'%) rotate('+(frame.a||0)+'deg) scale('+frame.z+')';
+ // Load edge colour only for images with part of the viewport outside the file.
+ const a=(frame.a||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const needsBorder=[-.5,.5].some(x=>[0,1].some(y=>{
+  const X=(x-frame.x/100)/frame.z,Y=(y-frame.y/100)*1.25/frame.z;
+  return Math.abs(c*X+s*Y)>.4999||c*Y-s*X<.0001||c*Y-s*X>1.2499
+ }));
+ const old=box.querySelector('canvas');
+ if(old&&old.dataset.src!==src)old.remove();
+ img.onload=null;
+ if(!needsBorder||box.querySelector('canvas'))return;
+ const extend=()=>{
+  if(!img.naturalWidth||!img.isConnected||img.getAttribute('src')!==src||box.querySelector('canvas'))return;
+  const edge=document.createElement('canvas');edge.setAttribute('aria-hidden','true');edge.dataset.src=src;
+  paintBorder(edge,img,src);box.prepend(edge);
+ };
+ if(img.complete&&img.naturalWidth)extend();else img.onload=extend;
+}
+// Border only. The full-resolution <img> covers the entire original area.
+// Continue the outer fabric/background colours into the narrow margins.
+function paintBorder(canvas,img,src){
+ const w=480,h=600,p=60;
+ canvas.width=w+2*p;canvas.height=h+2*p;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const sw=img.naturalWidth||img.width,sh=img.naturalHeight||img.height;
+ const scale=Math.max(w/sw,h/sh),sx=(sw-w/scale)/2,bw=w/scale,bh=h/scale;
+ const main=document.createElement('canvas');main.width=w;main.height=h;
+ const g=main.getContext('2d');if(!g)return;
+ g.drawImage(img,sx,0,bw,bh,0,0,w,h);
+ ctx.translate(p,p);
+ // Tangents at the left and right sleeve edges, followed by the lower hem.
+ const slopes=src.includes('yohannis')?[.43,.43,0]:src.includes('04-')?[.24,.51,.08]:src.includes('pha-')?[.68,0,.33]:src.includes('ritta')?[.46,.38,-.05]:src.includes('justin')?[.52,.55,-.05]:src.includes('chiu')||src.includes('16-semi')?[.39,.32,-.09]:src.includes('huang')?[.17,.41,.01]:[.29,.27,0];
+ ctx.drawImage(main,0,0,w,h);
+ const shirt=src.includes('04-'), band=src.includes('yohannis'),strings=src.includes('chiu');
+ ctx.save();ctx.transform(1,-slopes[0],0,1,0,0);ctx.drawImage(main,0,0,1,h,-p,0,p+1,h);ctx.restore();
+ // The pinstripe fabric continues down the sleeve.
+ if(shirt){
+  const start=src.includes('flat')?486:500;
+  ctx.save();ctx.beginPath();ctx.rect(-p,start+8,p,120);ctx.clip();
+  for(let shift=9;shift<p+9;shift+=9)ctx.drawImage(main,0,start,9,h-start,-shift,start,9,h-start);
+  ctx.restore()
+ }
+ ctx.save();ctx.translate(w,0);ctx.transform(1,slopes[1],0,1,0,0);ctx.drawImage(main,w-1,0,1,h,-1,0,p+1,h);ctx.restore();
+ // Overlap by a pixel to avoid seams at fractional screen densities.
+ ctx.drawImage(main,0,0,w,1,0,-p,w,p+1);
+ ctx.drawImage(main,0,0,1,1,-p,-p,p+1,p*(1+slopes[0])+2);
+ ctx.drawImage(main,w-1,0,1,1,w-1,-p,p+1,p*(1+slopes[1])+2);
+ // Continue the bottom row, including both corner pixels.
+ const lip=src.includes('nasya')?.41:slopes[2];
+ // Continue a short margin along the direction of each seam.
+ const dx=band?[-.93,.93]:shirt?[-.18,.18]:strings?[-.37,-.37]:[lip,lip];
+ ctx.save();ctx.translate(0,h);
+ ctx.drawImage(main,0,h-1,w,1,0,-1,w,p+1);
+ ctx.drawImage(main,0,h-1,1,1,-p,-1,p+1,p+1);
+ ctx.drawImage(main,w-1,h-1,1,1,w-1,-1,p+1,p+1);
+ const inner=band?90:shirt?160:w/2;
+ for(const side of [0,1]){
+  const origin=side?w-inner:0;
+  ctx.save();ctx.transform(1,0,dx[side],1,0,0);
+  ctx.drawImage(main,origin,h-1,inner,1,origin,-1,inner,p+1);
+  ctx.restore();
+ }
+ ctx.restore();
+ ctx.clearRect(2,2,w-4,h-4);
+}
+const toolbar=document.createElement('div');toolbar.id='portraitEditToolbar';toolbar.innerHTML='<button type="button" id="peCompare" aria-haspopup="dialog"></button><button type="button" id="peOpen"></button>';get('#peopleGrid').before(toolbar);
 const dialog=document.createElement('dialog');dialog.id='portraitEditor';
-dialog.innerHTML=`<div class="pe-inner"><div class="pe-top"><h2 id="peTitle"></h2><button type="button" id="peClose">✕</button></div><p class="pe-info" id="peInfo"></p><label><span id="peMemberLabel"></span><select id="peMember"></select></label><div class="pe-main"><div><div class="pe-pair"><div><div class="pe-preview" data-layer="flat"><img alt=""><div class="pe-guides"></div></div><div class="pe-caption" id="peFlat"></div></div><div><div class="pe-preview" data-layer="art"><img alt=""><div class="pe-guides"></div></div><div class="pe-caption" id="peArt"></div></div></div><label style="margin-top:10px"><input type="checkbox" id="peGuide" checked> <span id="peGuideLabel"></span></label></div><div><label><span id="peModeLabel"></span><select id="peMode"><option value="both"></option><option value="flat"></option><option value="art"></option></select></label><label><span id="peZLabel"></span><output id="peZOut"></output><input type="range" min=".6" max="2.5" step=".01" id="peZ"></label><label><span id="peXLabel"></span><output id="peXOut"></output><input type="range" min="-50" max="50" step=".5" id="peX"></label><label><span id="peYLabel"></span><output id="peYOut"></output><input type="range" min="-50" max="50" step=".5" id="peY"></label><div class="pe-actions"><button class="pe-primary" id="peSave"></button><button id="peReset"></button></div><div id="peStatus" class="pe-status" role="status"></div></div></div><div class="pe-footer"><div id="peStorage"></div><div class="pe-actions"><button id="peExport"></button><button id="peImport"></button><input type="file" id="peFile" accept=".json,application/json" hidden></div></div></div>`;
+dialog.innerHTML=`<div class="pe-inner"><div class="pe-top"><h2 id="peTitle"></h2><button type="button" id="peClose">✕</button></div><p class="pe-info" id="peInfo"></p><label><span id="peMemberLabel"></span><select id="peMember"></select></label><div class="pe-main"><div><div class="pe-pair"><div><div class="pe-preview" data-layer="flat"><img alt=""><div class="pe-guides"></div></div><div class="pe-caption" id="peFlat"></div></div><div><div class="pe-preview" data-layer="art"><img alt=""><div class="pe-guides"></div></div><div class="pe-caption" id="peArt"></div></div></div><label style="margin-top:10px"><input type="checkbox" id="peGuide" checked> <span id="peGuideLabel"></span></label></div><div><label><span id="peModeLabel"></span><select id="peMode"><option value="both"></option><option value="flat"></option><option value="art"></option></select></label><label><span id="peZLabel"></span><output id="peZOut"></output><input type="range" min=".6" max="2.5" step=".001" id="peZ"></label><label><span id="peXLabel"></span><output id="peXOut"></output><input type="range" min="-50" max="50" step=".1" id="peX"></label><label><span id="peYLabel"></span><output id="peYOut"></output><input type="range" min="-50" max="50" step=".1" id="peY"></label><div class="pe-actions"><button class="pe-primary" id="peSave"></button><button id="peReset"></button></div><div id="peStatus" class="pe-status" role="status"></div></div></div><div class="pe-footer"><div id="peStorage"></div><div class="pe-actions"><button id="peExport"></button><button id="peImport"></button><input type="file" id="peFile" accept=".json,application/json" hidden></div></div></div>`;
 dialog.setAttribute('aria-labelledby','peTitle');document.body.append(dialog);
 const $e=s=>get(s,dialog), t=(id,z,e)=>$e('#'+id).textContent=loc(z,e);
 function translate(){
+get('#peCompare').textContent=loc('全員肖像對照','Compare portraits');
 get('#peOpen').textContent=loc('調整人物比例','Edit portrait framing');
-t('peTitle','人物肖像編輯器','Portrait framing editor');t('peInfo','拖曳圖片或使用滑桿微調；保持臉型、五官及照片檔案不變。','Drag images or use sliders. Facial features and original files remain unchanged.');
+t('peTitle','人物肖像編輯器','Portrait framing editor');t('peInfo','拖曳可移動肖像。選「兩張同步」可等比例縮放，保留五官的相對位置。','Drag to reposition. Choose Both styles to scale the pair around the same point.');
 t('peMemberLabel','選擇成員','Member');t('peModeLabel','調整範圍','Adjust');t('peFlat','A · 現代編輯卡通','A · Editorial cartoon');t('peArt','D · 半寫實藝術肖像','D · Semi-realistic artwork');t('peGuideLabel','顯示對齊參考線','Show alignment guides');t('peZLabel','人物比例','Scale');t('peXLabel','左右位置','Horizontal position');t('peYLabel','上下位置','Vertical position');t('peSave','儲存此人','Save member');t('peReset','恢復預設','Reset defaults');t('peExport','匯出全部設定','Export all settings');t('peImport','匯入設定','Import settings');t('peStorage','設定保存在此瀏覽器。要在其他裝置使用或更新全站預設，請匯出 JSON 設定檔。','Settings stay in this browser. Export JSON to use on another device or update site defaults.');
 const opts=$e('#peMode').options;opts[0].textContent=loc('兩張同步','Both styles');opts[1].textContent=loc('僅卡通','Cartoon only');opts[2].textContent=loc('僅半寫實','Semi-realistic only');$e('#peClose').setAttribute('aria-label',loc('關閉','Close'));$e('#peMember').replaceChildren(...editable.map(p=>{const o=document.createElement('option');o.value=p.img;o.textContent=p.title;return o}));if(active)$e('#peMember').value=active.img;
 }
-function apply(){translate();for(const card of document.querySelectorAll('#peopleGrid .person')){const origin=get('.portrait-original',card),p=editable.find(x=>x.img===origin?.dataset.path);if(!p)continue;let b=get('.portrait-adjust',card);if(!b){b=document.createElement('button');b.type='button';b.className='portrait-adjust';card.append(b);b.onclick=()=>open(p)}b.textContent=loc('調整肖像','Adjust framing');const v=saved[p.img],stage=get('.portrait-switch',card);stage.classList.toggle('pe-custom',!!v);for(const k of layers){const img=get(k==='flat'?'.portrait-flat':'.portrait-art',stage);if(v)style(img,v[k]);else clear(img)}}}
+function apply(){translate();for(const card of document.querySelectorAll('#peopleGrid .person')){const origin=get('.portrait-original',card),p=editable.find(x=>x.img===origin?.dataset.path);if(!p)continue;let b=get('.portrait-adjust',card);if(!b){b=document.createElement('button');b.type='button';b.className='portrait-adjust';card.append(b);b.onclick=()=>open(p)}b.textContent=loc('調整肖像','Adjust framing');const v=full(p),stage=get(".portrait-switch",card);for(const k of layers){const img=get(k==='flat'?'.portrait-flat':'.portrait-art',stage);style(img,v[k])}}}
 window.applyPortraitEdits=apply;
 function select(p){active=p;draft=full(p);mode='both';$e('#peMember').value=p.img;$e('#peMode').value=mode;for(const k of layers){const img=$e('[data-layer="'+k+'"] img');img.src=(k==='flat'?DATA.portraitFlat:DATA.portraitIllustrations)[p.img];img.alt=p.title}paint();status('','')}
 function open(p=editable[0]){translate();select(p);dialog.showModal()}
 function values(){return draft[mode==='art'?'art':'flat']}
-function paint(){for(const k of layers)style($e('[data-layer="'+k+'"] img'),draft[k]);const v=values();for(const k of ['Z','X','Y']){const a=k.toLowerCase(),n=v[a];$e('#pe'+k).value=n;$e('#pe'+k+'Out').textContent=(a==='z'?Math.round(n*100):Math.round(n*10)/10)+'%'}}
+function paint(){for(const k of layers)style($e('[data-layer="'+k+'"] img'),draft[k]);const v=values();for(const k of ['Z','X','Y']){const a=k.toLowerCase(),n=v[a];$e('#pe'+k).value=n;$e('#pe'+k+'Out').textContent=(a==='z'?Math.round(n*1000)/10:Math.round(n*10)/10)+'%'}}
 function status(z,e){t('peStatus',z,e)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(saved));return true}catch{return false}}
-function change(k,n){const current=values()[k],delta=n-current;for(const layer of mode==='both'?layers:[mode]){draft[layer][k]=clamp(draft[layer][k]+delta,k==='z'?.6:-50,k==='z'?2.5:50)}paint();status('尚未儲存','Unsaved')}
+function change(k,n){
+ const current=values()[k],list=mode==='both'?layers:[mode];
+ if(k==='z'){
+  // Both styles zoom around the same viewport point at the eye line.
+  // Apply a ratio instead of adding equal increments to unequal native scales.
+  const ratio=clamp(n/current,Math.max(...list.map(l=>.6/draft[l].z)),Math.min(...list.map(l=>2.5/draft[l].z)));
+  for(const l of list){
+   const v=draft[l];
+   v.x=clamp(v.x*ratio,-50,50);v.y=clamp(36+(v.y-36)*ratio,-50,50);v.z=clamp(v.z*ratio,.6,2.5);
+  }
+ }else{
+  const diff=clamp(n-current,Math.max(...list.map(l=>-50-draft[l][k])),Math.min(...list.map(l=>50-draft[l][k])));
+  for(const l of list)draft[l][k]=clamp(draft[l][k]+diff,-50,50)
+ }
+ paint();status('尚未儲存','Unsaved')
+}
+// A read-only view of the same crops the visitor sees in the gallery.
+const compare=document.createElement('dialog');compare.id='psCompare';
+compare.setAttribute('aria-labelledby','psHeading');compare.innerHTML=`<div class="ps-head"><h2 id="psHeading"></h2><span class="ps-key"></span><button class="ps-close" type="button">×</button></div>
+<div id="psPairs"></div>
+<div class="ps-foot"><label><input type="checkbox" id="psGuide"><span></span></label><div class="ps-pager"><button type="button" class="ps-back">←</button><span class="ps-count" role="status"></span><button type="button" class="ps-next">→</button></div></div>`;
+document.body.append(compare);
+const part=selector=>get(selector,compare),pairs=part('#psPairs');
+const perPage=4, pages=Math.ceil(editable.length/perPage);
+let page=0;
+function showSheet(next){
+ page=clamp(next,0,pages-1);
+ const first=page*perPage;
+ pairs.replaceChildren();
+ editable.slice(first,first+perPage).forEach((person,j)=>{
+  const figure=document.createElement('figure'),caption=document.createElement('figcaption'),index=document.createElement('span');
+  index.className='ps-index';index.textContent=String(first+j+1).padStart(2,'0');
+  caption.append(index,person.title);figure.append(caption);pairs.append(figure);
+  const pair=full(person);
+  for(const layer of layers){
+   const box=document.createElement('div'),img=document.createElement('img'),guides=document.createElement('span');
+   const cartoon=layer==='flat';
+   box.className='ps-window';guides.className='pe-guides';
+   img.alt=person.title+' · '+(cartoon?loc('卡通','Cartoon'):loc('半寫實','Semi-realistic'));
+   img.src=(cartoon?DATA.portraitFlat:DATA.portraitIllustrations)[person.img];
+   box.append(img,guides);figure.append(box);style(img,pair[layer]);
+  }
+ });
+ part('.ps-back').disabled=page===0;part('.ps-next').disabled=page===pages-1;
+ part('.ps-count').textContent=(page+1)+' / '+pages;compare.scrollTop=0;
+}
+get('#peCompare').onclick=()=>{
+ part('h2').textContent=loc('肖像對照','Portraits');
+ part('.ps-key').textContent=loc('左　卡通　 /　 右　半寫實','Left · Cartoon　 /　 Right · Semi-realistic');
+ part('.ps-close').setAttribute('aria-label',loc('關閉','Close'));
+ part('.ps-back').setAttribute('aria-label',loc('上一組','Previous group'));
+ part('.ps-next').setAttribute('aria-label',loc('下一組','Next group'));
+ part('label span').textContent=loc('對齊參考線','Guides');
+ showSheet(0);compare.showModal()
+};
+part('.ps-close').onclick=()=>compare.close();
+part('#psGuide').onchange=e=>pairs.classList.toggle('ps-lines',e.target.checked);
+part('.ps-back').onclick=()=>showSheet(page-1);
+part('.ps-next').onclick=()=>showSheet(page+1);
+compare.addEventListener('close',()=>pairs.replaceChildren());
+compare.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showSheet(page+(e.key==='ArrowRight'?1:-1))}
+});
 get('#peOpen').onclick=()=>open();$e('#peClose').onclick=()=>dialog.close();$e('#peMember').onchange=e=>select(editable.find(p=>p.img===e.target.value));$e('#peMode').onchange=e=>{mode=e.target.value;paint()};
 for(const k of ['Z','X','Y'])$e('#pe'+k).oninput=e=>change(k.toLowerCase(),Number(e.target.value));
 $e('#peSave').onclick=()=>{saved[active.img]=clone(draft);const ok=persist();apply();status(ok?'已儲存，團隊區已更新。':'已更新，但瀏覽器禁止長期儲存，請匯出設定。',ok?'Saved; team gallery updated.':'Updated, but storage is unavailable. Export your settings.')};
