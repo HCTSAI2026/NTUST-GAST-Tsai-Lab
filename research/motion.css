@@ -52,3 +52,14 @@ html[data-motion=off] .mv.chart-reveal,.freeze .mv.chart-reveal{animation:none}
 @keyframes premium-repel{0%,100%{transform:translateY(-4px)}50%{transform:translateY(28px)}}
 @keyframes premium-exclude{0%,100%{transform:translateY(8px);opacity:.3}50%{transform:translateY(-8px);opacity:1}}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}
+
+/* Proton trajectories: COF normal to aligned planes; COP disordered route. Timing is illustrative. */
+.mv.pore-inset{animation:pore-inset 1.6s linear infinite}
+.mv.pore-through{animation:pore-through 2.7s linear infinite}
+.mv.cop-through{animation:cop-through 2.7s linear infinite}
+.mv.affinity-glow{animation:affinity-glow 5s ease-in-out infinite}
+@keyframes pore-inset{0%{transform:translateY(0);opacity:0}10%,80%{opacity:1}98%,100%{transform:translateY(53px);opacity:0}}
+@keyframes pore-through{0%{transform:translateY(0);opacity:0}8%,88%{opacity:1}98%,100%{transform:translateY(108px);opacity:0}}
+@keyframes cop-through{0%{transform:translate(0,0);opacity:0}8%{opacity:1}20%{transform:translate(14px,22px)}40%{transform:translate(-9px,43px)}60%{transform:translate(16px,67px)}78%{transform:translate(5px,86px)}90%{opacity:1}98%,100%{transform:translate(16px,108px);opacity:0}}
+@keyframes affinity-glow{0%,25%,100%{opacity:0}50%,80%{opacity:.83}92%{opacity:.12}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion=on]) .mv{animation:none!important}}

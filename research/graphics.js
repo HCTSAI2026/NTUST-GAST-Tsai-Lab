@@ -50,7 +50,8 @@ function topology(x,y,r,cols,rows,disordered=false,stack=1){
  let a='';for(let z=stack-1;z>=0;z--)a+=G(0,z*r*2.08,`<g transform="scale(1 .32) skewX(-13)">${plane}</g>`,'opacity="'+(1-z*.105)+'"')
  return G(x,y,a)
 }
-const mechanismAsset = name => resource.startsWith('data:image/')?resource:(key==='home'?'./research/mechanisms/':'./mechanisms/')+name+'.webp?v=19';
+const isHome=key.startsWith('home'), isFunction=key==='home-function';
+const mechanismAsset = name => resource.startsWith('data:image/')?resource:(isHome?'./research/mechanisms/':'./mechanisms/')+name+'.webp?v=20';
 const renderImage=(x,y,w,h,src,attr='')=>`<image x="${x}" y="${y}" width="${w}" height="${h}" xlink:href="${src}" preserveAspectRatio="none" ${attr}/>`;
 const editorialTitle=(s,ref)=>text(18,29,s,21,navy,'start',650,ser)+R(622,29,ref,12,muted,500)+line(18,41,622,41,'#e0e7eb',1);
 function mic(x,y,r,kind='n',payload=false,phase=0){
@@ -147,39 +148,44 @@ if(d===4&&b){
 }
 if(d===5&&!b){
  const blue='#334e77',teal='#3f7775',gold='#9b753f',slate='#6d8192';
- art+=editorialTitle(f('固定酸性位點與質子傳輸','Acid-site immobilization and proton transport'),'Scheme 2')
+ art+=editorialTitle(isFunction?f('穿越複合膜的質子傳輸','Proton transport through composite membranes'):f('固定酸性位點與質子傳輸','Acid-site immobilization and proton transport'),'Scheme 2')
  const src=mechanismAsset('membrane');
  art+=renderImage(12,75,616,237,src);
  art+=T(109,62,f('游離小分子添加劑','Mobile additive'),16,gold,600)
  art+=T(318,62,'PBI / sCOF',17,blue,650)+T(525,62,'PBI / sCOP',17,teal,650)
- // Structural motifs above their corresponding composite specimens; no fictitious molecular formula.
- art+=G(318,84,topology(0,0,9.3,5,1,false,3),'',.85)
- art+=G(525,110,topology(0,0,8.6,5,3,true),'',.85)
- art+=T(318,137,f('有序孔道／層堆疊','Ordered, layered pores'),11,blue,550)
- art+=T(525,137,f('無序共價網絡','Disordered network'),11,teal,550)
+ // Three separated periodic layers; the proton guide runs through their aligned pore centres, normal to the sheets.
+ art+=topology(318,79,10.3,7,2,false,3)
+ art+=G(525,106,topology(0,0,9.7,6,3,true),'',.93)
+ const hcol='#007d8a',phalo='#e7ffff';
+ art+=path('M318 70 V127',phalo,5.5)+path('M318 70 V127',hcol,2.2,'none','stroke-dasharray="4 3"')+G(318,127,path('M-4 -6 L0 0 4 -6',hcol,1.8))
+ art+=mov('pore-inset',dot(318,71,3.5,hcol,'#fff',1),-.2)
+ art+=T(318,140,f('孔道對齊｜垂直穿層','Aligned pores · through layers'),11,blue,650)
+ art+=T(525,140,f('無序交聯｜曲折孔隙','Disordered, tortuous network'),11,teal,650)
  art+=L(24,101,f('游離酸性分子','Mobile acidic molecules'),12,gold)+L(24,116,f('可隨電解液流失','May leach into electrolyte'),11,muted)
  art+=path('M137 150 Q151 126 159 112',gold,1.4,'none','stroke-dasharray="3 4"')+G(159,112,path('M-4 5 L0 0 3 6',gold,1.4))
  art+=mov('premium-leach',dot(137,150,4.1,'#c8a66a','#fff',.7),-.4);
  // Gold markers in the rendered frameworks are qualitative fixed acid positions, labels are SVG.
  art+=path('M351 192 L377 159 H406',gold,1.3,'none')+dot(351,192,3,'#fff',gold,1.5)+R(405,156,'–SO₃H',13,gold,650);
  art+=path('M532 208 L560 163 H608',gold,1.3,'none')+dot(532,208,3,'#fff',gold,1.5)+R(608,159,'–SO₃H',13,gold,650)
- // Position movement at the front-face transport region; independent of atom-level geometry.
- const tracks=[{x:234,y:258,col:'#b5e9ed'},{x:443,y:258,col:'#b5e9ed'}]
- for(const [i,o] of tracks.entries()){
-  let p=`M${o.x} ${o.y} C${o.x+38} ${o.y-7} ${o.x+69} ${o.y+7} ${o.x+100} ${o.y} H${o.x+155}`;
-  art+=path(p,'#104e65',3.5,'none','opacity=".37"')+path(p,'#dcfcfb',1.7,'none','stroke-dasharray="4 4"')+G(o.x+155,o.y,path('M-6 -4 L0 0 -6 4','#ecfffe',1.7))
-  art+=mov('premium-proton',dot(o.x+2,o.y,4.4,'#fff','#76b9bc',1.5)+dot(o.x+2,o.y,8,'none','#c2ffff',1,'opacity=".7"'),-i*.8)
-  art+=mov('premium-proton',dot(o.x+2,o.y,3.3,'#ecffff','#70c1c1',1.1),-i*.8-1.25)
-  art+=T(o.x+79,o.y-12,'H⁺',13,'#fff',700)
+ // H+ transport direction is through the membrane thickness. The aligned COF pore guide is perpendicular
+ // to the plane of the sheets. The COP guide bends through the disordered network; no rate comparison implied.
+ const route1='M318 163 L318 271',route2='M505 163 L519 185 L496 206 L521 230 L510 249 L521 271';
+ for(const [dpath,x,y,dx,dy] of [[route1,318,163,318,271],[route2,505,163,521,271]]){
+  art+=path(dpath,'#103c59',6.3,'none','opacity=".72"')+path(dpath,'#e2ffff',2.6,'none','stroke-dasharray="5 3" stroke-linecap="round"')
+  art+=G(dx,dy,path('M-5 -7 L0 0 5 -7','#dfffff',2.6))
+  const particle=dot(x,y,8.4,'#0d6879','#d4ffff',1.2)+dot(x,y,12.2,'none','#d4ffff',1.3,'opacity=".66"')+T(x,y+3.2,'H⁺',8.8,'#fff',700);
+  art+=mov(x===318?'pore-through':'cop-through',particle,-.35)
+  art+=mov(x===318?'pore-through':'cop-through',particle,-1.70)
  }
+ art+=T(286,228,'H⁺',13,'#fff',700)+T(548,237,'H⁺',13,'#fff',700)
  art+=T(109,299,f('游離添加劑：流失風險','Mobile additive: leaching risk'),12,gold,550)
- art+=T(318,299,f('固定酸基・H⁺ 傳導','Fixed sites · proton transport'),12,blue,550)
- art+=T(525,299,f('固定酸基・H⁺ 傳導','Fixed sites · proton transport'),12,teal,550)
+ art+=T(318,299,f('孔道方向・H⁺ 穿層','H⁺ through aligned pores'),12,blue,550)
+ art+=T(525,299,f('無序孔隙・H⁺ 傳遞','H⁺ through irregular pores'),12,teal,550)
  art+=line(18,316,622,316,'#e1e7ea')
  art+=dot(24,335,4,gold)+L(34,339,f('骨架固定磺酸基','Tethered sulfonic acid'),12,muted)
- art+=line(257,335,279,335,'#5f98a3',1.6,'stroke-dasharray="3 3"')+L(286,339,f('H⁺ 傳遞方向','H⁺ transport direction'),12,muted)
+ art+=line(257,335,279,335,'#5f98a3',1.6,'stroke-dasharray="3 3"')+L(286,339,f('H⁺ 穿膜路徑','H⁺ transport path'),12,muted)
  art+=R(622,339,f('結構示意・非等比例','Conceptual · not to scale'),11,slate)
- art+=L(18,358,f('三種配方分別呈現；背景纖維為 PBI 基材，非原子結構式。','Separate formulations; background strands depict PBI, not atomistic bonds.'),11,muted)
+ art+=L(18,358,f('路徑為機制示意，非原子模型；動效不表示傳輸速率。','Conceptual trajectories, not atomistic models or relative transport rates.'),11,muted)
 }
 if(d===5&&b){
  const blue='#304e78',teal='#4b817f',gold='#a9814c',gray='#87949e';
@@ -267,7 +273,7 @@ function EV(x,y,r){
 }
 if(d===8&&!b){
  const blue='#334e77',peg='#4b817f',gold='#b38c52',grey='#80909e';
- art+=editorialTitle(f('親和捕捉與界面抗沾附','Affinity capture and interfacial antifouling'),'Hep / mPEG')
+ art+=editorialTitle(isFunction?f('肝素親和捕捉及蛋白排除','Heparin affinity and protein exclusion'):f('親和捕捉與界面抗沾附','Affinity capture and interfacial antifouling'),'Hep / mPEG')
  art+=T(164,64,'Hep-GMs',17,blue,650)+T(475,64,'mPEG2000 / Hep-GMs',17,peg,650)
  const src=mechanismAsset('vesicles'),ix=12,iy=78,iw=616,ih=237;
  const zones=[{x:164,y:146,rx:44,ry:45,cl:'premium-ev-dock',delay:0},{x:473,y:146,rx:44,ry:45,cl:'premium-ev-dock',delay:-.7},{x:67,y:168,rx:15,ry:15,cl:'premium-adsorb',delay:-.8},{x:395,y:170,rx:16,ry:15,cl:'premium-repel',delay:-.5}]
@@ -279,13 +285,14 @@ if(d===8&&!b){
  zones.forEach((z,i)=>art+=mov(z.cl,`<g clip-path="url(#${key}evclip${i})">${renderImage(ix,iy,iw,ih,src)}</g>`,z.delay))
  // Heparin affinity is non-covalent and dashed, not depicted as a covalent attachment.
  for(const [i,shift] of [0,309].entries()){
-  art+=mov('premium-affinity',path(`M${131+shift} 186 L${138+shift} 174 M${187+shift} 187 L${181+shift} 174`,gold,1.8,'none','stroke-dasharray="2 3"'),-i*.7)
-  art+=path(`M${189+shift} 185 L${215+shift} 123 H${295+shift}`,gold,1.15,'none')+R(294+shift,120,f('親和作用','Affinity binding'),11,'#8f6b37',650)
+  art+=mov('premium-affinity',path(`M${131+shift} 186 L${138+shift} 174 M${187+shift} 187 L${181+shift} 174`,gold,3.2,'none','stroke-dasharray="3 3"'),-i*.7)
+  art+=mov('affinity-glow',dot(135+shift,180,8,'none','#bf913d',2)+dot(184+shift,181,8,'none','#bf913d',2),-i*.7)
+  art+=path(`M${189+shift} 185 L${215+shift} 123 H${295+shift}`,gold,1.15,'none')+R(294+shift,120,f('親和捕捉','Affinity capture'),12,'#8f6b37',650)
   art+=R(294+shift,135,f('非共價作用','Noncovalent'),10,muted)
  }
  art+=path('M123 242 L98 227 H29',blue,1.1)+L(28,224,f('肝素醣鏈','Heparin chain'),11,blue,600)
  art+=path('M563 244 L589 221 H617',peg,1.1)+R(617,218,'mPEG–OCH₃',11,peg,600)
- art+=mov('premium-exclude',path('M398 214 V185 M393 191 L398 185 403 191',peg,1.7,'none'),-.3)
+ art+=mov('premium-exclude',path('M398 217 V181 M392 189 L398 181 404 189',peg,2.5,'none'),-.3)
  art+=T(164,310,f('非特異性血漿蛋白吸附','Nonspecific plasma-protein adsorption'),12,muted,550)+T(475,310,f('mPEG 水合層降低蛋白吸附','Hydrated mPEG reduces adsorption'),12,peg,550)
  art+=line(18,326,622,326,'#e1e7ea')
  art+=dot(25,341,4,gold)+L(35,345,'EV',11,navy)+dot(101,341,4,grey)+L(111,345,f('血漿蛋白','Plasma protein'),11,muted)+line(260,341,273,341,blue,2)+L(280,345,f('肝素','Heparin'),11,muted)+line(374,341,387,341,peg,2)+L(394,345,'mPEG',11,muted)+R(622,345,f('概念示意・非等比例','Conceptual · not to scale'),10,muted)

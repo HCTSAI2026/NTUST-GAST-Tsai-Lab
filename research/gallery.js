@@ -47,7 +47,7 @@ function openModal(mode){
  }else if(mode.startsWith('part')){
  let k=Number(mode.slice(-1)),p=here.panels[k];put('modal-title',p[en?1:0])
  body.innerHTML="<div class=\"graphic\">"+plateGraphic(here.id,k,en,'./figures/brain.jpg','mod')+'</div><p class="detail">'+p[en?3:2]+'</p>'
- }else{body.innerHTML='<img class="large" src="./'+(mode==='art'?'art':'figures')+'/'+here.id+((mode!=='art'&&en)?'-en':'')+'.webp?v=19" alt="'+tr(here.headline,here.line)+'">'}
+ }else{body.innerHTML='<img class="large" src="./'+(mode==='art'?'art':'figures')+'/'+here.id+((mode!=='art'&&en)?'-en':'')+'.webp?v=20" alt="'+tr(here.headline,here.line)+'">'}
  box.showModal();body.scrollTop=body.scrollLeft=0
 }
 by('close').onclick=()=>box.close()
@@ -119,7 +119,7 @@ function evidence(){
  put('back',tr('回到主圖','Illustration'))
  put('navigate',tr('其他研究代表作','Explore all studies'))
  put('grounds',tr('圖版依據','Figure sources')+'   /   '+here.ref+(here.slide?tr('　·　蔡協致專題演講，投影片 ','  ·  H.-C. Tsai, plenary slides ')+here.slide:'')+(i===0?tr('　·　腦部影像節錄自 Andrgie et al. (2025), Fig. 8b，保留原色階。','  ·  Cropped brain images from Andrgie et al. (2025), Fig. 8b, original color scale.'):'')+(i===5?tr('　·　成形潤滑與硬度依研究團隊的設計說明。','  ·  Lubrication and hardness are design considerations supplied by the team.'):''))
- put('dl',tr('下載高清圖版','Download plate'));by('dl').href='./figures/'+here.id+(en?'-en':'')+'.webp?v=19';by('dl').download='F2-'+here.slug+(en?'-en':'')+'.webp'
+ put('dl',tr('下載高清圖版','Download plate'));by('dl').href='./figures/'+here.id+(en?'-en':'')+'.webp?v=20';by('dl').download='F2-'+here.slug+(en?'-en':'')+'.webp'
  refreshPause()
 }
 
