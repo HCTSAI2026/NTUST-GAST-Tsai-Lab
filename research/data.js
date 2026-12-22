@@ -30,18 +30,18 @@ const studies = [
    [
     "內皮糖萼",
     "Glycocalyx",
-    "腦微血管內皮的糖萼帶負電。作者推測，帶正電的 EDF127 較易與它接觸，可能有助於腦部累積。圖中放大的是這個接觸面。",
-    "The anionic glycocalyx lines brain microvessels. The authors propose that it interacts more readily with cationic EDF127, potentially contributing to brain uptake.",
+    "腦微血管內皮的糖萼帶負電。作者推測，帶正電的 EDF127 較易與它接觸，可能有助於腦部累積。示意圖呈現可能的接觸情形，實際穿越路徑仍待確認。",
+    "The anionic glycocalyx lines brain microvessels. The authors propose that it interacts more readily with cationic EDF127, potentially contributing to brain uptake. The exact route remains unconfirmed.",
     63,
     63
    ],
    [
-    "腦部累積",
-    "Brain signal",
+    "腦部實測",
+    "Brain images",
     "離體腦部影像中，EDF127 組的 DiR 訊號最強。這是三種配方在同一器官的比較，肝、脾等器官也有累積。",
     "EDF127 produced the strongest brain signal of the three carriers. Tracer was also found in other organs, including liver and spleen.",
-    21,
-    19
+    null,
+    null
    ]
   ],
   "panels": [

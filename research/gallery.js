@@ -3,29 +3,79 @@ const by=id=>document.getElementById(id),put=(id,val)=>by(id).textContent=val
 let en=new URLSearchParams(location.search).get('lang')==='en',active=0,here,playing=0,pins=true
 const tr=(z,e)=>en?e:z
 const entry=()=>studies.find(d=>d.slug===location.hash.slice(1))||studies[3]
-const thumb=(d,big=false)=>`<a href="#${d.slug}" aria-current="${here===d}"><img alt="" src="./art/${d.id}-sm.webp?v=17" width="620" height="413"><span>${big?tr(d.title,d.eng):tr(d.short,d.shortEn)}</span>${big?'<small>'+d.journal+' · '+(d.online?'2026 online':d.year)+'</small>':''}</a>`
-function playLabel(){put('play',playing?tr('暫停','Pause'):tr('導覽','Play'));by('play').setAttribute('aria-pressed',!!playing);document.body.classList.toggle('play',!!playing)}
-function stop(){clearInterval(playing);playing=0;playLabel()}
-function annotate(k){
- active=k;
+const thumb=(d,big=false)=>`<a href="#${d.slug}" aria-current="${here===d}"><img alt="" src="./art/${d.id}-sm.webp?v=${d.id==='01'?40:17}" width="620" height="413"><span>${big?tr(d.title,d.eng):tr(d.short,d.shortEn)}</span>${big?'<small>'+d.journal+' · '+(d.online?'2026 online':d.year)+'</small>':''}</a>`
+let edfGuide=null,edfRaf=0,edfLast=0,edfTime=0,edfPlaying=false,edfMode=false
+function playLabel(){
+ const running=!!playing||edfPlaying,hasFilm=here?.id==='01'&&edfGuide
+ put('play',running?tr('暫停','Pause'):hasFilm?(edfMode&&active<2?tr('繼續','Resume'):tr('播放動畫','Play film')):tr('導覽','Play'))
+ by('play').setAttribute('aria-pressed',running);document.body.classList.toggle('play',running)
+}
+function stop(){
+ clearInterval(playing);playing=0;edfPlaying=false
+ cancelAnimationFrame(edfRaf);edfRaf=edfLast=0;edfGuide?.stop()
+ playLabel()
+}
+function setPins(){
+ const hide=here?.id==='01'&&(edfMode||active===2)
+ by('hotspots').hidden=!pins||hide;by('switch').hidden=!!hide
+ put('switch',pins?tr('隱藏標記','Hide markers'):tr('顯示標記','Show markers'))
+ by('switch').setAttribute('aria-pressed',pins)
+}
+function annotate(k,movie=false){
+ active=k;edfMode=movie
  document.querySelectorAll('[data-note]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.note)===k))
  put('explain',here.notes[k][en?3:2])
+ const result=here.id==='01'&&k===2
+ if(edfGuide){
+  edfGuide.layer.hidden=!result&&!movie
+  if(!movie){
+   edfTime=k*6000
+   if(result)edfGuide.draw(2,{en,playing:false,reduced:frozen,visible:true})
+  }
+  by('art').setAttribute('aria-hidden',String(result||movie))
+  put('note',result?tr('論文原圖 8b · 原色階','Fig. 8b · original scale'):movie&&k===1?tr('接觸機制假說','Proposed contact'):tr('概念示意，非等比例','Not to scale'))
+  by('expand').setAttribute('aria-label',result?tr('放大腦部影像','Enlarge brain images'):tr('放大示意圖','Enlarge illustration'))
+ }
+ setPins();playLabel()
 }
-function setPins(){by('hotspots').hidden=!pins;put('switch',pins?tr('隱藏標記','Hide markers'):tr('顯示標記','Show markers'));by('switch').setAttribute('aria-pressed',pins)}
+function tickEDF(now){
+ if(!edfPlaying||!edfGuide)return
+ if(edfLast)edfTime=edfGuide.advance(edfTime,Math.min(110,now-edfLast))
+ edfLast=now
+ if(edfTime>=12000){stop();annotate(2);return}
+ if(active!==Math.floor(edfTime/6000))annotate(Math.floor(edfTime/6000),true)
+ edfGuide.draw(edfTime/6000,{en,playing:true,reduced:false,visible:true})
+ edfRaf=requestAnimationFrame(tickEDF)
+}
+function playEDF(){
+ if(edfPlaying){stop();return}
+ if(active===2)edfTime=0
+ edfPlaying=true;annotate(Math.floor(edfTime/6000),true)
+ edfRaf=requestAnimationFrame(tickEDF)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&edfPlaying)stop()})
 function render(){
- stop();here=entry();const d=here
+ stop();edfGuide?.destroy();edfGuide=null;edfMode=false;edfTime=0
+ const first=!here
+ here=entry();const d=here
+ if(d.id==='01'&&typeof F2EDF!=='undefined'){
+  edfGuide=F2EDF.create(by('photo'),'./')
+  by('photo').insertBefore(edfGuide.layer,by('hotspots'))
+  if(first&&new URLSearchParams(location.search).get('view')==='brain')active=2
+ }
+ by('art').removeAttribute('aria-hidden')
  document.documentElement.lang=en?'en':'zh-Hant-TW'
  document.title=tr(d.title,d.eng)+' · F² Lab · NTUST'
  put('kicker',d.label);put('title',tr(d.title,d.eng));put('sub',tr(d.eng,d.title))
  put('text',tr(d.deck.join(''),d.en));put('home',tr('研究室首頁','Lab home'));put('browse',tr('全部圖版','All works'));put('lang',tr('English','繁中'))
  put('note',tr('概念示意，非等比例','Not to scale'))
- by('art').src='./art/'+d.id+'.webp?v=17';by('art').alt=tr(d.headline,d.line);by('art').classList.remove('enter');void by('art').offsetWidth;by('art').classList.add('enter')
+ by('art').src='./art/'+d.id+'.webp?v='+(d.id==='01'?40:17);by('art').alt=tr(d.headline,d.line);by('art').classList.remove('enter');void by('art').offsetWidth;by('art').classList.add('enter')
  by('expand').ariaLabel=tr('放大示意圖','Enlarge illustration')
  by('strip').innerHTML=studies.map(d=>thumb(d)).join('')
  by('tabs').innerHTML=d.notes.map((n,i)=>`<button aria-controls="explain" data-note="${i}">${n[en?1:0]}</button>`).join('')
- by('hotspots').innerHTML=d.notes.map((n,i)=>`<button aria-controls="explain" aria-label="${n[en?1:0]}" class="pin" data-note="${i}" style="left:${n[4]}%;top:${n[5]}%"><i>${i+1}</i></button>`).join('')
+ by('hotspots').innerHTML=d.notes.map((n,i)=>n[4]==null||n[5]==null?'':`<button aria-controls="explain" aria-label="${n[en?1:0]}" class="pin" data-note="${i}" style="left:${n[4]}%;top:${n[5]}%"><i>${i+1}</i></button>`).join('')
  document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{stop();annotate(Number(b.dataset.note))})
- setPins();annotate(active)
+ annotate(active)
  put('journal',d.journal+'  ·  '+(d.online?'2026 '+tr('線上刊出','online'):d.year))
  put('credit',d.co?tr('共同通訊作者　','Corresponding authors · ')+'Hsieh-Chih Tsai, '+d.co:tr('通訊作者　','Corresponding author · ')+'Hsieh-Chih Tsai')
  put('plate',tr('完整圖版','View plate'));put('original',tr('閱讀論文','Read paper'))
@@ -36,7 +86,7 @@ function render(){
  put('citation',d.full);put('detail',d.author+' et al. · '+d.journal+' '+d.bib+' ('+d.year+')'+(d.online?' · Online '+d.online:'')+' · DOI '+d.doi)
 }
 by('switch').onclick=()=>{pins=!pins;setPins()}
-by('play').onclick=()=>{if(playing){stop();return}pins=true;setPins();let n=0;annotate(0);playing=setInterval(()=>{if(++n===3){stop();return}annotate(n)},6000);playLabel()}
+by('play').onclick=()=>{if(edfGuide){playEDF();return}if(playing){stop();return}pins=true;setPins();let n=0;annotate(0);playing=setInterval(()=>{if(++n===3){stop();return}annotate(n)},6000);playLabel()}
 by('lang').onclick=()=>{const atEvidence=by('evidence').getBoundingClientRect().top<60;en=!en;let u=new URL(location.href);en?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u);render();if(atEvidence)by("evidence").scrollIntoView()}
 const box=by('box'),body=by('modal-body')
 let conductivityOption=2
@@ -52,22 +102,31 @@ function panelText(k){
  if(here.id!=='08'||k!==1)return s
  return s.replace('ExoCarta','<a href="https://www.exocarta.org/" target="_blank" rel="noopener noreferrer"><u>ExoCarta</u></a>')
 }
-const plateUrl=()=> './figures/'+here.id+(en?'-en':'')+'.webp?v='+(['05','08'].includes(here.id)?21:20)
+const plateUrl=()=> './figures/'+here.id+(en?'-en':'')+'.webp?v='+(here.id==='01'?40:['05','08'].includes(here.id)?21:20)
 function openModal(mode){
  stop();body.classList.remove('zoom');by('magnify').hidden=mode==='all';put('close',tr('關閉','Close'));put('magnify',tr('放大','Zoom in'))
  put('modal-title',mode==='all'?tr('研究代表作','Selected work'):tr(here.title,here.eng))
- if(mode==='all'){
+ if(mode==='brain'){
+  put('modal-title',tr('離體腦部影像','Ex vivo brain imaging'))
+  body.innerHTML='<div class="edf-figure">'+F2EDF.result(en,'./')+'</div><p class="detail">'+panelText(1)+'</p>'
+ }else if(mode==='still'){
+  const v=edfGuide.layer.querySelector('video')
+  const still=document.createElement('canvas')
+  still.className='large';still.width=v.videoWidth;still.height=v.videoHeight
+  still.getContext('2d').drawImage(v,0,0)
+  body.replaceChildren(still)
+ }else if(mode==='all'){
  body.innerHTML='<div id="mosaic">'+studies.map(d=>thumb(d,true)).join('')+'</div>'
  }else if(mode.startsWith('part')){
  let k=Number(mode.slice(-1)),p=here.panels[k];put('modal-title',p[en?1:0])
  body.innerHTML="<div class=\"graphic\">"+plateGraphic(here.id,k,en,'./figures/brain.jpg','mod',here.id==='05'&&k===1?chartTemperature():null)+'</div><p class="detail">'+panelText(k)+'</p>'
- }else{body.innerHTML='<img class="large" src="'+(mode==='art'?'./art/'+here.id+'.webp?v=20':plateUrl())+'" alt="'+tr(here.headline,here.line)+'">'}
+ }else{body.innerHTML='<img class="large" src="'+(mode==='art'?'./art/'+here.id+'.webp?v='+(here.id==='01'?40:20):plateUrl())+'" alt="'+tr(here.headline,here.line)+'">'}
  box.showModal();body.scrollTop=body.scrollLeft=0
 }
 by('close').onclick=()=>box.close()
 box.addEventListener('click',e=>{if(e.target.closest('#mosaic a')){box.close();window.scrollTo(0,0)}else if(e.target===box){let r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}})
 by('magnify').onclick=()=>{const v=body.classList.toggle('zoom');put('magnify',v?tr('縮小','Zoom out'):tr('放大','Zoom in'))}
-by('expand').onclick=()=>openModal('art')
+by('expand').onclick=()=>openModal(edfGuide&&active===2?'brain':edfMode&&edfGuide?.layer.querySelector('video')?.readyState>=2?'still':'art')
 by('plate').onclick=()=>openModal('plate')
 by('browse').onclick=()=>openModal('all')
 by('strip').addEventListener('click',e=>{if(e.target.closest('a'))window.scrollTo(0,0)})

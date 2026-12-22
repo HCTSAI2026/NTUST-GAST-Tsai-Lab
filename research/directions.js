@@ -4,9 +4,9 @@ const F2Directions = (() => {
  'use strict';
  const cues = {
  '01':[
-  ['胺基端基','Amine ends','金色標示 EDF127 微胞外緣的胺基端基。','Gold marks the terminal amines on the EDF127 micelle.'],
-  ['內皮接觸','Contact','帶正電的微胞可能較容易接觸帶負電的內皮糖萼。','Positive surface charge may favor contact with the endothelial glycocalyx.'],
-  ['腦部示蹤','Brain signal','小鼠腦組織的 DiR 螢光反映示蹤劑累積，無法據此推算藥物濃度。','DiR fluorescence in mouse brain tissue tracks tracer accumulation. It does not quantify drug concentration.']],
+  ['胺基端','Amine ends','金色標示 EDF127 微胞外緣帶正電的胺基端。','Gold marks the positively charged amine ends on the EDF127 micelle.'],
+  ['接近糖萼','Glycocalyx','青綠色分枝代表內皮糖萼。作者推測，負電糖萼與正電微胞之間的靜電吸引可能有利於腦部累積。','Teal strands represent the endothelial glycocalyx. The authors propose that electrostatic attraction to the positive micelle may favor brain accumulation.'],
+  ['腦部實測','Brain imaging','靜脈注射 2 小時後，EDF127 組的腦部 DiR 螢光約為 F127 或 ADF127 組的 10 倍。螢光強度無法直接換算為血腦屏障穿透率。','At 2 h, brain DiR fluorescence in the EDF127 group was about ten times that of either F127 or ADF127. This signal does not measure blood–brain barrier permeability.']],
  '02':[
   ['霧化','Spray','導管將可流動的 Lys127／HA 溶液噴成細小液滴。','The nozzle disperses the fluid Lys127/HA solution into droplets.'],
   ['成膠','Gelation','霧滴在組織表面匯合，隨溫度升高形成凝膠。','Droplets merge on the tissue surface and gel as they warm.'],
@@ -37,7 +37,7 @@ const F2Directions = (() => {
   ['水合刷層','PEG layer','右側 NSEA-GMs 同時有 Hep 與 PEG，水合刷層減少背景蛋白吸附。','On the right, the hydrated PEG layer on NSEA-GMs (Hep + PEG) reduces nonspecific adsorption.']]
  };
  const get=(el,s)=>el.querySelector(s);
- const dur=3600;
+ let dur=3600;
  let box,pane,media,caption,points,pause,track,details,more,choices,opts,chosen,shown,lang;
  let seq=0, raf=0, clock=0, last=0, cue=-1, scene, paused=false, onscreen=false, active=false, accent;
  let noMotion=false;
@@ -48,7 +48,7 @@ const F2Directions = (() => {
   if(!images.has(id)){
    const pic=new Image(1536,1024);
    pic.decoding='async';
-   pic.src='./research/art/'+id+'.webp?v=17';
+   pic.src='./research/art/'+id+'.webp?v='+(id==='01'?40:17);
    pic.onerror=()=>images.delete(id);
    images.set(id,pic);
   }
@@ -80,17 +80,27 @@ const F2Directions = (() => {
   const phase=elapsed(), progress=clock/dur-phase;
   if(phase!==cue){
    cue=phase;
+   if(chosen==='01'){
+    const result=phase===2,d=opts.studies[0],href=opts.href(d);
+    get(pane,'.dm-note>span').textContent=result?locale('實測','Data'):phase===1?locale('假說','Hypothesis'):locale('示意','Illustration');
+    media.href=more.href=result?href.replace('#',(href.includes('?')?'&':'?')+'view=brain#'):href;
+    media.setAttribute('aria-label',result?locale('檢視論文離體腦部影像','Inspect ex vivo brain images'):locale('探索微胞與內皮糖萼','Explore the micelle and glycocalyx'));
+    more.textContent=result?locale('放大檢視腦部影像','Inspect brain images'):locale('探索圖中細節','Explore the illustration');
+   }
    points.forEach((b,k)=>{b.setAttribute('aria-pressed',String(k===cue));b.style.setProperty('--played',k<cue?'1':'0')});
    [...details.children].forEach((el,i)=>el.setAttribute('aria-hidden',i===phase?'false':'true'));
   }
   points[phase].style.setProperty('--played',noMotion||!scene?'1':progress.toFixed(3));
-  scene?.draw(clock/dur);
+  scene?.draw(clock/dur,{playing:!!visible(),visible:onscreen&&!document.hidden,reduced:noMotion,en:opts.lang==='en'});
  }
  function run(time){
   raf=0;
   if(!visible())return;
   if(last && time-last<31){raf=requestAnimationFrame(run);return}
-  if(last)clock=(clock+Math.min(time-last,110))%(3*dur);
+  if(last){
+   const dt=Math.min(time-last,110);
+   clock=scene.advance?scene.advance(clock,dt):(clock+dt)%(3*dur);
+  }
   last=time;draw();raf=requestAnimationFrame(run);
  }
  function visible(){return scene&&active&&shown===chosen&&!document.hidden&&onscreen&&!paused&&!noMotion}
@@ -106,7 +116,8 @@ const F2Directions = (() => {
  }
  function setFocus(k){
   if(!active)return;
-  clock=(k+(paused||noMotion ? .59 : .065))*dur;
+  const still = chosen==='01' && k===1 ? .8 : .59;
+  clock=(k+(paused||noMotion ? still : .065))*dur;
   sync();
  }
  function play(e){paused=!paused;sync()}
@@ -196,7 +207,9 @@ const F2Directions = (() => {
    fade.onfinish=fade.oncancel=()=>prev.remove();
   }else prev?.remove();
   scene=null;
-  if(img.naturalWidth===1536&&img.naturalHeight===1024&&typeof F2DirectionArt!=='undefined'&&canvas.getContext('2d')){
+  if(d.id==='01'&&typeof F2EDF!=='undefined'){
+   canvas.remove();scene=F2EDF.create(frame,'./research/');
+  }else if(img.naturalWidth===1536&&img.naturalHeight===1024&&typeof F2DirectionArt!=='undefined'&&canvas.getContext('2d')){
    try{scene=F2DirectionArt.create(d.id,canvas,img)}
    catch(error){canvas.remove();console.warn('F² illustration unavailable',error)}
   }
@@ -247,12 +260,16 @@ const F2Directions = (() => {
   });
   trackAccent(!!chosen&&lang===opts.lang);
   const change=chosen!==d.id;
-  if(change){clock=0;cue=-1;active=false;chosen=d.id;scene=null}
+  if(change){
+   scene?.destroy?.();clock=0;cue=-1;active=false;chosen=d.id;scene=null;
+   dur=chosen==='01'?6000:3600;
+  }
   const previous=caption.firstElementChild.textContent;
   copy(d);
   if(lang&&(change||lang!==opts.lang))animateText(lang===opts.lang?previous:'');
   lang=opts.lang;
   if(!change){
+   cue=-1;
    const photo=media.querySelector('.dm-frame:last-child img');if(photo)photo.alt=locale(d.title,d.eng);
    sync();return;
   }
@@ -265,7 +282,7 @@ const F2Directions = (() => {
    if(ticket!==seq)return;
    const fallback=new Image();
    fallback.onload=fallback.onerror=()=>reveal(d,fallback,ticket);
-   fallback.src='./research/art/'+d.id+'-sm.webp?v=17';
+   fallback.src='./research/art/'+d.id+'-sm.webp?v='+(d.id==='01'?40:17);
   });
  }
  return {render};

@@ -1,0 +1,16 @@
+.edf-view,.edf-view video,.edf-results,.edf-results>svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.edf-view{overflow:hidden;isolation:isolate}
+.edf-view video{object-fit:contain;opacity:0;transition:opacity .35s ease}
+.edf-view.edf-loaded:not(.edf-instant) video{opacity:1}
+.edf-view.edf-instant[data-step="1"],.edf-view:not(.edf-loaded)[data-step="1"]{background:transparent url('./art/edf-contact.webp?v=40') center / cover no-repeat}
+.edf-results{background:white;opacity:0;visibility:hidden;transition:visibility 0s linear .32s,opacity .32s}
+.edf-show .edf-results{opacity:1;visibility:visible;transition:opacity .22s}
+.edf-show .edf-results>svg{animation:edf-reveal .58s ease both}
+@keyframes edf-reveal{0%,32%{opacity:0}100%{opacity:1}}
+.edf-instant .edf-results,.edf-instant video,.edf-instant .edf-results>svg{animation:none;transition:none}
+#photo>.edf-view[hidden]{display:none}
+#modal-body .edf-figure{width:min(100%,1140px);margin:auto}
+#modal-body.zoom .edf-figure{width:max(140%,1100px)}
+.edf-figure svg{width:100%;height:auto;display:block}
+#photo:has(.edf-show:not([hidden])) #expand{top:8px;right:8px}
+@media(prefers-reduced-motion:reduce){.edf-view *{transition:none!important;animation:none!important}}

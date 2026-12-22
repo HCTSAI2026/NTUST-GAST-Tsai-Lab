@@ -1,7 +1,7 @@
 /* F² | Live scientific illustrations
    Registration coordinates use a 768 × 512 view of the original 1536 × 1024 art.
    Times are normalized narrative cues. No measured trajectories, rates or
-   signal maps are encoded. The underlying WebPs are kept unchanged. */
+   signal maps are encoded. The canvas is transparent over the static art. */
 const F2DirectionArt = (() => {
  'use strict';
  const W=768,H=512,PI=Math.PI,TAU=2*PI,{sin,cos,pow,sqrt,abs,min,max}=Math;
@@ -91,38 +91,7 @@ const F2DirectionArt = (() => {
    };
   }
   const paths=list=>list.map(([s,l])=>[new Path2D(s),l]);
-  function brain(){
-   const micelle=lift(283,199,48,45,'#ccdeef',.86);
-   const tips=[[359,167],[372,146],[388,104],[420,70],[459,54],[500,37],[533,43],[556,28],[578,13],[603,33],[628,43],[649,37],[656,58],[707,71],[710,100],[728,118],[726,154],[738,174],[731,219],[720,261],[677,295],[652,319],[605,328],[561,294],[517,318],[489,302],[448,316],[381,299],[359,225]];
-   const brainOutline=new Path2D('M20 178 Q17 145 55 124 Q81 26 190 18 Q234 8 269 44 Q320 30 345 89 Q358 116 342 145 L276 139 Q232 190 147 191 Q110 194 76 181 Q39 199 20 178Z');
-   const brush=paths([['M292 377Q312 361 316 318L329 290',105],['M365 376Q395 365 390 326L415 314',85],['M428 390C433 364 460 355 464 310',93],['M471 393Q485 363 507 324',86],['M523 387Q547 348 553 317',84],['M575 401Q587 355 605 329',85],['M627 392Q650 376 659 318',87]]);
-   return t=>{
-    const u=t/3,wa=gate(t,-.1,1.36,.32),wb=gate(t,.86,2.25,.27),wc=gate(t,1.86,3,.27);
-    micelle(14*sin(u*TAU)-10*sin(u*TAU*2),-21+40*smooth(t,.03,1.42)-40*smooth(t,2.15,3)+2.1*sin(4*TAU*u),.28*sin(TAU*u));
-    tips.forEach(([x,y],i)=>{
-     const front=bell((i/29)-(t*1.06-.04),.105);
-     glint(x,y,10,.12+wa*(.24+.69*front)+wb*(y>290?.67:.03));
-    });
-    if(wb>.02){
-     brush.forEach(([path,l],i)=>{
-      const u=frac(t*1.08-.074*i);streak(path,l,u*1.28,wb*gate(u,0,1),ice,2,.43);
-     });
-     spot(495,328,176,'#67f0d0',wb*.36,26,.04);
-     [[386,299],[448,315],[489,303],[514,316],[561,294],[606,328],[651,318]].forEach(([x,y],i)=>{
-      const p=frac(t*1.25-i*.09);
-      spot(x,y,22+8*p,warm,wb*(1-p)*.88);glint(x,y,9,wb*(1-p));
-     });
-    }
-    // Broad organ-level highlight only. No fabricated spatial intensity map.
-    if(wc>.01){
-     c.save();c.clip(brainOutline);
-     const a=wc*(.69+.14*sin((t-2)*8));
-     spot(175,104,187,'#ff7d52',a*.79,111,-.38);
-     spot(205,81,145,'#ffc757',a*.49,60,-.38);
-     c.restore();
-    }
-   };
-  }
+  // EDF127 is a separate film and an unmodified experimental panel (edf.js).
   function spray(){
    const curves=paths([['M200 290C250 297 264 314 292 319C350 351 352 307 425 335S538 401 660 352Q735 319 785 332',630],['M244 300Q300 322 364 314C423 296 470 367 556 362Q600 366 730 321',524],['M304 310C420 293 457 334 563 276',282]]);
    const film=new Path2D('M194 287Q298 290 392 296Q540 304 565 243C648 293 682 258 783 322L782 332C674 303 596 438 426 337C373 312 333 355 283 320Z');
@@ -492,8 +461,8 @@ const F2DirectionArt = (() => {
     }
    }
   }
-  const make={'01':brain,'02':spray,'03':radiation,'04':networks,'05':membrane,'06':needles,'07':culture,'08':vesicles};
-  const paint=make[id]();
+  const make={'02':spray,'03':radiation,'04':networks,'05':membrane,'06':needles,'07':culture,'08':vesicles};
+  const paint=make[id]?.() || (()=>{});
   function draw(t){
    c.setTransform(scale,0,0,scale,0,0);
    c.clearRect(0,0,W,H);c.lineJoin='round';c.lineCap='round';paint(t);
