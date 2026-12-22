@@ -3,7 +3,7 @@ const by=id=>document.getElementById(id),put=(id,val)=>by(id).textContent=val
 let en=new URLSearchParams(location.search).get('lang')==='en',active=0,here,playing=0,pins=true
 const tr=(z,e)=>en?e:z
 const entry=()=>studies.find(d=>d.slug===location.hash.slice(1))||studies[3]
-const thumb=(d,big=false)=>`<a href="#${d.slug}" aria-current="${here===d}"><img alt="" src="./art/${d.id}-sm.webp?v=${d.id==='01'?40:17}" width="620" height="413"><span>${big?tr(d.title,d.eng):tr(d.short,d.shortEn)}</span>${big?'<small>'+d.journal+' · '+(d.online?'2026 online':d.year)+'</small>':''}</a>`
+const thumb=(d,big=false)=>`<a href="#${d.slug}" aria-current="${here===d}"><img alt="" src="./art/${d.id}-sm.webp?v=${d.id==='01'?41:17}" width="620" height="413"><span>${big?tr(d.title,d.eng):tr(d.short,d.shortEn)}</span>${big?'<small>'+d.journal+' · '+(d.online?'2026 online':d.year)+'</small>':''}</a>`
 let edfGuide=null,edfRaf=0,edfLast=0,edfTime=0,edfPlaying=false,edfMode=false
 function playLabel(){
  const running=!!playing||edfPlaying,hasFilm=here?.id==='01'&&edfGuide
@@ -33,7 +33,7 @@ function annotate(k,movie=false){
    if(result)edfGuide.draw(2,{en,playing:false,reduced:frozen,visible:true})
   }
   by('art').setAttribute('aria-hidden',String(result||movie))
-  put('note',result?tr('論文原圖 8b · 原色階','Fig. 8b · original scale'):movie&&k===1?tr('接觸機制假說','Proposed contact'):tr('概念示意，非等比例','Not to scale'))
+  put('note',result?tr('論文原圖 8b · 原色階','Fig. 8b · original scale'):movie&&k===1?tr('接觸機制假說','Proposed contact'):tr('人腦示意 · 非等比例','Human brain inset · not to scale'))
   by('expand').setAttribute('aria-label',result?tr('放大腦部影像','Enlarge brain images'):tr('放大示意圖','Enlarge illustration'))
  }
  setPins();playLabel()
@@ -69,7 +69,7 @@ function render(){
  put('kicker',d.label);put('title',tr(d.title,d.eng));put('sub',tr(d.eng,d.title))
  put('text',tr(d.deck.join(''),d.en));put('home',tr('研究室首頁','Lab home'));put('browse',tr('全部圖版','All works'));put('lang',tr('English','繁中'))
  put('note',tr('概念示意，非等比例','Not to scale'))
- by('art').src='./art/'+d.id+'.webp?v='+(d.id==='01'?40:17);by('art').alt=tr(d.headline,d.line);by('art').classList.remove('enter');void by('art').offsetWidth;by('art').classList.add('enter')
+ by('art').src='./art/'+d.id+'.webp?v='+(d.id==='01'?41:17);by('art').alt=d.id==='01'?tr('左上為人腦血管位置示意，右側為 EDF127 微胞與腦微血管內皮糖萼的放大示意。','Human brain inset at upper left. An enlarged view shows an EDF127 micelle and the glycocalyx lining a brain microvessel.'):tr(d.headline,d.line);by('art').classList.remove('enter');void by('art').offsetWidth;by('art').classList.add('enter')
  by('expand').ariaLabel=tr('放大示意圖','Enlarge illustration')
  by('strip').innerHTML=studies.map(d=>thumb(d)).join('')
  by('tabs').innerHTML=d.notes.map((n,i)=>`<button aria-controls="explain" data-note="${i}">${n[en?1:0]}</button>`).join('')
@@ -102,7 +102,7 @@ function panelText(k){
  if(here.id!=='08'||k!==1)return s
  return s.replace('ExoCarta','<a href="https://www.exocarta.org/" target="_blank" rel="noopener noreferrer"><u>ExoCarta</u></a>')
 }
-const plateUrl=()=> './figures/'+here.id+(en?'-en':'')+'.webp?v='+(here.id==='01'?40:['05','08'].includes(here.id)?21:20)
+const plateUrl=()=> './figures/'+here.id+(en?'-en':'')+'.webp?v='+(here.id==='01'?41:['05','08'].includes(here.id)?21:20)
 function openModal(mode){
  stop();body.classList.remove('zoom');by('magnify').hidden=mode==='all';put('close',tr('關閉','Close'));put('magnify',tr('放大','Zoom in'))
  put('modal-title',mode==='all'?tr('研究代表作','Selected work'):tr(here.title,here.eng))
@@ -120,7 +120,7 @@ function openModal(mode){
  }else if(mode.startsWith('part')){
  let k=Number(mode.slice(-1)),p=here.panels[k];put('modal-title',p[en?1:0])
  body.innerHTML="<div class=\"graphic\">"+plateGraphic(here.id,k,en,'./figures/brain.jpg','mod',here.id==='05'&&k===1?chartTemperature():null)+'</div><p class="detail">'+panelText(k)+'</p>'
- }else{body.innerHTML='<img class="large" src="'+(mode==='art'?'./art/'+here.id+'.webp?v='+(here.id==='01'?40:20):plateUrl())+'" alt="'+tr(here.headline,here.line)+'">'}
+ }else{body.innerHTML='<img class="large" src="'+(mode==='art'?'./art/'+here.id+'.webp?v='+(here.id==='01'?41:20):plateUrl())+'" alt="'+(mode==='art'?by('art').alt:tr(here.headline,here.line))+'">'}
  box.showModal();body.scrollTop=body.scrollLeft=0
 }
 by('close').onclick=()=>box.close()
