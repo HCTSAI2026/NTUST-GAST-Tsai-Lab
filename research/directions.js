@@ -98,6 +98,7 @@ const F2Directions = (() => {
   if(raf)cancelAnimationFrame(raf);
   raf=last=0;
   noMotion=document.documentElement.dataset.motion==='off';
+  if(noMotion)stopText();
   updateLabels();
   if(shown!==chosen)return;
   if(noMotion||!scene)clock=(elapsed()+.59)*dur;
@@ -204,6 +205,37 @@ const F2Directions = (() => {
   get(pane,'.dm-controls').removeAttribute('inert');
   sync();
  }
+ // Keep the new copy in the accessible link. Only the outgoing line is a
+ // temporary, non-interactive layer, and a new click cancels the last one.
+ let outgoing,exitTitle,enterTitle,enterNote;
+ function stopText(){
+  exitTitle?.cancel();enterTitle?.cancel();enterNote?.cancel();
+  outgoing?.remove();
+  outgoing=exitTitle=enterTitle=enterNote=null;
+ }
+ function animateText(previous){
+  stopText();
+  const h=caption.firstElementChild;
+  if(!h.animate||document.documentElement.dataset.motion!=='on'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(previous){
+   const ghost=document.createElement('h3');
+   ghost.className='dm-outgoing';ghost.textContent=previous;
+   ghost.setAttribute('aria-hidden','true');
+   caption.parentElement.append(ghost);outgoing=ghost;
+   exitTitle=ghost.animate([
+    {opacity:1,transform:'scale(1)'},{opacity:0,transform:'translateY(-3px) scale(.78)'}
+   ],{duration:210,easing:'cubic-bezier(.35,.03,.56,1)',fill:'forwards'});
+   exitTitle.onfinish=()=>{ghost.remove();if(outgoing===ghost)outgoing=null};
+  }
+  enterTitle=h.animate([
+   {opacity:0,transform:'translateY(6px) scale(.72)'},
+   {opacity:.95,transform:'translateY(1px) scale(.89)',offset:.47},
+   {opacity:1,transform:'none'}
+  ],{duration:690,delay:previous?160:0,fill:'backwards',easing:'cubic-bezier(.3,.04,.22,1)'});
+  enterNote=details.animate([
+   {opacity:0,transform:'translateY(4px) scale(.84)'},{opacity:1,transform:'none'}
+  ],{duration:620,delay:previous?240:90,fill:'backwards',easing:'cubic-bezier(.3,.04,.22,1)'});
+ }
  function render(params){
   opts=params;
   if(!box)init();
@@ -216,14 +248,9 @@ const F2Directions = (() => {
   trackAccent(!!chosen&&lang===opts.lang);
   const change=chosen!==d.id;
   if(change){clock=0;cue=-1;active=false;chosen=d.id;scene=null}
+  const previous=caption.firstElementChild.textContent;
   copy(d);
-  if(change||lang!==opts.lang){
-   const h=caption.firstElementChild;
-   if(lang&&h.animate&&document.documentElement.dataset.motion==='on'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    h.getAnimations?.().forEach(a=>a.cancel());
-    h.animate([{opacity:.15,transform:'translateY(5px) scale(.91)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.17,.72,.19,1)'});
-   }
-  }
+  if(lang&&(change||lang!==opts.lang))animateText(lang===opts.lang?previous:'');
   lang=opts.lang;
   if(!change){
    const photo=media.querySelector('.dm-frame:last-child img');if(photo)photo.alt=locale(d.title,d.eng);
