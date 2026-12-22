@@ -53,7 +53,7 @@ const F2Outcomes = (() => {
     const isEE=!!i,n=chosen[i];
     const title=isEE?T('能量效率','Energy efficiency'):T('接收側 VO²⁺ 濃度','Receiver VO²⁺ concentration');
     const xTitle=isEE?T('電流密度','Current density'):T('擴散時間','Diffusion time');
-    let a='<article class="fr-plot" data-plot="'+i+'"><header><div><h4>'+title+'</h4><span>'+ (isEE?'EE (%)':'mmol/L')+'</span></div><small>Fig. '+(isEE?'7c':'6b')+'</small></header>';
+    let a='<article class="fr-plot" data-plot="'+i+'"><header><div><h4>'+title+'</h4><span>'+ (isEE?'EE (%)':'mmol/L')+'</span></div>'+(isEE?'':'<small>Fig. 6b</small>')+'</header>';
     a+='<div class="fr-graph" role="slider" tabindex="0" aria-label="'+xTitle+' ('+d.xUnit+')" aria-valuemin="'+d.points[0]+'" aria-valuemax="'+d.points[3]+'" aria-valuenow="'+d.points[n]+'" aria-valuetext="'+curr(d,n)+'">';
     a+='<svg viewBox="0 0 392 192" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">';
     for(const tick of d.ticks){
