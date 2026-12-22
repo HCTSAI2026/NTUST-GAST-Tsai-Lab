@@ -1,4 +1,4 @@
-/* F² · EDF127. The human brain is a location guide, not a study specimen.
+/* F² · EDF127. The inset shows a schematic mouse brain.
    The evidence view
    uses the complete 4 × 3 brain panel from Fig. 8b with its original scale.
    The time axis controls the presentation, not transport kinetics. */
@@ -68,7 +68,7 @@ const F2EDF=(()=>{
     if(wanted)stop();
     return;
    }
-   if(!loaded){loaded=true;video.src=base+'art/edf-interface.mp4?v=41';video.preload='auto'}
+   if(!loaded){loaded=true;video.src=base+'art/edf-interface.mp4?v=42';video.preload='auto'}
    if(!playing&&wanted)stop();
    const sec=Math.min(11.94,at/1000);
    if(!wanted||Math.abs(sec-video.currentTime)>.33)seek(sec);
