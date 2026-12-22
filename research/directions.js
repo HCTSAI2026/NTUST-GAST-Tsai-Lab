@@ -48,7 +48,7 @@ const F2Directions = (() => {
   if(!images.has(id)){
    const pic=new Image(1536,1024);
    pic.decoding='async';
-   pic.src='./research/art/'+id+'.webp?v='+(id==='01'?42:17);
+   pic.src='./research/art/'+id+'.webp?v='+(id==='01'?43:17);
    pic.onerror=()=>images.delete(id);
    images.set(id,pic);
   }
@@ -282,7 +282,7 @@ const F2Directions = (() => {
    if(ticket!==seq)return;
    const fallback=new Image();
    fallback.onload=fallback.onerror=()=>reveal(d,fallback,ticket);
-   fallback.src='./research/art/'+d.id+'-sm.webp?v='+(d.id==='01'?42:17);
+   fallback.src='./research/art/'+d.id+'-sm.webp?v='+(d.id==='01'?43:17);
   });
  }
  return {render};

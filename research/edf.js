@@ -68,7 +68,7 @@ const F2EDF=(()=>{
     if(wanted)stop();
     return;
    }
-   if(!loaded){loaded=true;video.src=base+'art/edf-interface.mp4?v=42';video.preload='auto'}
+   if(!loaded){loaded=true;video.src=base+'art/edf-interface.mp4?v=43';video.preload='auto'}
    if(!playing&&wanted)stop();
    const sec=Math.min(11.94,at/1000);
    if(!wanted||Math.abs(sec-video.currentTime)>.33)seek(sec);
