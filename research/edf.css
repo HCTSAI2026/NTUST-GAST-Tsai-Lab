@@ -1,12 +1,23 @@
 .edf-view,.edf-view video,.edf-results,.edf-results>svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .edf-view{overflow:hidden;isolation:isolate}
-.edf-view video{object-fit:contain;opacity:0;transition:opacity .35s ease}
+.edf-view video{object-fit:contain;opacity:0;transition:opacity .78s ease}
 .edf-view.edf-loaded:not(.edf-instant) video{opacity:1}
 .edf-view.edf-instant[data-step="1"],.edf-view:not(.edf-loaded)[data-step="1"]{background:transparent url('./art/edf-contact.webp?v=40') center / cover no-repeat}
-.edf-results{background:white;opacity:0;visibility:hidden;transition:visibility 0s linear .32s,opacity .32s}
-.edf-show .edf-results{opacity:1;visibility:visible;transition:opacity .22s}
-.edf-show .edf-results>svg{animation:edf-reveal .58s ease both}
-@keyframes edf-reveal{0%,32%{opacity:0}100%{opacity:1}}
+/* The location, close-up and measurement share one uninterrupted viewport. */
+.edf-field{container-type:inline-size}
+.edf-field>.edf-locus{
+ position:absolute;left:5.5%;top:8.3%;pointer-events:none;white-space:nowrap;
+ text-align:left;color:#143958;line-height:1.25;opacity:1;transition:opacity .7s ease;
+}
+.edf-locus>span{display:block;font:500 clamp(13px,3.72cqw,36px)/1.32 'Songti TC','Noto Serif CJK TC','PMingLiU',serif;letter-spacing:.025em}
+.edf-locus>i{display:block;color:#285475;margin-top:.35em;font:italic clamp(10px,2.55cqw,25px)/1.14 'Iowan Old Style',Baskerville,Georgia,'Times New Roman',serif;letter-spacing:0}
+.edf-view.edf-near:not([hidden])~.edf-locus{opacity:0;transition-duration:1.16s}
+.edf-view.edf-show:not([hidden])~.edf-locus{transition-duration:.23s}
+.edf-results,.edf-figure{background:linear-gradient(117deg,#e5f1fc 0%,#f5fafe 24%,#fff 46%)}
+.edf-results{opacity:0;visibility:hidden;transition:visibility 0s linear .8s,opacity .8s ease}
+.edf-show .edf-results{opacity:1;visibility:visible;transition:opacity .82s ease}
+.edf-view.edf-instant~.edf-locus,html[data-motion=off] .edf-locus{transition:none}
+@media(prefers-reduced-motion:reduce){.edf-field>.edf-locus{transition:none!important}}
 .edf-instant .edf-results,.edf-instant video,.edf-instant .edf-results>svg{animation:none;transition:none}
 #photo>.edf-view[hidden]{display:none}
 #modal-body .edf-figure{width:min(100%,1140px);margin:auto}

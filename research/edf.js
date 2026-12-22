@@ -1,6 +1,5 @@
-/* F² · EDF127. The inset shows a schematic mouse brain.
-   The evidence view
-   uses the complete 4 × 3 brain panel from Fig. 8b with its original scale.
+/* F² · EDF127. A single view of the mouse brain microvascular interface.
+   The evidence view uses the complete 4 × 3 brain panel from Fig. 8b with its original scale.
    The time axis controls the presentation, not transport kinetics. */
 const F2EDF=(()=>{
  'use strict';
@@ -14,15 +13,13 @@ const F2EDF=(()=>{
   const rows=[tr('對照組','Control'),'F127','ADF127','EDF127'];
   const alt=label+' · '+cols.join(' / ')+' · '+rows.join(' / ');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="768" height="512" viewBox="0 0 768 512" role="img" aria-label="'+alt+'" font-family="Arial, PingFang TC, Noto Sans CJK TC, sans-serif">'+
-   '<rect width="768" height="512" fill="#fff"/>'+
    txt(30,44,label,en?25:30,'start','#102f51',600)+
    txt(30,82,tr('靜脈注射後 2 小時','2 h after IV injection'),22,'start','#165e71')+
-   txt(592,81,'Andrgie et al.  ·  2025',18,'end','#42617a')+
-   '<path d="M30 101H736" stroke="#d0dfe9"/>'+
+   txt(30,453,'Andrgie et al.',18,'start','#395b77')+
    cols.map((col,i)=>txt(350+i*90,133,col,19,'middle','#254a66')).join('')+
    rows.map((row,i)=>txt(278,198+i*87.2,row,25,'end',i===3?'#164caa':'#153452',i===3?700:500)).join('')+
    '<svg x="305" y="140" width="311.7" height="361" viewBox="657 21 550 637" overflow="hidden"><image href="'+base+source+'" width="1207" height="662" preserveAspectRatio="none"/></svg>'+
-   txt(734,484,'Fig. 8b',17,'end','#42617a')+'</svg>';
+   txt(30,482,'2025  ·  Fig. 8b',18,'start','#395b77')+'</svg>';
  }
  function create(host,base){
   const make=k=>document.createElement(k), layer=make('div'), video=make('video'), resultLayer=make('div');
@@ -30,7 +27,13 @@ const F2EDF=(()=>{
   video.muted=true;video.defaultMuted=true;video.playsInline=true;
   video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');
   video.disablePictureInPicture=true;video.preload='none';
-  layer.append(video,resultLayer);host.append(layer);
+  // The location stays in the open part of the frame. Keep it selectable
+  // as a text layer in the layout, independent of the evidence and video.
+  const locus=make('div');
+  locus.className='edf-locus';locus.setAttribute('aria-hidden','true');
+  locus.innerHTML='<span lang="zh-Hant">小鼠腦微血管</span><i lang="en">Mouse brain microvessel</i>';
+  host.classList.add('edf-field');
+  layer.append(video,resultLayer);host.append(layer,locus);
   let lang,loaded=false,failed=false,destroyed=false,wanted=false,phase=-1,at=0,start=0,token=0;
   function seek(sec){
    if(video.readyState>=1&&Math.abs(video.currentTime-sec)>.065){
@@ -64,11 +67,12 @@ const F2EDF=(()=>{
     resultLayer.setAttribute('aria-hidden',String(k!==2));
    }
    layer.classList.toggle('edf-instant',reduced);
+   layer.classList.toggle('edf-near',k!==0||(!reduced&&loaded&&!failed&&at>3150));
    if(k===2||!visible||reduced||failed){
     if(wanted)stop();
     return;
    }
-   if(!loaded){loaded=true;video.src=base+'art/edf-interface.mp4?v=43';video.preload='auto'}
+   if(!loaded){loaded=true;video.src=base+'art/edf-interface.mp4?v=44';video.preload='auto'}
    if(!playing&&wanted)stop();
    const sec=Math.min(11.94,at/1000);
    if(!wanted||Math.abs(sec-video.currentTime)>.33)seek(sec);
@@ -84,7 +88,7 @@ const F2EDF=(()=>{
   return {draw,advance,stop,layer,resize(){},destroy(){
    destroyed=true;stop();video.onerror=video.onloadedmetadata=video.onloadeddata=null;
    if(loaded){video.removeAttribute('src');video.load()}
-   layer.remove()
+   layer.remove();locus.remove();host.classList.remove('edf-field')
   }};
  }
  return {create,result};

@@ -4,7 +4,7 @@ const F2Directions = (() => {
  'use strict';
  const cues = {
  '01':[
-  ['腦微血管','Brain vessels','左上為小鼠腦血管示意。右側放大腦微血管內壁，金色小球代表 EDF127 微胞帶正電的胺基端。','The inset locates a vessel in the mouse brain. In the close-up of the vessel lining, gold marks the positively charged amine ends of EDF127.'],
+  ['腦微血管','Brain vessels','小鼠腦微血管內，EDF127 微胞逐漸靠近血管內壁。微胞外緣的金色小球代表帶正電的胺基端。','An EDF127 micelle approaches the lining of a mouse brain microvessel. Gold marks the positively charged amine ends on its surface.'],
   ['接近糖萼','Glycocalyx','青綠色分枝代表內皮糖萼。作者推測，負電糖萼與正電微胞之間的靜電吸引可能有利於腦部累積。','Teal strands represent the endothelial glycocalyx. The authors propose that electrostatic attraction to the positive micelle may favor brain accumulation.'],
   ['腦部實測','Brain imaging','小鼠靜脈注射 2 小時後，EDF127 組的腦部 DiR 螢光約為 F127 或 ADF127 組的 10 倍。螢光強度無法直接換算為血腦屏障穿透率。','In mice, 2 h after IV injection, brain DiR fluorescence in the EDF127 group was about ten times that of either F127 or ADF127. This signal does not measure blood–brain barrier permeability.']],
  '02':[
@@ -48,7 +48,7 @@ const F2Directions = (() => {
   if(!images.has(id)){
    const pic=new Image(1536,1024);
    pic.decoding='async';
-   pic.src='./research/art/'+id+'.webp?v='+(id==='01'?43:17);
+   pic.src='./research/art/'+id+'.webp?v='+(id==='01'?44:17);
    pic.onerror=()=>images.delete(id);
    images.set(id,pic);
   }
@@ -84,7 +84,7 @@ const F2Directions = (() => {
     const result=phase===2,d=opts.studies[0],href=opts.href(d);
     get(pane,'.dm-note>span').textContent=result?locale('實測','Data'):phase===1?locale('假說','Hypothesis'):locale('示意','Illustration');
     media.href=more.href=result?href.replace('#',(href.includes('?')?'&':'?')+'view=brain#'):href;
-    media.setAttribute('aria-label',result?locale('檢視論文離體腦部影像','Inspect ex vivo brain images'):phase===0?locale('小鼠腦部位置示意與 EDF127 微胞，開啟研究代表作','Mouse brain inset and EDF127 micelle. Open the study.'):locale('探索微胞與內皮糖萼','Explore the micelle and glycocalyx'));
+    media.setAttribute('aria-label',result?locale('檢視論文離體腦部影像','Inspect ex vivo brain images'):phase===0?locale('小鼠腦微血管內的 EDF127 微胞示意，開啟研究代表作','EDF127 micelle in a mouse brain microvessel. Open the study.'):locale('探索微胞與內皮糖萼','Explore the micelle and glycocalyx'));
     more.textContent=result?locale('放大檢視腦部影像','Inspect brain images'):locale('探索圖中細節','Explore the illustration');
    }
    points.forEach((b,k)=>{b.setAttribute('aria-pressed',String(k===cue));b.style.setProperty('--played',k<cue?'1':'0')});
@@ -282,7 +282,7 @@ const F2Directions = (() => {
    if(ticket!==seq)return;
    const fallback=new Image();
    fallback.onload=fallback.onerror=()=>reveal(d,fallback,ticket);
-   fallback.src='./research/art/'+d.id+'-sm.webp?v='+(d.id==='01'?43:17);
+   fallback.src='./research/art/'+d.id+'-sm.webp?v='+(d.id==='01'?44:17);
   });
  }
  return {render};
