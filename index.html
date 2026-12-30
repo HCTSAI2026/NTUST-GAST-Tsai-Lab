@@ -233,35 +233,84 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 <link rel="stylesheet" href="./research/directions.css?v=38"/>
 <link rel="stylesheet" href="./research/edf.css?v=44"/>
 <style>
-/* The cell is a stable hit target. Only its inner print moves. */
-#labWall{--lw-gap:clamp(7px,1vw,13px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--lw-gap);isolation:isolate;margin:24px 0 0;max-width:1080px}
-#labWall .lw-tile,#labWall .lw-tools{min-width:0;aspect-ratio:4/3;position:relative;border:0;padding:0;background:none;display:block;width:100%;overflow:visible;touch-action:manipulation}
-#labWall .lw-sheet{display:contents}
-#labWall .lw-print{display:block;position:absolute;inset:0;pointer-events:none;transform:translate(0,0) scale(1);transition:transform .24s cubic-bezier(.22,.75,.26,1),box-shadow .26s,opacity .24s;border-radius:4px}
-#labWall .lw-frame{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit;isolation:isolate;background:#e8ebef}
-#labWall .lw-frame::before{content:"";position:absolute;inset:-25%;background:var(--fill) center/cover;filter:blur(18px) brightness(.66);z-index:-1}
-#labWall img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;filter:none;transform:none}
-#labWall .lw-caption{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:8px;justify-content:center;pointer-events:none;transform:translate(var(--dx,0px),var(--cy,0px));height:32px;width:var(--cw,100%);left:calc((100% - var(--cw,100%))/2);background:white;font:500 13px/1.1 var(--sans);color:var(--ink);border-radius:0 0 6px 6px;opacity:0;visibility:hidden;transition:opacity .12s}
-#labWall .lw-caption b{font:500 12px/1 var(--mono);color:var(--accent)}
-#labWall .lw-tile{z-index:0;transition:z-index 0s .24s}
-#labWall .lw-tile.is-live{z-index:3;transition-delay:0s;cursor:default}
-#labWall .is-live .lw-print{transform:translate(var(--dx),var(--dy)) scale(var(--zoom));box-shadow:0 6px 17px -4px #11254455,0 0 0 1.5px #fff;border-radius:3px 3px 0 0}
-#labWall .is-live .lw-caption{opacity:1;visibility:visible;transition-delay:.14s}
-#labWall .is-live:focus-visible .lw-print{outline:1.5px solid var(--accent);outline-offset:1px}
-#labWall .lw-tile:focus-visible{outline-offset:2px}
-#labWall .is-tapped .lw-print,#labWall .is-tapped .lw-caption{pointer-events:auto}
-#labWall .lw-tools{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;background:#f3f5f9;border-radius:4px;position:relative}
-#labWall .lw-tools button{display:inline-flex;align-items:center;justify-content:center;background:transparent;padding:0;border:0;min-height:34px;min-width:38px;color:#35445b;border-radius:24px;transition:background .18s,color .18s}
-#labWall .lw-tools svg{width:17px;height:17px}
-#labWall .lw-tools .lw-play{font:500 13px/1 var(--sans);gap:6px;color:var(--accent);padding:0 12px}
-#labWall .lw-play svg{width:14px;height:14px;fill:currentColor}
-#labWall .lw-arrows{display:flex;align-items:center}
-@media(hover:hover){#labWall .lw-tools button:hover{background:#dfe7f6;color:#102e87}}
-@media(max-width:1010px){#labWall{grid-template-columns:repeat(4,minmax(0,1fr));max-width:776px}}
-@media(max-width:655px){#labWall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;gap:7px}#labWall .lw-tools{gap:0}#labWall .lw-tools button{min-height:30px;min-width:35px}#labWall .lw-caption{font-size:12px}}
-@media(max-width:325px){#labWall .lw-tools button{min-height:26px;min-width:30px}}
-@media(prefers-reduced-motion:reduce){#labWall *{transition:none!important}}
-#labWall.lw-running .lw-tools{z-index:4;background:#f3f5f9ec}
+/* Lab life. The HTML fallback keeps every photo accessible without JavaScript. */
+#labWall{margin:22px 0 0;position:relative;isolation:isolate;--ocean:#20459b;--ice:#f2f9ff}
+#labWall:not(.lw-ready){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,30%),1fr));gap:10px}
+#labWall:not(.lw-ready) img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+#labWall .lw-room{position:relative;aspect-ratio:20/9;width:100%;isolation:isolate;touch-action:pan-y pinch-zoom;--px:0px;--py:0px;--lift:5px}
+#labWall .lw-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:linear-gradient(165deg,#c2dafa,#f4fcff 56%,#b4d5ee)}
+#labWall .lw-room-art{position:absolute;inset:-1.15%;background:url('./assets/lab-space-blue.webp') center/100% 100% no-repeat;transform:translate3d(calc(var(--px)*-.45),calc(var(--py)*-.45),0);transition:transform .65s ease-out}
+#labWall .lw-room-art::after{content:"";position:absolute;inset:0;background:linear-gradient(175deg,#ecf6ff0d,#edf8ff20 80%,#e2f3ff40)}
+#labWall .lw-beam{position:absolute;left:50%;bottom:16.4%;width:28%;height:38%;transform:translateX(-50%);background:linear-gradient(to top,#b6eeff88,transparent 85%);clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);filter:blur(8px);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+#labWall .lw-ripple{position:absolute;left:50%;top:83.8%;width:23%;aspect-ratio:6.7;border:1px solid #ecffffbd;border-radius:50%;box-shadow:0 0 10px #71d7ff80,inset 0 0 9px #a9dcffb3;animation:lw-emit 5s ease-out infinite both}
+#labWall .lw-ripple+ .lw-ripple{animation-delay:-2.5s}
+@keyframes lw-emit{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}32%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.51)}}
+#labWall .lw-dust{position:absolute;left:var(--sx);top:var(--sy);width:var(--sz);height:var(--sz);border-radius:100%;background:#fff;box-shadow:0 0 5px #fff,0 0 9px #4db9ff;animation:lw-dust var(--rate) ease-in-out var(--start) infinite both}
+@keyframes lw-dust{0%,100%{opacity:0;transform:translate3d(0,14px,0)}42%{opacity:.95}100%{transform:translate3d(var(--sx),-40px,0)}}
+#labWall .lw-tile{display:block;appearance:none;overflow:visible;margin:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;min-width:0;aspect-ratio:var(--aspect);padding:0;border:none;outline:0;background:transparent;transform:translate(-50%,-50%);z-index:var(--layer);cursor:zoom-in;transition:z-index 0s .36s;touch-action:pan-y pinch-zoom}
+#labWall .lw-tile::before{content:"";position:absolute;inset:-5px}
+#labWall .lw-shift,#labWall .lw-float,#labWall .lw-print{position:absolute;inset:0;display:block;pointer-events:none}
+#labWall .lw-shift{transform:translate3d(calc(var(--px)*var(--depth)),calc(var(--py)*var(--depth)),0);transition:transform .42s cubic-bezier(.22,.65,.32,1),opacity .34s}
+#labWall .lw-float{animation:lw-float var(--duration) ease-in-out var(--delay) infinite alternate both}
+@keyframes lw-float{from{transform:translate3d(calc(var(--lift)*-.34),calc(var(--lift)*-.85),0)}to{transform:translate3d(calc(var(--lift)*.43),var(--lift),0)}}
+#labWall .lw-print{border-radius:4px;transform:perspective(830px) rotateZ(var(--roll)) rotateY(var(--yaw)) rotateX(var(--pitch));transition:transform .41s cubic-bezier(.19,.8,.22,1),box-shadow .32s;box-shadow:0 0 0 1px #fff,0 0 0 3px #edfaffbd,0 3px 2px 2px #7ca2ca78,0 10px 22px #29528c47,0 0 16px 5px #effdff80}
+#labWall .lw-print::before{content:"";position:absolute;inset:-5px;border:1px solid #ffffffad;border-radius:7px;background:linear-gradient(135deg,#fff7,#dff6ff12 40%,#9cc4e055 65%,#fff5);z-index:-1}
+#labWall .lw-print img{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:contain;user-select:none;pointer-events:none;transform:none;filter:none}
+#labWall .lw-details{position:absolute;box-sizing:border-box;display:block;left:50%;width:var(--cw,0px);top:50%;padding:12px 16px 13px;background:#f9fcfffc;text-align:left;color:#142b48;white-space:normal;font:400 13px/1.5 var(--sans);opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--dx,0px)),var(--cy,0px));pointer-events:none;border-radius:0 0 7px 7px;box-shadow:0 14px 24px #10377726,0 0 0 2px #ffffffdb;transition:opacity .15s;overflow-wrap:anywhere}
+#labWall .lw-tile:not(.is-live):not(.lw-measure) .lw-details{display:none}
+#labWall .lw-title{display:flex;align-items:baseline;gap:9px;font:600 clamp(14px,1.2vw,17px)/1.3 var(--sans);letter-spacing:-.015em;text-wrap:pretty}
+#labWall .lw-year{color:var(--ocean);font:500 12px/1.3 var(--mono);letter-spacing:.02em}
+#labWall .lw-note{display:block;color:#364f6c;margin-top:4px;text-wrap:pretty}
+#labWall .lw-tile.is-live{z-index:30;transition-delay:0s;cursor:default}
+#labWall .lw-room.has-focus .lw-tile:not(.is-live) .lw-shift{opacity:.53}
+#labWall .lw-room.has-focus .lw-float{animation-play-state:paused}
+#labWall .is-live .lw-shift{transform:none}
+#labWall .is-live .lw-print{transform:translate3d(var(--dx),var(--dy),0) scale(var(--zoom));border-radius:2px 2px 0 0;box-shadow:0 0 0 1px white,0 8px 22px -3px #12356870}
+#labWall .is-live .lw-print::before{opacity:0}
+#labWall .is-live .lw-details{opacity:1;visibility:visible;transition-delay:.21s}
+#labWall .is-live:focus-visible .lw-print{outline:1px solid var(--accent);outline-offset:1px}
+#labWall .is-tapped .lw-print,#labWall .is-tapped .lw-details{pointer-events:auto;cursor:zoom-out}
+#labWall .lw-footer,#labWall .lw-controls,#labWall .lw-hint,#labWall .lw-footer button{display:flex;align-items:center}
+#labWall .lw-footer{justify-content:space-between;gap:12px;margin-top:10px;color:#536781;min-height:40px}
+#labWall .lw-hint{gap:8px;font-size:13px}
+#labWall .lw-hint svg{color:var(--ocean)}
+#labWall .lw-controls{gap:4px}
+#labWall .lw-footer svg{width:17px;height:17px;flex:none}
+#labWall .lw-footer button{justify-content:center;gap:6px;background:transparent;border:none;border-radius:24px;color:var(--ocean);padding:0;min-width:38px;height:38px;font-size:13px;transition:background .2s ease}
+#labWall .lw-footer .lw-play{padding:0 10px}
+#labWall .lw-footer .lw-play svg{width:13px;height:13px;fill:currentColor}
+#labWall .lw-number{margin-right:12px;font:500 12px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ocean)}
+#labWall .lw-footer .lw-freeze{margin-left:7px;position:relative}
+#labWall .lw-freeze::before{content:"";width:1px;height:15px;position:absolute;left:-5px;background:#c5d2e2}
+#labWall .lw-freeze[aria-pressed=true]{background:#e4effd}
+#labWall .lw-touch{display:none}
+@media(hover:none),(pointer:coarse){#labWall .lw-mouse{display:none}#labWall .lw-touch{display:inline}}
+@media(hover:hover){#labWall .lw-footer button:hover{background:#e9f4ff}}
+#labWall .lw-room.lw-still *,[data-motion=off] #labWall .lw-room *{animation:none!important;transition:none!important}
+#labWall .lw-room.lw-still .lw-shift,#labWall .lw-room.lw-still .lw-room-art,[data-motion=off] #labWall .lw-shift,[data-motion=off] #labWall .lw-room-art{transform:none}
+[data-motion=off] #labWall .lw-freeze{display:none}
+@media(max-width:940px){
+ #labWall .lw-room{--lift:3px}
+ #labWall .lw-print{box-shadow:0 0 0 2px #ffffffe6,0 3px 2px 1px #7ca2ca63,0 6px 16px #23508f47}
+ #labWall .lw-print::before{inset:-3px}
+}
+@media(max-width:710px){
+ #labWall .lw-room{aspect-ratio:1/1.43;max-width:465px;margin:auto;--lift:2.8px}
+ #labWall .lw-room-art{background-image:url('./assets/lab-space-portrait.webp')}
+ #labWall .lw-beam{width:55%;height:28%}
+ #labWall .lw-ripple{width:46%;top:83.2%}
+ #labWall .lw-footer{margin:9px auto 0;max-width:465px;gap:2px}
+ #labWall .lw-tile{left:var(--tx);top:var(--ty);width:var(--tw)}
+ #labWall .lw-details{padding:10px 12px;font-size:12px}
+ #labWall .lw-number{display:none}
+ #labWall .lw-controls{gap:0}
+ #labWall .lw-hint{font-size:12px;gap:4px}
+ #labWall .lw-footer button{min-width:34px}
+ #labWall .lw-play span{display:none}
+ #labWall .lw-tile::before{inset:-2px}
+}
+@media(max-width:380px){#labWall .lw-hint svg{display:none}#labWall .lw-footer button{min-width:31px}#labWall .lw-footer .lw-play{padding:0 5px}}
+@media(prefers-reduced-motion:reduce){#labWall .lw-room *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><a class="skip" href="#main">跳至主要內容 / Skip to content</a><div aria-hidden="true" class="progress" id="progress"></div>
@@ -559,76 +608,162 @@ const facilityZh=['動態光散射粒徑分析儀','接觸角分析儀','螢光�
 function renderFacilities(){$('#facilitiesGrid').innerHTML=DATA.facilities.map((f,i)=>`<article class="facility">${imageBox(f.img,i===3?'JASCO NRS-5100 — manufacturer photograph':f.title,'facility-photo',String(i+1).padStart(2,'0'),{zoom:true}).replace('src="'+esc(assetURL(f.img))+'"','src="'+esc(DATA.equipmentDisplay[f.img]||assetURL(f.img))+'"')}<div><span class="model">${esc(f.model)}</span><h3>${esc(tr(facilityZh[i],f.title))}</h3>${lang==='zh'?`<p class="small">${esc(f.title)}</p>`:''}<p>${esc(tr(facilityCopy[i],f.copy))}</p>${i===3?`<a class="small facility-source" href="${esc(f.imageSource)}" target="_blank" rel="noopener">${tr('JASCO 原廠產品照片（非本室實拍）↗','JASCO product photograph (not lab photograph) ↗')}</a>`:''}</div></article>`).join('');bindImages($('#facilitiesGrid'));}
 const labWall=(()=>{
  const photos=DATA.gallery;
- let root,tiles=[],play,timer=0,active=-1,mode='',last=-1,touch;
+ const notes=[
+  ['一顆巧克力蛋糕，把大家聚到了老師的辦公室。','A chocolate cake brought the group together in the professor’s office.'],
+  ['歲末，師生圍坐長桌，一起吃頓尾牙。','The group gathered around a long table for the year-end dinner.'],
+  ['從桌頭到桌尾，大家比出同一個手勢。','From one end of the table to the other, the same hand sign made it into the photo.'],
+  ['聖誕花圈下，大家在餐廳門口留下冬夜合影。','A winter evening outside the restaurant, under a Christmas wreath.'],
+  ['教室外的走廊上，同學們帶著蛋糕和老師合影。','Students gathered with their professor and a cake in the corridor outside the classroom.'],
+  ['窗邊的師生，還有桌上一字排開的柚子。','A portrait by the window, with a row of pomelos on the desk.'],
+  ['大家圍在辦公桌旁，和老師一起分享生日蛋糕。','The team gathered around the desks to share a birthday cake.'],
+  ['餐桌旁，研究團隊一起入鏡。','A group portrait during a team dinner.'],
+  ['與臺北醫學大學及西班牙的研究夥伴餐敘合影。','A dinner with research partners from Taipei Medical University and Spain.'],
+  ['來訪學者與團隊成員的合照。','A group portrait with a visiting researcher.'],
+  ['與國際研究夥伴共進晚餐，延續研究交流。','The conversation continued over dinner with international colleagues.']
+ ];
+ // Optical centre (x, y), projected width in percent, yaw and roll in degrees.
+ const wide=[
+  [49.2,54.0,19.8, -3, 1.0],
+  [22.2,71.0,16.7, 14,-4.0],
+  [75.3,25.0,15.5,-16, 4.2],
+  [12.0,22.5,14.3, 16,-5.4],
+  [79.6,75.3,16.5,-14, 3.2],
+  [29.6,38.4,12.3, 10, 2.6],
+  [56.3,19.8,10.8, -8,-3.7],
+  [65.5,52.3, 9.4,-10,-3.8],
+  [39.4,17.0, 9.4,  5, 4.2],
+  [91.5,23.8, 7.2,-16, 3.8],
+  [38.0,82.2, 9.3,  7,-2.8]
+ ];
+ const tall=[
+  [51.2,44.5,38,-4,1.7],
+  [27.5,66.0,30,12,-4],
+  [76.5,24.0,31,-12,4],
+  [20.5,13.2,28,13,-4.5],
+  [78.5,83.0,31,-13,3],
+  [36.0,29.0,22,8,3.4],
+  [15.5,46.0,23,11,-5],
+  [60.5,62.0,24,-8,-3],
+  [50.5,10.5,21,-4,3.5],
+  [85.5,47,17.5,-8,4],
+  [23.5,86.0,23,9,2.9]
+ ];
+ let root,room,tiles=[],play,freeze,counter,timer=0,active=-1,mode='',last=-1,touch,still=false,raf=0;
+ const fmt=n=>String(n).padStart(2,'0');
  const caption=g=>[g.year,tr(g.zh,g.title)].filter(Boolean).join(' ');
- const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
- function tile(g){
-  const src=esc(assetURL(g.img));
-  return `<button class="lw-tile" type="button" aria-expanded="false" aria-label="${esc(caption(g))}"><span class="lw-print"><span class="lw-frame" style="--fill:url('${src}')"><img alt="${esc(caption(g))}" loading="lazy" decoding="async" draggable="false" src="${src}"></span></span><span class="lw-caption" aria-hidden="true">${g.year?'<b>'+esc(g.year)+'</b>':''}${esc(tr(g.zh,g.title))}</span></button>`;
+ const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+ const ratio=i=>i===0?1706/960:i===9?800/1067:4/3;
+ const label=(b,s)=>{b.setAttribute('aria-label',s);b.title=s};
+ function tile(g,i){
+  const [x,y,w,yaw,roll]=wide[i],[tx,ty,tw]=tall[i],ar=ratio(i);
+  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--aspect:${ar};--yaw:${yaw}deg;--roll:${roll}deg;--pitch:${(i%3-1)*3}deg;--layer:${Math.round(w)};--depth:${(w-11)/9};--duration:${(4.5+(i*17%39)/10)}s;--delay:-${(i*23%70)/10}s`;
+  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}" aria-describedby="lw-note-${i}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><img src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="lazy" decoding="async" draggable="false"></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><span class="lw-note" id="lw-note-${i}">${esc(tr(...notes[i]))}</span></span></span></span></button>`;
  }
+ function light(){
+  const specks=Array.from({length:28},(_,i)=>`<i class="lw-dust" style="--sx:${6+i*31%90}%;--sy:${10+i*47%84}%;--sz:${1+i%3}px;--rate:${5+(i*19%57)/10}s;--start:-${(i*27%93)/10}s"></i>`).join('');
+  return `<div class="lw-light" aria-hidden="true"><div class="lw-room-art"><i class="lw-beam"></i><i class="lw-ripple"></i><i class="lw-ripple"></i>${specks}</div></div>`;
+ }
+ const clamp=(v,lo,hi)=>lo<=hi?Math.max(lo,Math.min(v,hi)):(lo+hi)/2;
  function position(){
   if(active<0)return;
-  const t=tiles[active],r=t.getBoundingClientRect();
+  const t=tiles[active],r=t.getBoundingClientRect(),area=room.getBoundingClientRect();
   if(!r.width||!r.height)return;
-  const pad=12,cap=32,top=Math.max(pad,($('.header')?.getBoundingClientRect().bottom||0)+8);
-  const w=document.documentElement.clientWidth,h=window.innerHeight;
-  const zoom=Math.max(1,Math.min(w<656?2.8:2.22,(w-pad*2)/r.width,(h-top-pad-cap)/r.height));
-  const pw=r.width*zoom,ph=r.height*zoom;
-  let dx=Math.max(pad-r.left+(pw-r.width)/2,Math.min(0,w-pad-r.right-(pw-r.width)/2));
-  let dy=Math.max(top-r.top+(ph-r.height)/2,Math.min(-cap/2,h-pad-cap-r.bottom-(ph-r.height)/2));
-  // Keep the playback controls accessible without covering the final photo.
-  if((mode==='play'||mode==='browse')&&active>=photos.length-5){
-   const ctl=play.parentElement.getBoundingClientRect();
-   const right=r.left+r.width/2+dx+pw/2,bottom=r.top+r.height/2+dy+ph/2+cap;
-   if(right>ctl.left-8&&bottom>ctl.top-8){
-    if(ctl.left-8-pw>pad)dx-=right-ctl.left+8;
-    else if(ctl.top-8-ph-cap>top)dy-=bottom-ctl.top+8;
-   }
+  const ar=ratio(active),viewW=document.documentElement.clientWidth,viewH=window.innerHeight;
+  const safeTop=8+Math.max(0,$('.header')?.getBoundingClientRect().bottom||0);
+  const usableH=viewH-safeTop-10;
+  const cap=t.querySelector('.lw-details');t.classList.add('lw-measure');
+  const maxW=Math.min(area.width-20,viewW-24,ar>1.5?564:ar>1?478:291);
+  let pw=Math.min(maxW,Math.max(r.width,(Math.min(area.height,usableH)-94)*ar));
+  t.style.setProperty('--cw',pw+'px');
+  let ch=cap.getBoundingClientRect().height;
+  if(ch>84&&pw>r.width){
+   pw=Math.max(r.width,Math.min(pw,(usableH-ch-10)*ar));
+   t.style.setProperty('--cw',pw+'px');ch=cap.getBoundingClientRect().height;
   }
+  t.classList.remove('lw-measure');
+  const ph=pw/ar,cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const anchor=mode==='hover'||mode==='tap'||mode==='key';
+  const x=anchor?cx:area.left+area.width/2,y=anchor?cy:area.top+area.height/2;
+  let lo=Math.max(safeTop,area.top+8),hi=Math.min(viewH-10,area.bottom-8);
+  if(hi-lo<ph+ch){lo=safeTop;hi=viewH-10}
+  const px=clamp(x,Math.max(10,area.left+9)+pw/2,Math.min(viewW-10,area.right-9)-pw/2);
+  const py=clamp(y-ch/2,lo+ph/2,hi-ph/2-ch);
+  // Measure the suspended frame so caption and image move together even mid-drift.
+  const a=t.querySelector('.lw-float').getBoundingClientRect(),b=t.querySelector('.lw-shift').getBoundingClientRect();
+  const dx=px-cx-(a.left-b.left),dy=py-cy-(a.top-b.top);
   t.style.setProperty('--dx',dx+'px');t.style.setProperty('--dy',dy+'px');
-  t.style.setProperty('--zoom',zoom);t.style.setProperty('--cw',pw+'px');
-  t.style.setProperty('--cy',(dy+(ph-r.height)/2+cap-1)+'px');
+  t.style.setProperty('--zoom',pw/r.width);t.style.setProperty('--cy',(dy+ph/2-1)+'px');
  }
  function close(){
   if(active>=0){
-   root.classList.remove('lw-running');
-   const t=tiles[active];
-   t.classList.remove('is-live','is-tapped');t.setAttribute('aria-expanded','false');
+   const t=tiles[active];t.classList.remove('is-live','is-tapped');t.setAttribute('aria-expanded','false');
+   room.classList.remove('has-focus');
+   counter.textContent=tr(photos.length+' 張照片',photos.length+' photos');
   }
   active=-1;mode='';
  }
  function setPlay(on){
   clearInterval(timer);timer=0;
-  play.innerHTML=on?icon('M8 5h2v14H8zM14 5h2v14h-2z')+tr('暫停','Pause'):icon('M6 4l13 8-13 8z')+tr('播放','Play');
-  play.setAttribute('aria-pressed',String(on));
-  if(on)timer=setInterval(()=>step(1,'play'),4000);
+  const word=on?tr('暫停','Pause'):tr('播放','Play');
+  play.innerHTML=icon(on?'M8 5h2v14H8zM14 5h2v14h-2z':'M6 4l13 8-13 8z')+'<span>'+word+'</span>';
+  play.setAttribute('aria-pressed',String(on));label(play,word);
+  if(on)timer=setInterval(()=>step(1,'play'),5200);
  }
  function stop(){if(timer)setPlay(false);close()}
  function show(i,kind){
   if(timer&&kind!=='play')setPlay(false);
   if(active!==i)close();
   active=last=i;mode=kind;
+  room.classList.add('has-focus');
   const t=tiles[i];position();
-  root.classList.toggle('lw-running',kind==='play'||kind==='browse');
   t.classList.toggle('is-tapped',kind==='tap');
   t.classList.add('is-live');t.setAttribute('aria-expanded','true');
+  counter.textContent=fmt(i+1)+' / '+fmt(photos.length);
  }
  function step(dir,kind='browse'){
   const i=last<0?(dir>0?0:photos.length-1):(last+dir+photos.length)%photos.length;
   if(kind==='key')tiles[i].focus({preventScroll:true});
   show(i,kind);
  }
+ function drift(x=0,y=0){
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(()=>{
+   if(active>=0)return;
+   const r=room.getBoundingClientRect(),d=Math.min(10,r.width*.008);
+   const xShift=x&&r.width?clamp(2*(x-r.left)/r.width-1,-1,1)*d:0;
+   const yShift=y&&r.height?clamp(2*(y-r.top)/r.height-1,-1,1)*d*.65:0;
+   room.style.setProperty('--px',xShift.toFixed(2)+'px');
+   room.style.setProperty('--py',yShift.toFixed(2)+'px');
+  });
+ }
+ function freezeDrift(){
+  room.classList.toggle('lw-still',still);
+  freeze.setAttribute('aria-pressed',String(still));
+  label(freeze,still?tr('恢復照片漂浮','Resume floating'):tr('暫停照片漂浮','Pause floating'));
+  freeze.innerHTML=icon(still?'M3 7Q7 3 12 7T21 7M3 13Q7 9 12 13T21 13M3 19Q7 15 12 19T21 19':'M3 7Q7 3 12 7T21 7M3 13Q7 9 12 13T21 13M3 19Q7 15 12 19T21 19M2 2L22 22');
+ }
  function mount(){
-  stop();last=-1;
+  stop();last=-1;touch=null;
   root=$('#labWall');
-  root.setAttribute('role','region');
-  root.setAttribute('aria-label',tr('實驗室照片牆','Lab photo wall'));
-  root.innerHTML=`<div class="lw-sheet" id="gallery">${photos.map(tile).join('')}</div><div class="lw-tools"><button type="button" class="lw-play"></button><div class="lw-arrows"><button type="button" class="lw-prev" aria-label="${tr('上一張','Previous photo')}">${icon('M20 12H4m7-7-7 7 7 7')}</button><button type="button" class="lw-next" aria-label="${tr('下一張','Next photo')}">${icon('M4 12h16m-7-7 7 7-7 7')}</button></div></div>`;
-  tiles=Array.from(root.querySelectorAll('.lw-tile'));play=root.querySelector('.lw-play');
-  setPlay(false);
+  root.classList.add('lw-ready');
+  root.setAttribute('role','region');root.setAttribute('aria-label',tr('實驗室照片牆','Lab photo wall'));
+  root.innerHTML=`<div class="lw-room" id="gallery">${light()}${photos.map(tile).join('')}</div>
+  <div class="lw-footer"><span class="lw-hint">${icon('M4 3l6 17 2.5-7.5L20 10 4 3zM14 14l6 6')}<span class="lw-mouse">${tr('移到照片上查看圖說','Hover over a photo to see its story')}</span><span class="lw-touch">${tr('輕觸照片查看圖說','Tap for details')}</span></span>
+  <div class="lw-controls"><span class="lw-number" aria-hidden="true">${tr(photos.length+' 張照片',photos.length+' photos')}</span>
+  <button type="button" class="lw-prev" aria-label="${tr('上一張','Previous photo')}">${icon('M20 12H4m7-7-7 7 7 7')}</button>
+  <button type="button" class="lw-play"></button>
+  <button type="button" class="lw-next" aria-label="${tr('下一張','Next photo')}">${icon('M4 12h16m-7-7 7 7-7 7')}</button>
+  <button type="button" class="lw-freeze"></button></div></div>`;
+  room=root.querySelector('.lw-room');tiles=Array.from(root.querySelectorAll('.lw-tile'));
+  play=root.querySelector('.lw-play');freeze=root.querySelector('.lw-freeze');counter=root.querySelector('.lw-number');
+  setPlay(false);freezeDrift();
   play.onclick=()=>{if(timer){stop();return}show(active<0?0:active,'play');setPlay(true)};
+  freeze.onclick=()=>{stop();still=!still;freezeDrift();drift()};
   root.querySelector('.lw-prev').onclick=()=>step(-1);
   root.querySelector('.lw-next').onclick=()=>step(1);
+  room.onpointermove=e=>{if(!motionOff&&!still&&e.pointerType==='mouse'&&active<0)drift(e.clientX,e.clientY)};
+  room.onpointerleave=()=>{if(mode==='hover')close();drift()};
+  room.onclick=e=>{if(e.target===room)stop()};
   tiles.forEach((t,i)=>{
    t.onpointerenter=e=>{if(e.pointerType==='mouse'&&!timer)show(i,'hover')};
    t.onpointerleave=()=>{if(mode==='hover'&&i===active)close()};
@@ -643,9 +778,9 @@ const labWall=(()=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1,'key')}
   };
-  root.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};
-  root.ontouchcancel=()=>{touch=null};
-  root.ontouchend=e=>{
+  room.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};
+  room.ontouchcancel=()=>{touch=null};
+  room.ontouchend=e=>{
    if(!touch)return;
    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
    touch=null;if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx<0?1:-1,'tap');
