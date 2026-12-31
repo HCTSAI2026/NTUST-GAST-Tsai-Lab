@@ -261,8 +261,7 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
  box-shadow:0 2px 4px #4988ae26,3px 13px 21px -9px #236a9a59;
 }
 #labWall .lw-film{
- border-radius:0;z-index:1;filter:saturate(var(--chroma,.86)) contrast(.875) brightness(var(--lift,1.055));
- transform:translate(var(--inside-x,0px),var(--inside-y,0px));transition:transform .53s ease-out
+ border-radius:0;z-index:1;filter:var(--grade) saturate(var(--chroma,1))
 }
 #labWall .lw-print canvas,#labWall .lw-print img{
  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--focus);
@@ -273,21 +272,28 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
  --window:linear-gradient(transparent calc(var(--clear-top) - 6%),black var(--clear-top),black var(--clear-end),transparent calc(var(--clear-end) + 6%));
  -webkit-mask-image:var(--window);mask-image:var(--window)
 }
+#labWall .lw-surface{
+ position:absolute;inset:0;pointer-events:none;display:block;z-index:2;border-radius:50%;
+ -webkit-mask:var(--light-mask,none) 0 0 / 100% 100% no-repeat;
+ mask:var(--light-mask,none) 0 0 / 100% 100% no-repeat
+}
 #labWall .lw-glass{
+ -webkit-mask-image:radial-gradient(closest-side,transparent 35%,#0006 56%,#000 82%);
+ mask-image:radial-gradient(closest-side,transparent 35%,#0006 56%,#000 82%);
  z-index:2;background:url('./assets/lab-meniscus-02.webp') center/100% 100% no-repeat;
  transform:rotate(var(--light-angle,0deg));transition:transform .55s ease-out
 }
-#labWall .lw-glass::before,#labWall .lw-glass::after,#labWall .lw-print::before,#labWall .lw-print::after{content:"";display:block;position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#labWall .lw-glass::before,#labWall .lw-glass::after,#labWall .lw-print::before,#labWall .lw-surface::after{content:"";display:block;position:absolute;inset:0;border-radius:50%;pointer-events:none}
 #labWall .lw-glass::before{
  background:radial-gradient(ellipse 38% 27% at 38% 15%,#ffffff3d,transparent 73%),radial-gradient(ellipse 51% 32% at 64% 90%,#84dcfa33,transparent 71%);
  animation:lw-sheen var(--flow) ease-in-out var(--lag) alternate infinite
 }
 #labWall .lw-glass::after{background:radial-gradient(ellipse 41% 12% at 47% 100%,#e8fcff99,transparent 87%)}
 #labWall .lw-print::before{z-index:3;background:
- radial-gradient(closest-side,#cef4ff0c,#bbe6fa14 58%,#c8ecff22 85%,#a7dffc47 96%,#fff9 99.7%);
+ radial-gradient(closest-side,transparent 69%,#c8ecff0d 86%,#a7dffc37 96%,#fff9 99.7%);
  box-shadow:inset 0 0 0 1px #eaf9ffad
 }
-#labWall .lw-print::after{
+#labWall .lw-surface::after{
  z-index:4;background:
  radial-gradient(ellipse 2.8% 1.65% at 26% 17.4%,white 9%,#ffffffe6 38%,#ffffff40 68%,transparent 100%),
  radial-gradient(ellipse 8% 6% at 26% 17.4%,#fff9,transparent),
@@ -301,16 +307,12 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 }
 #labWall .lw-portrait .lw-print::before{background:
  radial-gradient(ellipse 19% 63% at -4% 50%,#d6f7ff,#83c5eb88 79%,transparent 97%),
- radial-gradient(ellipse 19% 63% at 104% 50%,#d6f7ff,#83c5eb88 79%,transparent 97%),#cdeeff12
+ radial-gradient(ellipse 19% 63% at 104% 50%,#d6f7ff,#83c5eb88 79%,transparent 97%)
 }
-#labWall .lw-portrait .lw-print::after{background:radial-gradient(ellipse 4% 2% at 41% 7%,white,transparent)}
+#labWall .lw-portrait .lw-surface::after{background:radial-gradient(ellipse 4% 2% at 41% 7%,white,transparent)}
 @keyframes lw-sheen{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 @keyframes lw-spark{0%,100%{opacity:.4}52%{opacity:.91}}
-#labWall .lw-print .lw-sun{z-index:4;opacity:.84;object-position:center;border-radius:50%}
-#labWall .lw-portrait .lw-sun,#labWall .lw-wide-group .lw-sun{
- -webkit-mask-image:radial-gradient(closest-side,transparent 52%,#0003 69%,#000 91%);
- mask-image:radial-gradient(closest-side,transparent 52%,#0003 69%,#000 91%)
-}
+#labWall .lw-print .lw-sun{z-index:4;opacity:.95;object-position:center;border-radius:50%}
 #labWall .lw-tile:focus-visible{outline:2px solid var(--ocean);outline-offset:4px}
 #labWall .lw-tile.is-live{z-index:32;cursor:default}
 #labWall .lw-tile.lw-return{z-index:28}
@@ -760,6 +762,66 @@ const labWall=(()=>{
  const nativeSizes=[[1706,960],[1477,1108],[1477,1108],[1477,1108],[1477,1108],[1280,960],[1479,1109],[960,720],[1066,800],[800,1067],[1067,800]];
  const ratio=i=>nativeSizes[i][0]/nativeSizes[i][1];
  const label=(b,s)=>{b.setAttribute('aria-label',s);b.title=s};
+ // Gentle sRGB curves to open up the shadows without flattening dark clothing or clipping the windows.
+ // They affect the live gallery only. The original image stays at its native aspect ratio.
+ const grades=[.04,.075,.115,.155,.204];
+ const exposure=[2,1,0,4,1,1,1,2,3,1,2];
+ const color=[1.065,.965,1,1.07,1.04,1.055,1.055,.98,1.01,1.045,1.02];
+ function toneDefs(){
+  const curves=grades.map((gain,j)=>{
+   const lut=Array.from({length:33},(_,k)=>{
+    const x=k/32;
+    return (x+gain*4*x*(1-x)*(1.28-.64*x)).toFixed(5);
+   }).join(' ');
+   return `<filter id="lw-tone-${j}" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer>${['R','G','B'].map(c=>'<feFunc'+c+' type="table" tableValues="'+lut+'"/>').join('')}</feComponentTransfer></filter>`;
+  }).join('');
+  return `<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>${curves}</defs></svg>`;
+ }
+ // Light falloff anchored in the original frame: x, y in %, radius as % of frame width.
+ // Keep the reflections moving through the spaces between people, on clothing and across the room.
+ const clearAreas=[
+  [[15,45,5.7],[23.5,60,5.6],[25.5,50,4.7],[33.3,45,4.5],[38.5,42,5.7],[42.5,45,4.3],[50,42,5.4],[53,46,4.4],[57,42,4.8],[57,54,5.4],[63,44,4.9],[66,39,4],[67,55,5.8],[70,43,5.5],[77,52,5.6],[85,42,6.1],[90.5,65,6.1],[39,45,4],[41.9,47,4.2]],
+  [[7,55,4.8],[14,52,3.9],[16,59,4.2],[21,54,4.5],[22,65,5.5],[26,60,3],[28,53,3.9],[28,62,4.6],[30,64,3.8],[34,57,3.9],[38,59,3.3],[41.5,60,3.1],[45,59,3.3],[46,63,3.4],[48,59,3.4],[53,60,4.1],[60,61,4.7],[68.5,64,4.5],[75,66.5,5.6],[82,66,4.7],[91,68,6.7],[69,79,6.5],[35.8,57,3.8],[46.9,62,3.9],[68.6,78.4,6.6]],
+  [[16,30,6.4],[25,31,5],[23,47,6.4],[31,34,5.2],[34,24,4.9],[43,33.5,5.3],[44,17,4.1],[49,21,5],[52,46,5.5],[39,74,7.2],[58,16,4.6],[59,38,5.5],[63.5,29,5.4],[69,29,4.1],[73.5,41,6.2],[77,27.5,6.2],[79,61,7.2],[91,47,7.5],[56.3,31,4],[40.7,74,6.9]],
+  [[24,42,4.8],[31,44,4.9],[37.5,44,4.7],[39,31,4.6],[47,38,5.1],[48,31,4],[52,40,4.8],[58,29,4.3],[59.5,40,4.6],[63,53,4.9],[70,41,4.8],[78.5,41,5.4]],
+  [[3,61,4.3],[11,60,4.5],[19,56,4.2],[33,57,4.3],[39,55,4.4],[45,57,4.2],[52.5,57,3.6],[57,57,3.9],[65,59,3.8],[69.5,65,4.1],[72.5,59,3.8],[76.5,57,3.7],[80.5,64,4.8],[81,57,4.3],[89.5,60,4.3],[95,62,3.8]],
+  [[18,44,5],[21.5,38,4.1],[30,43,5],[36.5,49,4.7],[40,46,4],[45.5,43,4.9],[49,46,4],[52,39,3.9],[54,51,5.2],[59,60,5.9],[60,49,4],[63,45,3.6],[65,49,4],[69,51,4],[72.5,47,4.1],[78.5,48,6.8]],
+  [[24,54,4.7],[27,48,3.5],[34,54,4.4],[38,54,3.3],[42,58,3.3],[44,55,3.3],[47.5,53,3.3],[46,65,4.6],[49,58,3.5],[51,55,3.4],[55,53,3.3],[55,60,3.7],[58.5,56,3.3],[60,60,3.3],[60.5,54,3.3],[63,64,3.8],[64,58,3.2],[70,56,4.1],[71,64,3.7],[76,56,3.5],[80,62,4.1],[87,52,4.7]],
+  [[1.4,35.6,4.6],[7.3,35.7,4],[9.7,40.3,4.3],[15.2,43.8,4.9],[23.2,43.2,5.3],[19.3,25.6,3.6],[26.3,25.4,3.9],[30.4,26.4,3.3],[34.4,25.8,3.4],[38.1,28.8,3.3],[40,23.5,3.1],[42.7,26.7,3.1],[42.7,30.6,3.5],[46,30.7,3.8],[29.3,36,3.3],[35.2,36.4,3.6],[41.7,38.6,4.5],[47.9,40.6,4.4],[52,29.6,3.2],[54.8,33.6,3.8],[57.8,24.2,4.1],[58,42.8,5.2],[66.3,33.1,4.4],[68.3,25.1,4.5],[74.7,29.3,4.4],[81.7,26.9,5],[33.9,50.8,5.3],[75.3,47.9,5.4],[99,30,4.4]],
+  [[14.8,38,5.4],[25.2,41.9,5.4],[33.1,43.1,5.3],[38,37.1,4.4],[45.6,36.6,4.1],[54.3,39.8,4.2],[46.1,50.5,5.4],[53,50.5,4.4],[60,47.8,4.4],[60,56.6,5.4],[71.8,49,5.3],[72,63.3,6.2],[82.4,45,5.5],[81.8,59.9,5.6]],
+  [[10,35,22],[33,35,15.8],[51,40,15.8],[71,47,15],[56,76,21],[93,75,17.5]],
+  [[15.9,39.5,8.1],[29.5,27,7.5],[41.5,25.3,5.3],[47.2,22.3,5.1],[56.9,21.6,4.5],[77.5,21.6,5.1],[72.3,29.8,5.4],[76.2,34.3,7.4],[84.3,42.8,9]]
+ ];
+ const shields=new Map();
+ function screenLight(tile,i){
+  if(!window.HTMLCanvasElement||!clearAreas[i])return;
+  if(!shields.has(i)){
+   const mask=document.createElement('canvas'),n=256;
+   mask.width=mask.height=n;
+   const q=mask.getContext('2d');
+   if(!q)return;
+   const pixels=q.createImageData(n,n),rgba=pixels.data;
+   const [width,focus]=films[i],w=width*n/100,h=w/ratio(i);
+   const smooth=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
+   rgba.fill(255);
+   for(const [px,py,r] of clearAreas[i]){
+    const cx=n*.5+(px/100-.5)*w,cy=n*.5+(py/100-focus)*h;
+    const rx=w*r*.011,ry=rx*1.22;
+    for(let y=Math.max(0,Math.floor(cy-ry));y<Math.min(n,cy+ry);y++){
+     for(let x=Math.max(0,Math.floor(cx-rx));x<Math.min(n,cx+rx);x++){
+      const j=(y*n+x)*4+3;
+      const distance=Math.hypot((x+.5-cx)/rx,(y+.5-cy)/ry);
+      const strength=smooth((distance-.51)/.49);
+      const rim=smooth((Math.hypot(x+.5-n/2,y+.5-n/2)/n-.475)/.02);
+      rgba[j]=Math.min(rgba[j],255*Math.max(rim,strength));
+     }
+    }
+   }
+   q.putImageData(pixels,0,0);
+   shields.set(i,'url("'+mask.toDataURL('image/png')+'")');
+  }
+  tile.style.setProperty('--light-mask',shields.get(i));
+ }
  // Draw only once per load. Below the native photo, project the edges of the same scene
  // onto the two curved caps. The group's band has a 1:1 mapping, including both sides.
  function transmit(photo,canvas,i){
@@ -816,7 +878,6 @@ const labWall=(()=>{
   if(!window.HTMLCanvasElement)return;
   const film=tile.querySelector('.lw-film'),photo=film.querySelector('img');
   if(ratio(i)<1)tile.classList.add('lw-portrait');
-  if([2,7,10].includes(i))tile.classList.add('lw-wide-group');
   function fill(){
    if(!photo.isConnected||!photo.naturalWidth)return;
    let water=surfaces.get(i);
@@ -835,8 +896,8 @@ const labWall=(()=>{
  function tile(g,i){
   const [x,y,w]=wide[i],[tx,ty,tw]=tall[i];
   const [size,focus,above,below]=films[i];
-  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--chroma:${[1,2,7,8,10].includes(i)?.79:.87};--lift:${[1,3,7,8].includes(i)?1.085:1.045};--clear-top:${above}%;--clear-end:${below}%`;
-  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-glass" aria-hidden="true"></span><canvas class="lw-sun" width="1" height="1" aria-hidden="true"></canvas><span class="lw-film"><img width="${nativeSizes[i][0]}" height="${nativeSizes[i][1]}" src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="${ratio(i)<1?'eager':'lazy'}" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span></span></span></span></button>`;
+  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--chroma:${color[i]};--grade:url(#lw-tone-${exposure[i]});--clear-top:${above}%;--clear-end:${below}%`;
+  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-surface" aria-hidden="true"><span class="lw-glass" aria-hidden="true"></span><canvas class="lw-sun" width="1" height="1" aria-hidden="true"></canvas></span><span class="lw-film"><img width="${nativeSizes[i][0]}" height="${nativeSizes[i][1]}" src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="${ratio(i)<1?'eager':'lazy'}" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span></span></span></span></button>`;
  }
  function light(){
   const points=[[7,70,4.7],[19,14,1.9],[30,51,2.9],[53,11,2.2],[56,81,3.9],[72,45,1.6],[80,16,3.7],[96,50,2.5],[12,85,1.6],[41,87,1.5],[64,91,1.9],[4,12,1.4],[83,92,2.9],[16,53,1.3],[32,12,2],[50,88,2.2],[70,9,1.1],[54,28,1.05],[81,50,2.15],[59,39,1.15],[27,93,1.2]];
@@ -883,7 +944,7 @@ const labWall=(()=>{
   t.style.setProperty('--diam',d+'px');
   bodies[active].focus={x:px,y:py,r:half,u:(px-area.left)/area.width-.5,v:(py-area.top)/area.height-.5};
  }
- // The foreground reflection moves farther than the suspended image. No pixel warping.
+ // The glass follows the pointer. The image stays aligned to the device pixel grid.
  function aimLight(i,clientX,clientY){
   const b=bodies[i],p=b.focus;
   if(!p||!Number.isFinite(clientX)||!Number.isFinite(clientY)||still)return;
@@ -893,13 +954,11 @@ const labWall=(()=>{
   style.setProperty('--light-angle',(u*10-v*6).toFixed(2)+'deg');
   style.setProperty('--shine-x',(3*u).toFixed(2)+'%');
   style.setProperty('--shine-y',(2.6*v).toFixed(2)+'%');
-  style.setProperty('--inside-x',(-u*1.08).toFixed(2)+'%');
-  style.setProperty('--inside-y',(-v*.9).toFixed(2)+'%');
  }
  function resetLight(b){
   if(!b.focus)return;
   b.focus=null;b.lampX=b.lampY=0;
-  for(const name of ['--light-angle','--shine-x','--shine-y','--inside-x','--inside-y'])b.print.style.removeProperty(name);
+  for(const name of ['--light-angle','--shine-x','--shine-y'])b.print.style.removeProperty(name);
  }
  function close(){
   if(active>=0){
@@ -986,60 +1045,65 @@ const labWall=(()=>{
   p.forEach((a,i)=>{states[i].dx=a.x-width*wide[i][0]/100;states[i].dy=a.y-height*wide[i][1]/100});
   return states;
  }
- // Pre-project three sizes of sphere. Wave coordinates curve with the normal of the
- // water, and pack more tightly at a grazing angle. No photo pixels enter this pass.
+ // A continuous projection through the equator. Slowly varying surface slopes compress
+ // the patterns near the perimeter. The illumination is independent of the photo.
  const ripples=new Map(),sine=Float32Array.from({length:1024},(_,n)=>Math.sin(n*Math.PI/512));
  function waveSkin(n){
   if(ripples.has(n))return ripples.get(n);
-  const count=n*n;
-  const offsets=new Uint32Array(count),field=new Int16Array(count*8);
-  const smooth=t=>t<0?0:t>1?1:t*t*(3-2*t);
+  const count=n*n,offsets=new Uint32Array(count),field=new Int16Array(count*10);
+  const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
   let end=0,len=0;
   for(let j=0;j<n;j++)for(let k=0;k<n;k++){
    const x=(k+.5)*2/n-1,y=(j+.5)*2/n-1,r2=x*x+y*y;
    if(r2>=1)continue;
    const z=Math.sqrt(1-r2),r=Math.sqrt(r2);
-   const alpha=smooth((.997-r)*23)*Math.max(smooth((Math.abs(y)-.27)*3.2)*smooth((r-.38)*3.8),.67*smooth((r-.84)*9));
-   if(alpha<.005)continue;
-   const u=x*(1.46-.51*z),v=(y>0?1:-1)*(1-z+.21*Math.abs(y))+.055*x;
+   const alpha=smooth((1-r)*32)*(.245+.56*smooth((r-.26)*1.6)+.195*smooth((r-.73)*5));
+   const u=x*(.78+.57*(1-z))-.13*y+.115*(1-z);
+   const v=y*(.86+.66*(1-z))+.19*(1-z)+.07*x;
+   // Opposed long swells, fine capillary waves, and intermediate cross waves.
    offsets[len++]=(j*n+k)*4;
-   field[end++]=x*1000;
-   field[end++]=y>0?1:-1;
-   field[end++]=255*alpha;
-   field[end++]=163*(11*u+30*v+1.7*Math.sin(3*u+6*v));
-   field[end++]=163*(-16*u+44*v+2*Math.cos(6*u-5*v));
-   field[end++]=163*(26*u+19*v+1.2*Math.cos(8*u+5*v));
-   field[end++]=163*(12*u-17*v+1.8*Math.sin(7*u+2*v));
-   field[end++]=163*(29*u+62*v+1.3*Math.sin(7*u+9*v));
+   field[end++]=x*1000;field[end++]=y*1000;field[end++]=255*alpha;
+   field[end++]=163*(4.8*u+6.6*v+.64*Math.sin(4.1*u-3*v));
+   field[end++]=163*(-6.3*u+3.6*v+.55*Math.cos(4*u+5.1*v));
+   field[end++]=163*(8.4*u+17*v+1.44*Math.sin(5*u+6*v+.4));
+   field[end++]=163*(-13*u+22*v+1.8*Math.sin(4*u-8*v));
+   field[end++]=163*(20*u+9.3*v+1.7*Math.sin(7*u+8*v));
+   field[end++]=163*(27*u+52*v+3.6*Math.sin(10*u-9*v));
+   field[end++]=163*(35*u-31*v+2.5*Math.cos(8*u+12*v));
   }
   const skin={field,offsets,len};
   ripples.set(n,skin);
   return skin;
  }
- // Counter-propagating waves produce narrow light lines, bright at their intersections.
- // Their phases depend on the floating centre, the moving light and the viewing direction.
+ // Distinct speeds, moving phase offsets and changing widths break up repeating rows.
  function shimmer(ctx,n,i,t,x,y,u,v){
-  const {field,offsets,len}=waveSkin(n);
-  const patch=ripples.get(n),frame=patch.frame||(patch.frame=ctx.createImageData(n,n)),d=frame.data;
-  const p=i*2.413+t*(1.04+.036*(i%5));
-  const lx=x*.79+u*.63,ly=y*.84+v*.47;
-  const a=0|(p*1.55+lx*3.7+ly*2)*163;
-  const b=0|(-p*1.21+ly*4.8-lx*1.6)*163;
-  const c=0|(p*1.87+lx*2.4-ly*4)*163;
-  const e=0|(-p*1.42+ly*2.15+lx*1.3)*163;
-  const f=0|(p*2.22-lx*5.1+ly*3.2)*163;
-  const high=-.29+.32*Math.sin(p*.73+ly)+lx*.5;
-  const low=.24-.31*Math.cos(p*.59+lx)+ly*.26-lx*.38;
+  const skin=waveSkin(n),{field,offsets,len}=skin;
+  const frame=skin.frame||(skin.frame=ctx.createImageData(n,n)),d=frame.data;
+  const p=i*2.413+t*(.97+.037*(i%5)),lx=.68*x+.62*u,ly=.68*y+.63*v;
+  const a=0|(p*.56+lx*1.2+ly*.68)*163,b=0|(-p*.73+ly*1.46-lx*.74)*163;
+  const c=0|(p*1.14+lx*2.67+ly*1.48)*163,e=0|(-p*1.27+ly*2.4-lx*1.8)*163;
+  const f=0|(p*.83+lx*1.3-ly*3.1)*163,g=0|(-p*2.14+ly*4+lx*2.6)*163,h=0|(p*1.8-lx*3.6+ly*3.1)*163;
+  const beamX=-.23+.54*Math.sin(.55*p+ly)+lx*.56,beamY=-.25+.58*Math.cos(.47*p+lx)+ly*.53;
   for(let j=0,k=0;j<len;j++){
-   const xx=field[k++]*.001,side=field[k++],amp=field[k++];
-   const w1=sine[(field[k++]+a)&1023],w2=sine[(field[k++]+b)&1023];
-   const w3=sine[(field[k++]+c)&1023],w4=sine[(field[k++]+e)&1023],w5=sine[(field[k++]+f)&1023];
-   const dx=xx-(side<0?high:low),illum=.29+.71/(1+6.5*dx*dx);
-   const crest=w1+.62*w2+.39*w3+.25*w5,gather=w4+.66*w3-.34*w2+.18*w5;
-   const wave=1/(1+54*crest*crest),point=1/(1+19*gather*gather);
-   const glow=illum*(wave*(.44+1.85*point)+point*(.175+.44*wave)+.083/(1+2.4*crest*crest));
+   const xx=field[k++]*.001,yy=field[k++]*.001,amp=field[k++];
+   const roll=sine[(field[k++]+a)&1023],swell=sine[(field[k++]+b)&1023];
+   const w1=sine[(field[k++]+c+145*roll+94*swell)&1023];
+   const w2=sine[(field[k++]+e+185*swell-115*roll)&1023];
+   const w3=sine[(field[k++]+f-176*roll+57*w2)&1023];
+   const w4=sine[(field[k++]+g+192*w1+121*w3)&1023];
+   const w5=sine[(field[k++]+h+151*w2-117*w3)&1023];
+   const dx=xx-beamX,dy=yy-beamY,sx=xx+.74*beamX,sy=yy+.85*beamY;
+   const sun=.34+.72/(1+4.3*(dx*dx+dy*dy))+.4/(1+5.7*(sx*sx+sy*sy));
+   const tide=roll+.67*swell+.36*w1,detail=.5+.25*(roll-swell);
+   const bend=w1+.59*w2+.33*w3+.35*roll+.12*detail*w4;
+   const cross=w3-.58*w2+.48*swell+.26*w5;
+   const cap=w4+.57*w5-.21*w2;
+   const width=14+detail*detail*88;
+   const line=1/(1+width*bend*bend),knot=1/(1+28*cross*cross);
+   const fill=1/(1+7*tide*tide),fine=1/(1+43*cap*cap);
+   const glow=sun*(fill*(.113+.53*line)+line*(.26+1.47*knot)+.19*knot+fine*detail*(.53+1.63*knot));
    const idx=offsets[j];
-   d[idx]=175+glow*150;d[idx+1]=239+glow*45;d[idx+2]=255;d[idx+3]=amp*glow;
+   d[idx]=160+glow*151;d[idx+1]=236+glow*53;d[idx+2]=255;d[idx+3]=amp*glow;
   }
   ctx.putImageData(frame,0,0);
  }
@@ -1056,9 +1120,9 @@ const labWall=(()=>{
   const ease=1-Math.exp(-dt*5);
   b.u+=(nx-b.u)*ease;b.v+=(ny-b.v)*ease;
   b.aimX+=((b.lampX||0)-b.aimX)*ease;b.aimY+=((b.lampY||0)-b.aimY)*ease;
-  const hz=back?11:open?30:24;
+  const hz=back?10:open?30:24;
   const tick=Math.floor(waveTime*hz+i*.38);
-  const size=open?384:(i===0||phone&&i%4===0)?192:128;
+  const size=open?320:(i===0||phone&&i%4===0)?160:104;
   if(tick===b.lastTick&&b.size===size)return;
   b.lastTick=tick;
   if(b.size!==size)b.light.canvas.width=b.light.canvas.height=b.size=size;
@@ -1161,7 +1225,7 @@ const labWall=(()=>{
   root=$('#labWall');
   root.classList.add('lw-ready');
   root.setAttribute('role','region');root.setAttribute('aria-label',tr('實驗室照片牆','Lab photo wall'));
-  root.innerHTML=`<div class="lw-room" id="gallery">${light()}${photos.map(tile).join('')}<figure class="lw-reader" hidden aria-live="polite"></figure></div>
+  root.innerHTML=`<div class="lw-room" id="gallery">${toneDefs()}${light()}${photos.map(tile).join('')}<figure class="lw-reader" hidden aria-live="polite"></figure></div>
   <div class="lw-footer"><span class="lw-hint">${icon('M4 3l6 17 2.5-7.5L20 10 4 3zM14 14l6 6')}<span class="lw-mouse">${tr('滑鼠停留即可放大水球','Hover to enlarge a bubble')}</span><span class="lw-touch">${tr('輕觸即可放大水球','Tap a bubble to enlarge it')}</span></span>
   <div class="lw-controls"><span class="lw-number" aria-hidden="true">${tr(photos.length+' 張照片',photos.length+' photos')}</span>
   <button type="button" class="lw-prev" aria-label="${tr('上一張','Previous photo')}">${icon('M20 12H4m7-7-7 7 7 7')}</button>
@@ -1179,7 +1243,7 @@ const labWall=(()=>{
    }
   };
   setupFlight();switchLayout();setPlay(false);freezeDrift();
-  tiles.forEach(fitGlass);
+  tiles.forEach(fitGlass);tiles.forEach(screenLight);
   play.onclick=()=>{if(timer){stop();return}show(active<0?(phone?sheet*sheetSize:0):active,'play');setPlay(true)};
   freeze.onclick=()=>{stop();still=!still;freezeDrift();drift()};
   root.querySelector('.lw-prev').onclick=()=>pageOrPhoto(-1);
