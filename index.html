@@ -253,38 +253,69 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 @keyframes lw-rise{0%{transform:translate(-62%,-15%) translateY(12px) rotate(-9deg)}100%{transform:translate(-32%,-88%) translateY(-13px) rotate(12deg)}}
 @keyframes lw-dust{0%,100%{opacity:0;transform:translate(0,18px)}42%{opacity:.98}100%{transform:translate(10px,-44px)}}
 #labWall button.lw-tile{display:block;appearance:none;overflow:visible;margin:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;height:auto;min-width:0;padding:0;border:0;border-radius:50%;outline:0;background:transparent;transform:translate(-50%,-50%);z-index:var(--layer);cursor:zoom-in;touch-action:pan-y pinch-zoom}
-#labWall .lw-shift,#labWall .lw-float,#labWall .lw-print,#labWall .lw-film{position:absolute;inset:0;display:block;pointer-events:none;border-radius:50%}
-#labWall .lw-shift{transition:opacity .26s ease}
-#labWall .lw-print{box-shadow:inset 0 0 0 .7px #ffffffbf,0 2px 4px #348cb522,0 13px 22px -11px #347ba632;background:transparent}
-#labWall .lw-print::before{content:"";position:absolute;inset:0;border-radius:50%;background:url('./assets/gel-film-01.webp') center/contain no-repeat;z-index:1;animation:lw-sheen var(--flow) ease-in-out var(--lag) alternate infinite}
-#labWall .lw-print::after{content:"";position:absolute;z-index:3;top:12.5%;left:9.5%;width:13%;aspect-ratio:1;background:radial-gradient(closest-side,#fff 3%,#ffffff5e 34%,transparent),radial-gradient(ellipse 9% 50%,#fff,transparent),radial-gradient(ellipse 50% 7%,#fff,transparent);transform:rotate(-12deg);animation:lw-spark calc(var(--flow)*.83) ease-in-out var(--lag) infinite}
-#labWall .lw-tile:nth-of-type(3n) .lw-print::after{top:77%;left:80%;width:10%}
-@keyframes lw-sheen{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
-@keyframes lw-spark{0%,100%{opacity:.22}46%{opacity:.97}73%{opacity:.52}}
-#labWall .lw-film{z-index:2;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 83%,#000e 89%,transparent 98%);mask-image:radial-gradient(closest-side,#000 83%,#000e 89%,transparent 98%)}
+/* Radius, photo and surface lighting share one square box, even mid-transition. */
+#labWall .lw-shift,#labWall .lw-float,#labWall .lw-print,#labWall .lw-film,#labWall .lw-glass{position:absolute;inset:0;display:block;pointer-events:none;border-radius:50%}
+#labWall .lw-shift{transition:opacity .54s ease}
+#labWall .lw-print{
+  isolation:isolate;background:transparent;
+  box-shadow:inset 0 0 0 .8px #ffffffc7,0 2px 3px #4988ae24,3px 12px 19px -9px #236a9a52;
+}
+#labWall .lw-glass{z-index:1;background:url('./assets/lab-meniscus-01.webp') center/contain no-repeat;transform:rotate(var(--light-angle,0deg));transition:transform .55s ease-out}
+#labWall .lw-glass::before,#labWall .lw-glass::after{content:"";position:absolute;border-radius:50%;inset:0}
+#labWall .lw-glass::before{background:radial-gradient(ellipse 47% 38% at 35% 16%,#fff6,transparent 77%),radial-gradient(ellipse 60% 43% at 68% 85%,#38d7ff44,transparent 66%);animation:lw-sheen var(--flow) ease-in-out var(--lag) alternate infinite}
+#labWall .lw-glass::after{background:radial-gradient(ellipse 55% 36% at 60% 98%,#efffffaa,transparent 55%);opacity:.46}
+#labWall .lw-print::before,#labWall .lw-print::after{content:"";display:block;position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#labWall .lw-print::before{z-index:3;box-shadow:inset 0 0 0 1px #edfcff9c;background:
+ radial-gradient(ellipse 10% 4% at 35% 13%,#fff9,transparent 97%),
+ radial-gradient(ellipse 22% 13% at 66% 86%,#b4fbff69,transparent),
+ radial-gradient(closest-side,transparent 71%,#2ca2dc0a 82%,#49bde11e 90%,#efffff25 96%,#ffffff8a);
+ transform:rotate(var(--light-angle,0deg));transition:transform .45s ease-out}
+#labWall .lw-print::after{z-index:4;background:
+ radial-gradient(ellipse 3.1% 1.85% at 26% 17.4%,white 9%,#ffffffe6 38%,#ffffff40 68%,transparent 100%),
+ radial-gradient(ellipse 9% 6% at 26% 17.4%,#fff9,transparent),
+ radial-gradient(circle closest-side at 75% 83%,#fff 0%,#fff8 6%,transparent 15%);
+ transform:rotate(var(--light-angle,0deg)) translate(var(--shine-x,0%),var(--shine-y,0%));transition:transform .44s ease-out;animation:lw-spark calc(var(--flow)*.82) ease-in-out var(--lag) infinite}
+@keyframes lw-sheen{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes lw-spark{0%,100%{opacity:.47}52%{opacity:.95}}
+#labWall .lw-film{z-index:2;overflow:hidden;transform:translate(var(--inside-x,0px),var(--inside-y,0px));transition:transform .53s ease-out;
+ -webkit-mask-image:radial-gradient(closest-side,#000 81%,#000e 88%,transparent 97%);mask-image:radial-gradient(closest-side,#000 81%,#000e 88%,transparent 97%)}
 #labWall .lw-print img{display:block;position:absolute;margin:0;max-width:none;top:var(--photo-y);left:var(--photo-x);width:var(--photo-w);height:auto;opacity:1;user-select:none;pointer-events:none;transform:none;filter:none;
- -webkit-mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 122% at 50% var(--focus),#000 var(--edge),transparent 100%);
+ -webkit-mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 89% at 50% var(--focus),#000 var(--edge),transparent 100%);
  -webkit-mask-composite:source-in;
- mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 122% at 50% var(--focus),#000 var(--edge),transparent 100%);mask-composite:intersect}
+ mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 89% at 50% var(--focus),#000 var(--edge),transparent 100%);mask-composite:intersect}
 #labWall .lw-tile:focus-visible{outline:2px solid var(--ocean);outline-offset:4px}
-#labWall .lw-tile.is-live{z-index:30;cursor:default}
-#labWall .lw-room.has-focus .lw-tile:not(.is-live) .lw-shift{opacity:.52}
-#labWall:not(.lw-phone) .is-live .lw-print{inset:50% auto auto 50%!important;width:var(--cw);height:var(--ch);transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))!important;border-radius:10px 10px 0 0;background:#f9fcff;box-shadow:0 0 0 2px white,0 8px 22px -3px #12356870;}
-#labWall:not(.lw-phone) .is-live .lw-film{animation:lw-reveal .25s cubic-bezier(.2,.75,.21,1)}
-#labWall .is-live .lw-print::before,#labWall .is-live .lw-print::after{display:none}
-#labWall .is-live .lw-film,#labWall .is-live .lw-print img{-webkit-mask:none;mask:none;border-radius:inherit}
-#labWall .is-live .lw-print img{inset:0;width:100%;height:100%;object-fit:contain}
-#labWall .is-live .lw-details{visibility:visible;opacity:1;transition:opacity .16s .09s}
-#labWall .is-tapped .lw-print,#labWall .is-tapped .lw-details{pointer-events:auto;cursor:zoom-out}
-#labWall .lw-return .lw-film{animation:lw-return .26s ease-out}
-@keyframes lw-reveal{from{scale:.72;opacity:.48}to{scale:1;opacity:1}}
-@keyframes lw-return{from{opacity:.46}to{opacity:1}}
-#labWall .lw-room.lw-still *::before,#labWall .lw-room.lw-still *::after{animation-play-state:paused!important}
-#labWall .lw-details{position:absolute;box-sizing:border-box;display:block;left:50%;width:var(--cw,0px);top:50%;padding:12px 16px 13px;background:#f9fcfffc;text-align:left;color:#142b48;white-space:normal;font:400 13px/1.5 var(--sans);opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--dx,0px)),var(--cy,0px));pointer-events:none;border-radius:0 0 7px 7px;box-shadow:0 14px 24px #10377726,0 0 0 2px #ffffffdb;transition:opacity .15s;overflow-wrap:anywhere}
+#labWall .lw-tile.is-live{z-index:32;cursor:default}
+#labWall .lw-tile.lw-return{z-index:28}
+#labWall .lw-room.has-focus .lw-tile:not(.is-live) .lw-shift{opacity:.3}
+#labWall .lw-tile.is-live .lw-print,#labWall .lw-tile.lw-return .lw-print{
+ transition-property:top,right,bottom,left,box-shadow;
+ transition-timing-function:cubic-bezier(.31,.07,.15,1);
+ transition-duration:.84s
+}
+#labWall .lw-tile.is-live .lw-print{
+ inset:calc(var(--grow) + var(--dy)) calc(var(--grow) - var(--dx)) calc(var(--grow) - var(--dy)) calc(var(--grow) + var(--dx))!important;
+ box-shadow:inset 0 0 0 1px #ffffffc9,0 3px 6px #4689b322,6px 21px 35px -12px #2374a34d,0 0 34px #efffff8c;
+ pointer-events:auto
+}
+#labWall .lw-tile.lw-return .lw-print{transition-duration:.56s;transition-timing-function:cubic-bezier(.24,.09,.22,1)}
+#labWall .lw-tile.is-tapped .lw-print{cursor:zoom-out}
+#labWall .lw-tile.is-live:focus-visible{outline:none}
+#labWall .lw-tile.is-live:focus-visible .lw-print{outline:2px solid var(--ocean);outline-offset:3px}
+#labWall .lw-details{
+ position:absolute;left:50%;top:50%;width:var(--label-w,0px);display:block;box-sizing:border-box;
+ text-align:center;color:#123d5d;white-space:normal;font:600 clamp(14px,1.12vw,17px)/1.42 var(--sans);
+ transform:translate(calc(-50% + var(--dx,0px)),var(--cy,0px)) translateY(-5px);
+ pointer-events:none;visibility:hidden;opacity:0;transition:opacity .13s ease,visibility 0s .13s;
+ text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 0 3px white,0 0 8px white,0 1px 9px #fff
+}
 #labWall .lw-tile:not(.is-live):not(.lw-measure) .lw-details{display:none}
-#labWall .lw-title{display:flex;align-items:baseline;gap:9px;font:600 clamp(14px,1.2vw,17px)/1.3 var(--sans);letter-spacing:-.015em;text-wrap:pretty}
-#labWall .lw-year{color:var(--ocean);font:500 12px/1.3 var(--mono);letter-spacing:.02em}
-#labWall .lw-note{display:block;color:#364f6c;margin-top:4px;text-wrap:pretty}
+#labWall .lw-tile.is-live .lw-details{
+ opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx)),var(--cy));
+ transition:opacity .34s ease .43s,transform .4s ease .4s
+}
+#labWall .lw-details .lw-year{font:550 .9em/1.2 var(--mono);color:#14578a;letter-spacing:.025em}
+#labWall .lw-details .lw-year::after{content:" · ";margin-inline:3px;color:#4484a5}
+#labWall .lw-room.lw-still *::before,#labWall .lw-room.lw-still *::after{animation-play-state:paused!important}
 #labWall .lw-footer,#labWall .lw-controls,#labWall .lw-hint,#labWall .lw-footer button{display:flex;align-items:center}
 #labWall .lw-footer{justify-content:space-between;gap:12px;margin-top:10px;color:#536781;min-height:40px}
 #labWall .lw-hint{gap:8px;font-size:13px}
@@ -303,7 +334,7 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 @media(hover:hover){#labWall .lw-footer button:hover{background:#e9f4ff}}
 #labWall .lw-room.lw-still .lw-light *{animation-play-state:paused!important;transition:none}
 @media(max-width:940px) and (min-width:711px){#labWall .lw-number{display:none}}
-/* Small screens: the enlarged photograph is a separate image, never a composited scale-up. */
+/* A tapped sphere uses native photo pixels. Keep the full file within reach. */
 #labWall .lw-tile[hidden],#labWall .lw-reader[hidden]{display:none!important}
 #labWall.lw-phone{margin-inline:-12px}
 #labWall.lw-phone.lw-phone-sample{width:min(366px,100%);margin-inline:auto}
@@ -321,26 +352,13 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 #labWall.lw-phone .lw-footer .lw-play{padding:0 7px}
 #labWall.lw-phone .lw-footer .lw-freeze svg{display:none}
 #labWall.lw-phone .lw-tile{left:var(--tx);top:var(--ty);width:var(--tw);transform:none!important;transition:none;cursor:pointer}
-#labWall.lw-phone .lw-tile .lw-details{display:none}
-#labWall.lw-phone .lw-tile:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-#labWall.lw-phone .lw-room.has-focus .lw-tile{visibility:hidden;pointer-events:none}
-#labWall.lw-phone .lw-reader{display:flex;flex-direction:column;justify-content:center;position:absolute;inset:0;margin:0;padding:0;z-index:32;touch-action:pan-y pinch-zoom}
-#labWall .lw-reader button,#labWall .lw-reader a{-webkit-appearance:none;appearance:none;background:none;padding:0;border:0;color:var(--ocean);font:500 13px/1.3 var(--sans)}
-#labWall .lw-reader button.lw-photo{display:block;width:100%;line-height:0;cursor:zoom-out;touch-action:pan-y pinch-zoom}
-#labWall .lw-reader img{display:block;width:100%;height:auto;max-height:min(77vw,60svh);max-height:min(76cqw,60svh);object-fit:contain;object-position:center;transform:none!important;filter:none!important;image-rendering:auto;opacity:1;background:#f5faff}
-#labWall .lw-reader.lw-vertical img{max-height:min(88vw,53svh);width:auto;max-width:100%;margin:auto}
-#labWall .lw-reader .lw-card{width:100%;box-shadow:0 13px 30px -8px #14376555;background:#f5faff}
-#labWall .lw-reader figcaption{display:block;background:#fff;text-align:left;padding:9px 13px 10px;color:#17334d;margin:0;font-family:var(--sans)}
-#labWall .lw-reader .lw-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#labWall .lw-reader .lw-title{font-size:16px}
-#labWall .lw-reader .lw-note{font-size:13px;line-height:1.55;margin:2px 0 0}
-#labWall .lw-reader .lw-link{display:inline-flex;align-items:center;gap:3px;font-size:12px;white-space:nowrap;min-height:34px}
-#labWall .lw-reader .lw-link svg{width:14px;height:14px}
-#labWall .lw-reader .lw-close{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;min-width:72px;border-radius:23px;margin:8px auto 0;background:#fff;color:var(--ocean);box-shadow:0 3px 10px #2b4e7521;padding:0 12px}
-#labWall .lw-reader .lw-close svg{width:14px;height:14px}
-#labWall.lw-phone .lw-room{container-type:inline-size}
-#labWall.lw-phone .lw-reader.lw-vertical img{max-height:min(88cqw,53svh)}
-@media(max-width:380px){#labWall.lw-phone .lw-controls button{min-width:34px}#labWall.lw-phone .lw-footer .lw-play span{display:none}#labWall.lw-phone .lw-reader .lw-title{font-size:14px}#labWall .lw-reader figcaption{padding:6px 9px 8px}}
+#labWall.lw-phone .lw-room.has-focus .lw-tile:not(.is-live){pointer-events:none}
+#labWall.lw-phone .lw-room.has-focus .lw-tile:not(.is-live) .lw-shift{opacity:.09}
+#labWall.lw-phone .lw-details{font-size:15px}
+#labWall.lw-phone .lw-reader{display:flex;align-items:center;justify-content:center;position:absolute;inset:auto 0 7px;margin:0;gap:21px;height:38px;z-index:36;pointer-events:none;touch-action:pan-y pinch-zoom}
+#labWall .lw-reader button,#labWall .lw-reader a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;min-width:78px;padding:0 10px;pointer-events:auto;appearance:none;background:#faffffcf;border:1px solid #ffffffbe;box-shadow:0 2px 8px #1957881c;border-radius:22px;color:var(--ocean);font:500 13px/1.3 var(--sans)}
+#labWall .lw-reader svg{width:14px;height:14px}
+@media(max-width:380px){#labWall.lw-phone .lw-controls button{min-width:34px}#labWall.lw-phone .lw-footer .lw-play span{display:none}#labWall.lw-phone .lw-details{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#labWall .lw-room *,#labWall .lw-room *::before,#labWall .lw-room *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -639,19 +657,6 @@ const facilityZh=['動態光散射粒徑分析儀','接觸角分析儀','螢光�
 function renderFacilities(){$('#facilitiesGrid').innerHTML=DATA.facilities.map((f,i)=>`<article class="facility">${imageBox(f.img,i===3?'JASCO NRS-5100 — manufacturer photograph':f.title,'facility-photo',String(i+1).padStart(2,'0'),{zoom:true}).replace('src="'+esc(assetURL(f.img))+'"','src="'+esc(DATA.equipmentDisplay[f.img]||assetURL(f.img))+'"')}<div><span class="model">${esc(f.model)}</span><h3>${esc(tr(facilityZh[i],f.title))}</h3>${lang==='zh'?`<p class="small">${esc(f.title)}</p>`:''}<p>${esc(tr(facilityCopy[i],f.copy))}</p>${i===3?`<a class="small facility-source" href="${esc(f.imageSource)}" target="_blank" rel="noopener">${tr('JASCO 原廠產品照片（非本室實拍）↗','JASCO product photograph (not lab photograph) ↗')}</a>`:''}</div></article>`).join('');bindImages($('#facilitiesGrid'));}
 const labWall=(()=>{
  const photos=DATA.gallery;
- const notes=[
-  ['實驗室師生在辦公室圍著巧克力蛋糕，一起為蔡老師慶生。','The group gathered around a chocolate cake in the office to celebrate Professor Tsai’s birthday.'],
-  ['歲末，師生圍坐長桌，一起吃頓尾牙。','The group gathered around a long table for the year-end dinner.'],
-  ['從桌頭到桌尾，大家比出同一個手勢。','From one end of the table to the other, the same hand sign made it into the photo.'],
-  ['聖誕花圈下，大家在餐廳門口留下冬夜合影。','A winter evening outside the restaurant, under a Christmas wreath.'],
-  ['教室外的走廊上，同學們帶著蛋糕和老師合影。','Students gathered with their professor and a cake in the corridor outside the classroom.'],
-  ['窗邊的師生，還有桌上一字排開的柚子。','A portrait by the window, with a row of pomelos on the desk.'],
-  ['實驗室師生齊聚辦公室，與蔡老師一起分享生日蛋糕。','The group gathered in the office to share a birthday cake with Professor Tsai.'],
-  ['餐桌旁，研究團隊一起入鏡。','A group portrait during a team dinner.'],
-  ['與臺北醫學大學及西班牙的研究夥伴餐敘合影。','A dinner with research partners from Taipei Medical University and Spain.'],
-  ['來訪學者與團隊成員的合照。','A group portrait with a visiting researcher.'],
-  ['與國際研究夥伴共進晚餐，延續研究交流。','The conversation continued over dinner with international colleagues.']
- ];
  // Centres and diameters in percent of the room. The same photos open at their native aspect ratios.
  const wide=[
   [45.9,50.5,21.5],[21.7,73.6,14.8],[66.8,25,13.5],[10.4,31.2,13.8],[76.7,73,14.5],
@@ -712,14 +717,10 @@ const labWall=(()=>{
   if(!phone||active>=0){step(dir,kind);return}
   sheet=(sheet+dir+sheetCount)%sheetCount;layoutSheet();
  }
- function displayPhoto(i){
+ function mobileActions(i){
   const g=photos[i],src=esc(assetURL(g.img)),name=esc(caption(g));
   const wasFocused=reader.contains(document.activeElement);
-  reader.classList.toggle('lw-vertical',ratio(i)<1);
-  reader.innerHTML=`<div class="lw-card">
-    <button class="lw-photo" type="button" aria-label="${tr('收起照片','Close photo')}"><img src="${src}" alt="${name}" fetchpriority="high" decoding="sync" draggable="false"></button>
-    <figcaption><div class="lw-meta"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><a class="lw-link" href="${src}" target="_blank" rel="noopener" aria-label="${name} · ${tr('開啟完整尺寸照片','Open full resolution image')}">${tr('原尺寸','Full size')}${icon('M7 17 17 7M7 7h10v10')}</a></div><span class="lw-note">${esc(tr(...notes[i]))}</span></figcaption>
-  </div><button type="button" class="lw-close">${icon('M5 5l14 14M19 5 5 19')}${tr('收起','Close')}</button>`;
+  reader.innerHTML=`<a class="lw-link" href="${src}" target="_blank" rel="noopener" aria-label="${name} · ${tr('開啟完整尺寸照片','Open full resolution image')}">${tr('原尺寸','Full size')}${icon('M7 17 17 7M7 7h10v10')}</a><button type="button" class="lw-close">${icon('M5 5l14 14M19 5 5 19')}${tr('收起','Close')}</button>`;
   reader.hidden=false;
   if(wasFocused||mode==='key')reader.querySelector('.lw-close').focus({preventScroll:true});
  }
@@ -735,7 +736,7 @@ const labWall=(()=>{
   const [x,y,w]=wide[i],[tx,ty,tw]=tall[i];
   const [size,focus,above,below]=films[i];
   const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--edge:${i===4?95:[1,2,9].includes(i)?89:81}%;--clear-top:${above}%;--clear-end:${below}%`;
-  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}" aria-describedby="lw-note-${i}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-film"><img width="${nativeSizes[i][0]}" height="${nativeSizes[i][1]}" src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="${ratio(i)<1?'eager':'lazy'}" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><span class="lw-note" id="lw-note-${i}">${esc(tr(...notes[i]))}</span></span></span></span></button>`;
+  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-glass" aria-hidden="true"></span><span class="lw-film"><img width="${nativeSizes[i][0]}" height="${nativeSizes[i][1]}" src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="${ratio(i)<1?'eager':'lazy'}" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span></span></span></span></button>`;
  }
  function light(){
   const points=[[7,70,4.7],[19,14,1.9],[30,51,2.9],[53,11,2.2],[56,81,3.9],[72,45,1.6],[80,16,3.7],[96,50,2.5],[12,85,1.6],[41,87,1.5],[64,91,1.9],[4,12,1.4],[83,92,2.9],[16,53,1.3],[32,12,2],[50,88,2.2],[70,9,1.1],[54,28,1.05],[81,50,2.15],[59,39,1.15],[27,93,1.2]];
@@ -747,39 +748,63 @@ const labWall=(()=>{
   return `<div class="lw-light" aria-hidden="true"><div class="lw-room-art">${drops}</div></div>`;
  }
  const clamp=(v,lo,hi)=>lo<=hi?Math.max(lo,Math.min(v,hi)):(lo+hi)/2;
+ // The button remains at its original anchor. Grow the sphere's four sides in unison.
  function position(){
-  if(active<0||phone)return;
+  if(active<0)return;
   const t=tiles[active],r=t.getBoundingClientRect(),area=room.getBoundingClientRect();
-  if(!r.width||!r.height)return;
-  const ar=ratio(active),viewW=document.documentElement.clientWidth,viewH=window.innerHeight;
-  const safeTop=8+Math.max(0,$('.header')?.getBoundingClientRect().bottom||0);
-  const usableH=viewH-safeTop-10;
-  const cap=t.querySelector('.lw-details');t.classList.add('lw-measure');
-  const maxW=Math.min(area.width-20,viewW-24,ar>1.5?564:ar>1?478:291);
-  let pw=Math.min(maxW,Math.max(r.width,(Math.min(area.height,usableH)-94)*ar));
-  t.style.setProperty('--cw',pw+'px');
-  let ch=cap.getBoundingClientRect().height;
-  if(ch>84&&pw>r.width){
-   pw=Math.max(r.width,Math.min(pw,(usableH-ch-10)*ar));
-   t.style.setProperty('--cw',pw+'px');ch=cap.getBoundingClientRect().height;
-  }
+  if(!r.width||!r.height||!area.width)return;
+  const viewW=document.documentElement.clientWidth,viewH=window.innerHeight;
+  const head=Math.max(0,$('.header')?.getBoundingClientRect().bottom||0);
+  const pad=phone?7:10,foot=phone?52:11,gap=phone?8:12;
+  const maxD=phone?area.width-2*pad:Math.min(535,area.width*.46);
+  const cap=t.querySelector('.lw-details'),labelWidth=Math.min(area.width-2*pad,Math.max(250,maxD));
+  t.style.setProperty('--label-w',labelWidth+'px');t.classList.add('lw-measure');
+  const ch=Math.max(22,Math.ceil(cap.getBoundingClientRect().height));
   t.classList.remove('lw-measure');
-  const ph=pw/ar,cx=r.left+r.width/2,cy=r.top+r.height/2;
-  const anchor=mode==='hover'||mode==='tap'||mode==='key';
-  const x=anchor?cx:area.left+area.width/2,y=anchor?cy:area.top+area.height/2;
-  let lo=Math.max(safeTop,area.top+8),hi=Math.min(viewH-10,area.bottom-8);
-  if(hi-lo<ph+ch){lo=safeTop;hi=viewH-10}
-  const px=clamp(x,Math.max(10,area.left+9)+pw/2,Math.min(viewW-10,area.right-9)-pw/2);
-  const py=clamp(y-ch/2,lo+ph/2,hi-ph/2-ch);
-  const dx=px-cx,dy=py-cy;
+  let lo=area.top+pad,hi=area.bottom-foot-ch-gap;
+  if(!phone){
+   const ceiling=head+10,floor=viewH-12-ch-gap;
+   if(Math.min(floor,hi)-Math.max(ceiling,lo)>Math.max(r.width*1.22,area.height*.58)){
+    lo=Math.max(ceiling,lo);hi=Math.min(floor,hi);
+   }else if(floor-ceiling>=r.width){
+    lo=ceiling;hi=floor;
+   }
+  }
+  const d=Math.floor(Math.min(maxD,hi-lo,viewW-12)),half=d/2;
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const follow=!phone&&(mode==='hover'||mode==='tap'||mode==='key');
+  const x=follow?cx:area.left+area.width/2,y=follow?cy:(lo+hi)/2;
+  const edge=Math.max(half,cap.scrollWidth>labelWidth?labelWidth/2:0);
+  const px=clamp(x,Math.max(6,area.left+pad)+edge,Math.min(viewW-6,area.right-pad)-edge);
+  const py=clamp(y,lo+half,hi-half),dx=px-cx,dy=py-cy;
+  t.style.setProperty('--grow',((r.width-d)/2)+'px');
   t.style.setProperty('--dx',dx+'px');t.style.setProperty('--dy',dy+'px');
-  t.style.setProperty('--ch',ph+'px');t.style.setProperty('--cy',(dy+ph/2-1)+'px');
+  t.style.setProperty('--cy',(dy+half+gap)+'px');
+  t.style.setProperty('--diam',d+'px');
+  bodies[active].focus={x:px,y:py,r:half};
+ }
+ // The foreground reflection moves farther than the suspended image. No pixel warping.
+ function aimLight(i,clientX,clientY){
+  const b=bodies[i],p=b.focus;
+  if(!p||!Number.isFinite(clientX)||!Number.isFinite(clientY)||still)return;
+  const u=clamp((clientX-p.x)/p.r,-1,1),v=clamp((clientY-p.y)/p.r,-1,1);
+  const style=b.print.style;
+  style.setProperty('--light-angle',(u*10-v*6).toFixed(2)+'deg');
+  style.setProperty('--shine-x',(3*u).toFixed(2)+'%');
+  style.setProperty('--shine-y',(2.6*v).toFixed(2)+'%');
+  style.setProperty('--inside-x',(-u*1.08).toFixed(2)+'%');
+  style.setProperty('--inside-y',(-v*.9).toFixed(2)+'%');
+ }
+ function resetLight(b){
+  if(!b.focus)return;
+  b.focus=null;
+  for(const name of ['--light-angle','--shine-x','--shine-y','--inside-x','--inside-y'])b.print.style.removeProperty(name);
  }
  function close(){
   if(active>=0){
-   const t=tiles[active],b=bodies[active];t.classList.add('lw-return');
+   const t=tiles[active],b=bodies[active];t.classList.add('lw-return');resetLight(b);
    clearTimeout(b.returning);
-   b.returning=setTimeout(()=>{t.classList.remove('lw-return');b.returning=0},390);
+   b.returning=setTimeout(()=>{t.classList.remove('lw-return');b.returning=0},580);
    t.classList.remove('is-live','is-tapped');t.setAttribute('aria-expanded','false');
    room.classList.remove('has-focus');
    if(reader){reader.hidden=true;reader.innerHTML=''}
@@ -811,7 +836,7 @@ const labWall=(()=>{
   const t=tiles[i];position();
   t.classList.toggle('is-tapped',kind==='tap');
   t.classList.add('is-live');t.setAttribute('aria-expanded','true');
-  if(phone)displayPhoto(i);updateButtons();
+  if(phone)mobileActions(i);updateButtons();
  }
  function step(dir,kind='browse'){
   const i=last<0?(dir>0?0:photos.length-1):(last+dir+photos.length)%photos.length;
@@ -875,14 +900,14 @@ const labWall=(()=>{
     // Move the actual image box on the device pixel grid. No rotating or scaling a cached texture.
     if(active<0)for(let i=0;i<bodies.length;i++){
      if(!inSheet(i))continue;
-     const b=bodies[i];b.time+=dt;
+     const b=bodies[i];if(b.returning)continue;b.time+=dt;
      const p=pose(i,b.time,width,true,0,0);
      placePhone(i,width,p.dx*.65,p.dy*.64);
     }
     raf=requestAnimationFrame(draw);return;
    }
    const positions=bodies.map((b,i)=>{
-    if(i!==active&&!b.returning)b.time+=dt;
+    if(i!==active&&i!==pending&&!b.returning)b.time+=dt;
     b.camX+=(lookX-b.camX)*spring;b.camY+=(lookY-b.camY)*spring;
     return pose(i,b.time,width,mobile,b.camX,b.camY);
    });
@@ -890,7 +915,7 @@ const labWall=(()=>{
    const dpr=window.devicePixelRatio||1,snap=v=>Math.round(v*dpr)/dpr;
    for(let i=0;i<bodies.length;i++){
     const b=bodies[i],v=positions[i];
-    if(i===active||b.returning)continue;
+    if(i===active||i===pending||b.returning)continue;
     // Snap the moving image boundaries to physical pixels, keeping the photo at its rendered resolution.
     const [x,y,diam]=wide[i],radius=width*diam/200;
     const cx=width*x/100,cy=width*.0045*y;
@@ -949,7 +974,7 @@ const labWall=(()=>{
   root.classList.add('lw-ready');
   root.setAttribute('role','region');root.setAttribute('aria-label',tr('實驗室照片牆','Lab photo wall'));
   root.innerHTML=`<div class="lw-room" id="gallery">${light()}${photos.map(tile).join('')}<figure class="lw-reader" hidden aria-live="polite"></figure></div>
-  <div class="lw-footer"><span class="lw-hint">${icon('M4 3l6 17 2.5-7.5L20 10 4 3zM14 14l6 6')}<span class="lw-mouse">${tr('移到氣泡上查看合照與圖說','Hover over a bubble to see the photo and caption')}</span><span class="lw-touch">${tr('輕觸氣泡查看合照與圖說','Tap a bubble for the photo and caption')}</span></span>
+  <div class="lw-footer"><span class="lw-hint">${icon('M4 3l6 17 2.5-7.5L20 10 4 3zM14 14l6 6')}<span class="lw-mouse">${tr('滑鼠停留即可放大水球','Hover to enlarge a bubble')}</span><span class="lw-touch">${tr('輕觸即可放大水球','Tap a bubble to enlarge it')}</span></span>
   <div class="lw-controls"><span class="lw-number" aria-hidden="true">${tr(photos.length+' 張照片',photos.length+' photos')}</span>
   <button type="button" class="lw-prev" aria-label="${tr('上一張','Previous photo')}">${icon('M20 12H4m7-7-7 7 7 7')}</button>
   <button type="button" class="lw-play"></button>
@@ -970,7 +995,11 @@ const labWall=(()=>{
   freeze.onclick=()=>{stop();still=!still;freezeDrift();drift()};
   root.querySelector('.lw-prev').onclick=()=>pageOrPhoto(-1);
   root.querySelector('.lw-next').onclick=()=>pageOrPhoto(1);
-  room.onpointermove=e=>{if(!phone&&!still&&e.pointerType==='mouse')drift(e.clientX,e.clientY)};
+  room.onpointermove=e=>{
+   if(phone||still||e.pointerType!=='mouse')return;
+   drift(e.clientX,e.clientY);
+   if(active>=0&&mode==='hover')aimLight(active,e.clientX,e.clientY);
+  };
   room.onpointerleave=()=>{cancelHover();if(mode==='hover')close();drift()};
   room.onclick=e=>{if(e.target===room)stop()};
   tiles.forEach((t,i)=>{
@@ -978,13 +1007,20 @@ const labWall=(()=>{
    t.onpointermove=e=>{
     if(phone||e.pointerType!=='mouse'||timer||active===i||pending===i)return;
     cancelHover();pending=i;
-    dwell=setTimeout(()=>{if(!phone&&pending===i&&!timer)show(i,'hover')},115);
+    const {clientX,clientY}=e;
+    dwell=setTimeout(()=>{
+     if(!phone&&pending===i&&!timer){show(i,'hover');aimLight(i,clientX,clientY)}
+    },85);
    };
    t.onpointerleave=()=>{if(pending===i)cancelHover();if(mode==='hover'&&i===active)close()};
    t.onfocus=()=>{if(!phone&&t.matches(':focus-visible'))show(i,'key')};
    t.onblur=()=>{if(!phone&&mode==='key'&&active===i)close()};
    t.onclick=e=>{
-    if(phone){if(Date.now()>=slidUntil)show(i,e.detail===0?'key':'tap');return}
+    if(phone){
+     if(Date.now()<slidUntil)return;
+     if(active===i)stop();else show(i,e.detail===0?'key':'tap');
+     return;
+    }
     if((e.pointerType==='mouse'||!e.pointerType&&e.detail>0)&&matchMedia('(hover:hover)').matches){show(i,'hover');return}
     if(active===i&&(mode==='tap'||e.detail===0))stop();else show(i,e.detail===0?'key':'tap');
    };
@@ -1011,8 +1047,8 @@ const labWall=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();syncLoop()});
  window.addEventListener('resize',()=>{
   if(!room)return;
-  if(phone!==mobileMode()||phoneSample){stop();switchLayout()}
-  else if(phone){if(roomWidth!==room.getBoundingClientRect().width)layoutSheet()}
+  if(phone!==mobileMode()){stop();switchLayout()}
+  else if(phone){root.classList.toggle('lw-phone-sample',phoneSample&&!compactView.matches);if(roomWidth!==room.getBoundingClientRect().width){layoutSheet();position()}}
   else{roomWidth=0;position()}
  });
  window.addEventListener('scroll',()=>{if(!phone&&(pending>=0||active>=0))stop()},{passive:true});
