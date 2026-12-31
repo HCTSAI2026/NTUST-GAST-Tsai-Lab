@@ -238,10 +238,10 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 #labWall:not(.lw-ready){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,30%),1fr));gap:10px}
 #labWall:not(.lw-ready) img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
 #labWall .lw-room{position:relative;aspect-ratio:20/9;width:100%;isolation:isolate;touch-action:pan-y pinch-zoom}
-/* The film and caustics have their own transparent layers. The photos stay flat. */
+/* The diffuse background, original photo and reflected light stay on separate layers. */
 #labWall .lw-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:linear-gradient(143deg,#cbf0fe,#edfaff 50%,#bde8fb);border-radius:18px}
 #labWall .lw-room-art{position:absolute;inset:-1.7%;transition:transform .62s ease-out}
-#labWall .lw-room-art::before{content:"";position:absolute;inset:0;background:url('./assets/gel-air-01.webp') center/cover no-repeat}
+#labWall .lw-room-art::before{content:"";position:absolute;inset:0;background:url('./assets/gel-air-01.webp') center/cover no-repeat;filter:saturate(.74) brightness(1.012)}
 #labWall.lw-phone .lw-room-art::before{width:134%;height:74.62687%;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(90deg);background-size:116% 100%}
 #labWall .lw-mote{position:absolute;left:var(--sx);top:var(--sy);width:var(--sz);aspect-ratio:1;display:block;border-radius:50%;background:url('./assets/gel-film-01.webp') center/contain no-repeat;box-shadow:inset 0 0 0 1px #fff8,0 1px 3px #4a9fc72b;animation:lw-rise var(--rate) ease-in-out var(--start) infinite alternate}
 #labWall .lw-mote:nth-child(3n){opacity:.76}
@@ -253,36 +253,64 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 @keyframes lw-rise{0%{transform:translate(-62%,-15%) translateY(12px) rotate(-9deg)}100%{transform:translate(-32%,-88%) translateY(-13px) rotate(12deg)}}
 @keyframes lw-dust{0%,100%{opacity:0;transform:translate(0,18px)}42%{opacity:.98}100%{transform:translate(10px,-44px)}}
 #labWall button.lw-tile{display:block;appearance:none;overflow:visible;margin:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;height:auto;min-width:0;padding:0;border:0;border-radius:50%;outline:0;background:transparent;transform:translate(-50%,-50%);z-index:var(--layer);cursor:zoom-in;touch-action:pan-y pinch-zoom}
-/* Radius, photo and surface lighting share one square box, even mid-transition. */
+/* All layers share the same circular aperture, even while a bubble expands. */
 #labWall .lw-shift,#labWall .lw-float,#labWall .lw-print,#labWall .lw-film,#labWall .lw-glass{position:absolute;inset:0;display:block;pointer-events:none;border-radius:50%}
 #labWall .lw-shift{transition:opacity .54s ease}
 #labWall .lw-print{
-  isolation:isolate;background:transparent;
-  box-shadow:inset 0 0 0 .8px #ffffffc7,0 2px 3px #4988ae24,3px 12px 19px -9px #236a9a52;
+ isolation:isolate;overflow:hidden;
+ box-shadow:0 2px 4px #4988ae26,3px 13px 21px -9px #236a9a59;
 }
-#labWall .lw-glass{z-index:1;background:url('./assets/lab-meniscus-01.webp') center/contain no-repeat;transform:rotate(var(--light-angle,0deg));transition:transform .55s ease-out}
-#labWall .lw-glass::before,#labWall .lw-glass::after{content:"";position:absolute;border-radius:50%;inset:0}
-#labWall .lw-glass::before{background:radial-gradient(ellipse 47% 38% at 35% 16%,#fff6,transparent 77%),radial-gradient(ellipse 60% 43% at 68% 85%,#38d7ff44,transparent 66%);animation:lw-sheen var(--flow) ease-in-out var(--lag) alternate infinite}
-#labWall .lw-glass::after{background:radial-gradient(ellipse 55% 36% at 60% 98%,#efffffaa,transparent 55%);opacity:.46}
-#labWall .lw-print::before,#labWall .lw-print::after{content:"";display:block;position:absolute;inset:0;border-radius:50%;pointer-events:none}
-#labWall .lw-print::before{z-index:3;box-shadow:inset 0 0 0 1px #edfcff9c;background:
- radial-gradient(ellipse 10% 4% at 35% 13%,#fff9,transparent 97%),
- radial-gradient(ellipse 22% 13% at 66% 86%,#b4fbff69,transparent),
- radial-gradient(closest-side,transparent 71%,#2ca2dc0a 82%,#49bde11e 90%,#efffff25 96%,#ffffff8a);
- transform:rotate(var(--light-angle,0deg));transition:transform .45s ease-out}
-#labWall .lw-print::after{z-index:4;background:
- radial-gradient(ellipse 3.1% 1.85% at 26% 17.4%,white 9%,#ffffffe6 38%,#ffffff40 68%,transparent 100%),
- radial-gradient(ellipse 9% 6% at 26% 17.4%,#fff9,transparent),
+#labWall .lw-film{
+ border-radius:0;z-index:1;filter:saturate(var(--chroma,.86)) contrast(.875) brightness(var(--lift,1.055));
+ transform:translate(var(--inside-x,0px),var(--inside-y,0px));transition:transform .53s ease-out
+}
+#labWall .lw-print canvas,#labWall .lw-print img{
+ display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--focus);
+ margin:0;max-width:none;opacity:1;user-select:none;pointer-events:none;transform:none;filter:none
+}
+#labWall .lw-print .lw-filled img{
+ inset:var(--photo-y) auto auto var(--photo-x);width:var(--photo-w);height:auto;object-fit:fill;
+ --window:linear-gradient(transparent calc(var(--clear-top) - 6%),black var(--clear-top),black var(--clear-end),transparent calc(var(--clear-end) + 6%));
+ -webkit-mask-image:var(--window);mask-image:var(--window)
+}
+#labWall .lw-glass{
+ z-index:2;background:url('./assets/lab-meniscus-02.webp') center/100% 100% no-repeat;
+ transform:rotate(var(--light-angle,0deg));transition:transform .55s ease-out
+}
+#labWall .lw-glass::before,#labWall .lw-glass::after,#labWall .lw-print::before,#labWall .lw-print::after{content:"";display:block;position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#labWall .lw-glass::before{
+ background:radial-gradient(ellipse 38% 27% at 38% 15%,#ffffff3d,transparent 73%),radial-gradient(ellipse 51% 32% at 64% 90%,#84dcfa33,transparent 71%);
+ animation:lw-sheen var(--flow) ease-in-out var(--lag) alternate infinite
+}
+#labWall .lw-glass::after{background:radial-gradient(ellipse 41% 12% at 47% 100%,#e8fcff99,transparent 87%)}
+#labWall .lw-print::before{z-index:3;background:
+ radial-gradient(closest-side,#cef4ff0c,#bbe6fa14 58%,#c8ecff22 85%,#a7dffc47 96%,#fff9 99.7%);
+ box-shadow:inset 0 0 0 1px #eaf9ffad
+}
+#labWall .lw-print::after{
+ z-index:4;background:
+ radial-gradient(ellipse 2.8% 1.65% at 26% 17.4%,white 9%,#ffffffe6 38%,#ffffff40 68%,transparent 100%),
+ radial-gradient(ellipse 8% 6% at 26% 17.4%,#fff9,transparent),
  radial-gradient(circle closest-side at 75% 83%,#fff 0%,#fff8 6%,transparent 15%);
- transform:rotate(var(--light-angle,0deg)) translate(var(--shine-x,0%),var(--shine-y,0%));transition:transform .44s ease-out;animation:lw-spark calc(var(--flow)*.82) ease-in-out var(--lag) infinite}
-@keyframes lw-sheen{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-@keyframes lw-spark{0%,100%{opacity:.47}52%{opacity:.95}}
-#labWall .lw-film{z-index:2;overflow:hidden;transform:translate(var(--inside-x,0px),var(--inside-y,0px));transition:transform .53s ease-out;
- -webkit-mask-image:radial-gradient(closest-side,#000 81%,#000e 88%,transparent 97%);mask-image:radial-gradient(closest-side,#000 81%,#000e 88%,transparent 97%)}
-#labWall .lw-print img{display:block;position:absolute;margin:0;max-width:none;top:var(--photo-y);left:var(--photo-x);width:var(--photo-w);height:auto;opacity:1;user-select:none;pointer-events:none;transform:none;filter:none;
- -webkit-mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 89% at 50% var(--focus),#000 var(--edge),transparent 100%);
- -webkit-mask-composite:source-in;
- mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 89% at 50% var(--focus),#000 var(--edge),transparent 100%);mask-composite:intersect}
+ transform:rotate(var(--light-angle,0deg)) translate(var(--shine-x,0%),var(--shine-y,0%));transition:transform .44s ease-out;
+ animation:lw-spark calc(var(--flow)*.82) ease-in-out var(--lag) infinite
+}
+#labWall .lw-portrait .lw-glass{
+ -webkit-mask-image:radial-gradient(closest-side,#0004 74%,#0007 84%,#000 95%);
+ mask-image:radial-gradient(closest-side,#0004 74%,#0007 84%,#000 95%)
+}
+#labWall .lw-portrait .lw-print::before{background:
+ radial-gradient(ellipse 19% 63% at -4% 50%,#d6f7ff,#83c5eb88 79%,transparent 97%),
+ radial-gradient(ellipse 19% 63% at 104% 50%,#d6f7ff,#83c5eb88 79%,transparent 97%),#cdeeff12
+}
+#labWall .lw-portrait .lw-print::after{background:radial-gradient(ellipse 4% 2% at 41% 7%,white,transparent)}
+@keyframes lw-sheen{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes lw-spark{0%,100%{opacity:.4}52%{opacity:.91}}
+#labWall .lw-print .lw-sun{z-index:4;opacity:.84;object-position:center;border-radius:50%}
+#labWall .lw-portrait .lw-sun,#labWall .lw-wide-group .lw-sun{
+ -webkit-mask-image:radial-gradient(closest-side,transparent 52%,#0003 69%,#000 91%);
+ mask-image:radial-gradient(closest-side,transparent 52%,#0003 69%,#000 91%)
+}
 #labWall .lw-tile:focus-visible{outline:2px solid var(--ocean);outline-offset:4px}
 #labWall .lw-tile.is-live{z-index:32;cursor:default}
 #labWall .lw-tile.lw-return{z-index:28}
@@ -667,11 +695,11 @@ const labWall=(()=>{
   [34.4,23.4,51],[75.8,46,37],[25.1,61,38],[67.1,80.8,39.4],
   [34.5,24,51],[73.8,51.2,40],[33,77.4,46]
  ];
- // Width relative to the bubble, vertical centre, and clear band on the source photograph.
+ // Fit the group across the equator. The third and fourth values bound the unprojected band.
  const films=[
-  [92,.506,31,90],[90,.628,35,84],[92,.469,19,85],[104,.496,27,79],
-  [88,.612,42,82],[99,.491,32,77],[101,.571,35,79],[92,.455,24,77],
-  [91,.473,27,79],[75,.55,22,88],[91,.468,24,78]
+  [97,.525,30,95],[96,.631,42,88],[96,.463,10,84],[111,.47,22,69],
+  [95,.595,44,77],[105,.488,30,74],[104,.557,40,75],[98,.42,16,73],
+  [95,.465,24,76],[74,.546,13,93],[97,.44,9,69]
  ];
  const compactView=matchMedia('(max-width:710px)');
  const phoneSample=new URLSearchParams(location.search).get('gallery')==='phone';
@@ -732,11 +760,83 @@ const labWall=(()=>{
  const nativeSizes=[[1706,960],[1477,1108],[1477,1108],[1477,1108],[1477,1108],[1280,960],[1479,1109],[960,720],[1066,800],[800,1067],[1067,800]];
  const ratio=i=>nativeSizes[i][0]/nativeSizes[i][1];
  const label=(b,s)=>{b.setAttribute('aria-label',s);b.title=s};
+ // Draw only once per load. Below the native photo, project the edges of the same scene
+ // onto the two curved caps. The group's band has a 1:1 mapping, including both sides.
+ function transmit(photo,canvas,i){
+  const [diam,focus,upper,lower]=films[i],scale=diam/100,span=scale/ratio(i);
+  const a=upper/100,b=lower/100;
+  const n=480,sw=Math.round(n*scale),sh=Math.round(n*span);
+  const bw=26,bh=Math.round(bw/ratio(i));
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  if(!ctx)return false;
+  canvas.width=sw;canvas.height=sh+bh;
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(photo,0,0,sw,sh);
+  ctx.drawImage(photo,0,sh,bw,bh);
+  const input=ctx.getImageData(0,0,sw,sh+bh).data;
+  canvas.width=canvas.height=n;
+  const out=ctx.createImageData(n,n),pixels=out.data;
+  const toA=2*span*(focus-a),toB=2*span*(b-focus);
+  const ramp=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  const stride=sw*4;
+  for(let row=0,k=0;row<n;row++){
+   const y=(2*row+1)/n-1,high=y<0,dy=Math.abs(y);
+   const start=high?toA:toB,safe=high?a:1-b,free=Math.max(.001,1-start);
+   const p=Math.max(0,dy-start)/free,axis=ramp(p*1.4);
+   const ratioY=free/(2*span*safe);
+   const f=ratioY*p/(1+(ratioY-1)*p);
+   // The cake touches the bottom of the 16:9 shot. Let the tabletop reflect back at this pole.
+   const mirror=!high&&i===0;
+   const d=mirror?Math.min(dy,2*span*(1-focus))-.156*ramp((dy-.51)/.41):p?start+2*span*safe*f:dy;
+   for(let col=0;col<n;col++,k+=4){
+    const x=(2*col+1)/n-1,rr=x*x+y*y;
+    if(rr>1.09)continue;
+    const z=Math.sqrt(Math.max(1-rr,0));
+    const u=.5+x/(2*scale)*(1+axis*(.09+.32*p));
+    const v=focus+(high?-1:1)*(d+(1-z)*x*x*axis*.20)/(2*span);
+    const blur=Math.max(ramp((Math.abs(u-.5)-.49)/.05),ramp((rr-.78)/.24)*.78,
+                        mirror?ramp((dy-.51)/.13):ramp((p-.22)/.74)*.86);
+    const su=clamp(u,0,.99999),sv=clamp(v,0,.99999);
+    const xx=su*(sw-1),yy=sv*(sh-1),cx=xx|0,cy=yy|0,fx=xx-cx,fy=yy-cy;
+    const mx=su*(bw-1),my=sv*(bh-1),bx=mx|0,by=my|0,ax=mx-bx,ay=my-by;
+    for(let c=0,j=cy*stride+cx*4,h=(sh+by)*stride+bx*4;c<3;c++,j++,h++){
+     const near=((1-fx)*input[j]+fx*input[j+4])*(1-fy)+((1-fx)*input[j+stride]+fx*input[j+stride+4])*fy;
+     const far=((1-ax)*input[h]+ax*input[h+4])*(1-ay)+((1-ax)*input[h+stride]+ax*input[h+stride+4])*ay;
+     pixels[k+c]=near+(far-near)*blur;
+    }
+    pixels[k+3]=255;
+   }
+  }
+  ctx.putImageData(out,0,0);
+  return true;
+ }
+ // Cache the decorative caps across language changes. The original img always supplies the faces.
+ const surfaces=new Map();
+ function fitGlass(tile,i){
+  if(!window.HTMLCanvasElement)return;
+  const film=tile.querySelector('.lw-film'),photo=film.querySelector('img');
+  if(ratio(i)<1)tile.classList.add('lw-portrait');
+  if([2,7,10].includes(i))tile.classList.add('lw-wide-group');
+  function fill(){
+   if(!photo.isConnected||!photo.naturalWidth)return;
+   let water=surfaces.get(i);
+   if(!water){
+    water=document.createElement('canvas');
+    water.setAttribute('aria-hidden','true');
+    try{if(!transmit(photo,water,i))return}
+    catch(e){return} // A restricted canvas still gets a full-bleed native photo.
+    surfaces.set(i,water);
+   }
+   film.prepend(water);
+   film.classList.add('lw-filled');
+  }
+  if(photo.complete)fill();else photo.addEventListener('load',fill,{once:true});
+ }
  function tile(g,i){
   const [x,y,w]=wide[i],[tx,ty,tw]=tall[i];
   const [size,focus,above,below]=films[i];
-  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--edge:${i===4?95:[1,2,9].includes(i)?89:81}%;--clear-top:${above}%;--clear-end:${below}%`;
-  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-glass" aria-hidden="true"></span><span class="lw-film"><img width="${nativeSizes[i][0]}" height="${nativeSizes[i][1]}" src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="${ratio(i)<1?'eager':'lazy'}" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span></span></span></span></button>`;
+  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--chroma:${[1,2,7,8,10].includes(i)?.79:.87};--lift:${[1,3,7,8].includes(i)?1.085:1.045};--clear-top:${above}%;--clear-end:${below}%`;
+  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-glass" aria-hidden="true"></span><canvas class="lw-sun" width="1" height="1" aria-hidden="true"></canvas><span class="lw-film"><img width="${nativeSizes[i][0]}" height="${nativeSizes[i][1]}" src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="${ratio(i)<1?'eager':'lazy'}" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span></span></span></span></button>`;
  }
  function light(){
   const points=[[7,70,4.7],[19,14,1.9],[30,51,2.9],[53,11,2.2],[56,81,3.9],[72,45,1.6],[80,16,3.7],[96,50,2.5],[12,85,1.6],[41,87,1.5],[64,91,1.9],[4,12,1.4],[83,92,2.9],[16,53,1.3],[32,12,2],[50,88,2.2],[70,9,1.1],[54,28,1.05],[81,50,2.15],[59,39,1.15],[27,93,1.2]];
@@ -781,13 +881,14 @@ const labWall=(()=>{
   t.style.setProperty('--dx',dx+'px');t.style.setProperty('--dy',dy+'px');
   t.style.setProperty('--cy',(dy+half+gap)+'px');
   t.style.setProperty('--diam',d+'px');
-  bodies[active].focus={x:px,y:py,r:half};
+  bodies[active].focus={x:px,y:py,r:half,u:(px-area.left)/area.width-.5,v:(py-area.top)/area.height-.5};
  }
  // The foreground reflection moves farther than the suspended image. No pixel warping.
  function aimLight(i,clientX,clientY){
   const b=bodies[i],p=b.focus;
   if(!p||!Number.isFinite(clientX)||!Number.isFinite(clientY)||still)return;
   const u=clamp((clientX-p.x)/p.r,-1,1),v=clamp((clientY-p.y)/p.r,-1,1);
+  b.lampX=u;b.lampY=v;
   const style=b.print.style;
   style.setProperty('--light-angle',(u*10-v*6).toFixed(2)+'deg');
   style.setProperty('--shine-x',(3*u).toFixed(2)+'%');
@@ -797,7 +898,7 @@ const labWall=(()=>{
  }
  function resetLight(b){
   if(!b.focus)return;
-  b.focus=null;
+  b.focus=null;b.lampX=b.lampY=0;
   for(const name of ['--light-angle','--shine-x','--shine-y','--inside-x','--inside-y'])b.print.style.removeProperty(name);
  }
  function close(){
@@ -885,11 +986,94 @@ const labWall=(()=>{
   p.forEach((a,i)=>{states[i].dx=a.x-width*wide[i][0]/100;states[i].dy=a.y-height*wide[i][1]/100});
   return states;
  }
+ // Pre-project three sizes of sphere. Wave coordinates curve with the normal of the
+ // water, and pack more tightly at a grazing angle. No photo pixels enter this pass.
+ const ripples=new Map(),sine=Float32Array.from({length:1024},(_,n)=>Math.sin(n*Math.PI/512));
+ function waveSkin(n){
+  if(ripples.has(n))return ripples.get(n);
+  const count=n*n;
+  const offsets=new Uint32Array(count),field=new Int16Array(count*8);
+  const smooth=t=>t<0?0:t>1?1:t*t*(3-2*t);
+  let end=0,len=0;
+  for(let j=0;j<n;j++)for(let k=0;k<n;k++){
+   const x=(k+.5)*2/n-1,y=(j+.5)*2/n-1,r2=x*x+y*y;
+   if(r2>=1)continue;
+   const z=Math.sqrt(1-r2),r=Math.sqrt(r2);
+   const alpha=smooth((.997-r)*23)*Math.max(smooth((Math.abs(y)-.27)*3.2)*smooth((r-.38)*3.8),.67*smooth((r-.84)*9));
+   if(alpha<.005)continue;
+   const u=x*(1.46-.51*z),v=(y>0?1:-1)*(1-z+.21*Math.abs(y))+.055*x;
+   offsets[len++]=(j*n+k)*4;
+   field[end++]=x*1000;
+   field[end++]=y>0?1:-1;
+   field[end++]=255*alpha;
+   field[end++]=163*(11*u+30*v+1.7*Math.sin(3*u+6*v));
+   field[end++]=163*(-16*u+44*v+2*Math.cos(6*u-5*v));
+   field[end++]=163*(26*u+19*v+1.2*Math.cos(8*u+5*v));
+   field[end++]=163*(12*u-17*v+1.8*Math.sin(7*u+2*v));
+   field[end++]=163*(29*u+62*v+1.3*Math.sin(7*u+9*v));
+  }
+  const skin={field,offsets,len};
+  ripples.set(n,skin);
+  return skin;
+ }
+ // Counter-propagating waves produce narrow light lines, bright at their intersections.
+ // Their phases depend on the floating centre, the moving light and the viewing direction.
+ function shimmer(ctx,n,i,t,x,y,u,v){
+  const {field,offsets,len}=waveSkin(n);
+  const patch=ripples.get(n),frame=patch.frame||(patch.frame=ctx.createImageData(n,n)),d=frame.data;
+  const p=i*2.413+t*(1.04+.036*(i%5));
+  const lx=x*.79+u*.63,ly=y*.84+v*.47;
+  const a=0|(p*1.55+lx*3.7+ly*2)*163;
+  const b=0|(-p*1.21+ly*4.8-lx*1.6)*163;
+  const c=0|(p*1.87+lx*2.4-ly*4)*163;
+  const e=0|(-p*1.42+ly*2.15+lx*1.3)*163;
+  const f=0|(p*2.22-lx*5.1+ly*3.2)*163;
+  const high=-.29+.32*Math.sin(p*.73+ly)+lx*.5;
+  const low=.24-.31*Math.cos(p*.59+lx)+ly*.26-lx*.38;
+  for(let j=0,k=0;j<len;j++){
+   const xx=field[k++]*.001,side=field[k++],amp=field[k++];
+   const w1=sine[(field[k++]+a)&1023],w2=sine[(field[k++]+b)&1023];
+   const w3=sine[(field[k++]+c)&1023],w4=sine[(field[k++]+e)&1023],w5=sine[(field[k++]+f)&1023];
+   const dx=xx-(side<0?high:low),illum=.29+.71/(1+6.5*dx*dx);
+   const crest=w1+.62*w2+.39*w3+.25*w5,gather=w4+.66*w3-.34*w2+.18*w5;
+   const wave=1/(1+54*crest*crest),point=1/(1+19*gather*gather);
+   const glow=illum*(wave*(.44+1.85*point)+point*(.175+.44*wave)+.083/(1+2.4*crest*crest));
+   const idx=offsets[j];
+   d[idx]=175+glow*150;d[idx+1]=239+glow*45;d[idx+2]=255;d[idx+3]=amp*glow;
+  }
+  ctx.putImageData(frame,0,0);
+ }
+ // Small spheres are staggered over successive animation frames. Only the visible sheet
+ // is animated. Swapping the light buffer resolution never scales down the photo itself.
+ let waveTime=0;
+ function glint(i,dt){
+  const b=bodies[i];
+  if(!b.light)return;
+  const open=i===active,back=active>=0&&!open;
+  const [x,y]=phone?tall[i]:wide[i];
+  const nx=open&&b.focus?b.focus.u:(x-50)/90+(b.offsetX||0)*11;
+  const ny=open&&b.focus?b.focus.v:(y-50)/90+(b.offsetY||0)*9;
+  const ease=1-Math.exp(-dt*5);
+  b.u+=(nx-b.u)*ease;b.v+=(ny-b.v)*ease;
+  b.aimX+=((b.lampX||0)-b.aimX)*ease;b.aimY+=((b.lampY||0)-b.aimY)*ease;
+  const hz=back?11:open?30:24;
+  const tick=Math.floor(waveTime*hz+i*.38);
+  const size=open?384:(i===0||phone&&i%4===0)?192:128;
+  if(tick===b.lastTick&&b.size===size)return;
+  b.lastTick=tick;
+  if(b.size!==size)b.light.canvas.width=b.light.canvas.height=b.size=size;
+  shimmer(b.light,size,i,waveTime*.89,b.u,b.v,b.aimX,b.aimY);
+ }
+ function addLight(b){
+  const ctx=b.tile.querySelector('.lw-sun')?.getContext?.('2d');
+  if(!ctx)return;
+  b.light=ctx;b.u=b.v=b.aimX=b.aimY=0;
+ }
  function draw(time){
   raf=0;
   if(still||document.hidden||!visible||!room)return;
   const dt=prevTime?Math.max(0,Math.min(.085,(time-prevTime)/1000)):0;
-  prevTime=time;
+  prevTime=time;waveTime+=dt;
   const spring=1-Math.exp(-dt*4.6);
   lookX+=(targetX-lookX)*spring;lookY+=(targetY-lookY)*spring;
   const mobile=phone;
@@ -902,8 +1086,10 @@ const labWall=(()=>{
      if(!inSheet(i))continue;
      const b=bodies[i];if(b.returning)continue;b.time+=dt;
      const p=pose(i,b.time,width,true,0,0);
+     b.offsetX=p.dx*.65/width;b.offsetY=p.dy*.64/width;
      placePhone(i,width,p.dx*.65,p.dy*.64);
     }
+    for(let i=0;i<bodies.length;i++)if(inSheet(i)&&(active<0||active===i))glint(i,dt);
     raf=requestAnimationFrame(draw);return;
    }
    const positions=bodies.map((b,i)=>{
@@ -915,6 +1101,7 @@ const labWall=(()=>{
    const dpr=window.devicePixelRatio||1,snap=v=>Math.round(v*dpr)/dpr;
    for(let i=0;i<bodies.length;i++){
     const b=bodies[i],v=positions[i];
+    b.offsetX=v.dx/width;b.offsetY=v.dy/width;glint(i,dt);
     if(i===active||i===pending||b.returning)continue;
     // Snap the moving image boundaries to physical pixels, keeping the photo at its rendered resolution.
     const [x,y,diam]=wide[i],radius=width*diam/200;
@@ -958,6 +1145,7 @@ const labWall=(()=>{
   if(observer)observer.disconnect();
   for(const b of bodies)clearTimeout(b.returning);
   bodies=tiles.map(tile=>({tile,print:tile.querySelector('.lw-print'),camX:0,camY:0,time:0,returning:0}));
+  bodies.forEach(addLight);
   targetX=targetY=lookX=lookY=0;roomWidth=0;visible=true;
   if('IntersectionObserver' in window){
    observer=new IntersectionObserver(entries=>{
@@ -991,6 +1179,7 @@ const labWall=(()=>{
    }
   };
   setupFlight();switchLayout();setPlay(false);freezeDrift();
+  tiles.forEach(fitGlass);
   play.onclick=()=>{if(timer){stop();return}show(active<0?(phone?sheet*sheetSize:0):active,'play');setPlay(true)};
   freeze.onclick=()=>{stop();still=!still;freezeDrift();drift()};
   root.querySelector('.lw-prev').onclick=()=>pageOrPhoto(-1);
