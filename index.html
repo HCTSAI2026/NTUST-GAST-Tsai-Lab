@@ -238,40 +238,53 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 #labWall:not(.lw-ready){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,30%),1fr));gap:10px}
 #labWall:not(.lw-ready) img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
 #labWall .lw-room{position:relative;aspect-ratio:20/9;width:100%;isolation:isolate;touch-action:pan-y pinch-zoom}
-#labWall .lw-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:linear-gradient(165deg,#c2dafa,#f4fcff 56%,#b4d5ee)}
-#labWall .lw-room-art{position:absolute;inset:-1.15%;background:url('./assets/lab-space-blue.webp') center/100% 100% no-repeat;transition:transform .65s ease-out}
-#labWall .lw-room-art::after{content:"";position:absolute;inset:0;background:linear-gradient(175deg,#ecf6ff0d,#edf8ff20 80%,#e2f3ff40)}
-#labWall .lw-beam{position:absolute;left:50%;bottom:16.4%;width:28%;height:38%;transform:translateX(-50%);background:linear-gradient(to top,#b6eeff88,transparent 85%);clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);filter:blur(8px);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
-#labWall .lw-ripple{position:absolute;left:50%;top:83.8%;width:23%;aspect-ratio:6.7;border:1px solid #ecffffbd;border-radius:50%;box-shadow:0 0 10px #71d7ff80,inset 0 0 9px #a9dcffb3;animation:lw-emit 5s ease-out infinite both}
-#labWall .lw-ripple+ .lw-ripple{animation-delay:-2.5s}
-@keyframes lw-emit{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}32%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.51)}}
-#labWall .lw-dust{position:absolute;left:var(--sx);top:var(--sy);width:var(--sz);height:var(--sz);border-radius:100%;background:#fff;box-shadow:0 0 5px #fff,0 0 9px #4db9ff;animation:lw-dust var(--rate) ease-in-out var(--start) infinite both}
-@keyframes lw-dust{0%,100%{opacity:0;transform:translate3d(0,14px,0)}42%{opacity:.95}100%{transform:translate3d(var(--sx),-40px,0)}}
-#labWall .lw-tile{display:block;appearance:none;overflow:visible;margin:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;min-width:0;aspect-ratio:var(--aspect);padding:0;border:none;outline:0;background:transparent;transform:translate(-50%,-50%);z-index:var(--layer);cursor:zoom-in;transition:z-index 0s .36s;touch-action:pan-y pinch-zoom}
-#labWall .lw-tile::before{content:"";position:absolute;inset:-5px}
-#labWall .lw-shift,#labWall .lw-float,#labWall .lw-print{position:absolute;inset:0;display:block;pointer-events:none}
-#labWall .lw-shift{transition:opacity .34s}
-#labWall .lw-tile:not(.is-live):not(.lw-return) .lw-print{pointer-events:auto}
-#labWall .lw-tile[data-plane="far"] .lw-shift{opacity:.85}
-#labWall .lw-tile[data-plane="middle"] .lw-shift{opacity:.94}
-#labWall .lw-tile[data-plane="near"]:not(.is-live) .lw-print{box-shadow:0 0 0 1px white,0 0 0 4px #f3fbffd9,0 5px 2px 2px #648fb850,0 17px 30px -4px #153c7766,0 0 17px 4px #e9fcff92}
-#labWall .lw-print{border-radius:4px;transform:perspective(830px) rotateZ(var(--roll)) rotateY(var(--yaw)) rotateX(var(--pitch));transition:box-shadow .32s;box-shadow:0 0 0 1px #fff,0 0 0 3px #edfaffbd,0 3px 2px 2px #7ca2ca78,0 10px 22px #29528c47,0 0 16px 5px #effdff80}
-#labWall .lw-print::before{content:"";position:absolute;inset:-5px;border:1px solid #ffffffad;border-radius:7px;background:linear-gradient(135deg,#fff7,#dff6ff12 40%,#9cc4e055 65%,#fff5);z-index:-1}
-#labWall .lw-print img{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:contain;user-select:none;pointer-events:none;transform:none;filter:none}
+/* The film and caustics have their own transparent layers. The photos stay flat. */
+#labWall .lw-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:linear-gradient(143deg,#cbf0fe,#edfaff 50%,#bde8fb);border-radius:18px}
+#labWall .lw-room-art{position:absolute;inset:-1.7%;transition:transform .62s ease-out}
+#labWall .lw-room-art::before{content:"";position:absolute;inset:0;background:url('./assets/gel-air-01.webp') center/cover no-repeat}
+#labWall.lw-phone .lw-room-art::before{width:134%;height:74.62687%;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(90deg);background-size:116% 100%}
+#labWall .lw-mote{position:absolute;left:var(--sx);top:var(--sy);width:var(--sz);aspect-ratio:1;display:block;border-radius:50%;background:url('./assets/gel-film-01.webp') center/contain no-repeat;box-shadow:inset 0 0 0 1px #fff8,0 1px 3px #4a9fc72b;animation:lw-rise var(--rate) ease-in-out var(--start) infinite alternate}
+#labWall .lw-mote:nth-child(3n){opacity:.76}
+#labWall .lw-mote:nth-child(4n){animation-direction:alternate-reverse}
+#labWall .lw-mote:nth-child(5n){opacity:.58}
+#labWall.lw-phone .lw-mote{width:calc(var(--sz)*1.69)}
+#labWall.lw-phone .lw-mote:nth-child(n+14){display:none}
+#labWall .lw-dust{position:absolute;left:var(--sx);top:var(--sy);width:var(--sz);height:var(--sz);border-radius:100%;background:white;box-shadow:0 0 6px #fff;animation:lw-dust var(--rate) ease-in-out var(--start) infinite both}
+@keyframes lw-rise{0%{transform:translate(-62%,-15%) translateY(12px) rotate(-9deg)}100%{transform:translate(-32%,-88%) translateY(-13px) rotate(12deg)}}
+@keyframes lw-dust{0%,100%{opacity:0;transform:translate(0,18px)}42%{opacity:.98}100%{transform:translate(10px,-44px)}}
+#labWall button.lw-tile{display:block;appearance:none;overflow:visible;margin:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;height:auto;min-width:0;padding:0;border:0;border-radius:50%;outline:0;background:transparent;transform:translate(-50%,-50%);z-index:var(--layer);cursor:zoom-in;touch-action:pan-y pinch-zoom}
+#labWall .lw-shift,#labWall .lw-float,#labWall .lw-print,#labWall .lw-film{position:absolute;inset:0;display:block;pointer-events:none;border-radius:50%}
+#labWall .lw-shift{transition:opacity .26s ease}
+#labWall .lw-print{box-shadow:inset 0 0 0 .7px #ffffffbf,0 2px 4px #348cb522,0 13px 22px -11px #347ba632;background:transparent}
+#labWall .lw-print::before{content:"";position:absolute;inset:0;border-radius:50%;background:url('./assets/gel-film-01.webp') center/contain no-repeat;z-index:1;animation:lw-sheen var(--flow) ease-in-out var(--lag) alternate infinite}
+#labWall .lw-print::after{content:"";position:absolute;z-index:3;top:12.5%;left:9.5%;width:13%;aspect-ratio:1;background:radial-gradient(closest-side,#fff 3%,#ffffff5e 34%,transparent),radial-gradient(ellipse 9% 50%,#fff,transparent),radial-gradient(ellipse 50% 7%,#fff,transparent);transform:rotate(-12deg);animation:lw-spark calc(var(--flow)*.83) ease-in-out var(--lag) infinite}
+#labWall .lw-tile:nth-of-type(3n) .lw-print::after{top:77%;left:80%;width:10%}
+@keyframes lw-sheen{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+@keyframes lw-spark{0%,100%{opacity:.22}46%{opacity:.97}73%{opacity:.52}}
+#labWall .lw-film{z-index:2;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 83%,#000e 89%,transparent 98%);mask-image:radial-gradient(closest-side,#000 83%,#000e 89%,transparent 98%)}
+#labWall .lw-print img{display:block;position:absolute;margin:0;max-width:none;top:var(--photo-y);left:var(--photo-x);width:var(--photo-w);height:auto;opacity:1;user-select:none;pointer-events:none;transform:none;filter:none;
+ -webkit-mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 53% 88% at 50% var(--focus),#000 80%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 53% 88% at 50% var(--focus),#000 80%,transparent 100%);mask-composite:intersect}
+#labWall .lw-tile:focus-visible{outline:2px solid var(--ocean);outline-offset:4px}
+#labWall .lw-tile.is-live{z-index:30;cursor:default}
+#labWall .lw-room.has-focus .lw-tile:not(.is-live) .lw-shift{opacity:.52}
+#labWall:not(.lw-phone) .is-live .lw-print{inset:50% auto auto 50%;width:var(--cw);height:var(--ch);transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))!important;border-radius:10px 10px 0 0;background:#f9fcff;box-shadow:0 0 0 2px white,0 8px 22px -3px #12356870;}
+#labWall:not(.lw-phone) .is-live .lw-film{animation:lw-reveal .25s cubic-bezier(.2,.75,.21,1)}
+#labWall .is-live .lw-print::before,#labWall .is-live .lw-print::after{display:none}
+#labWall .is-live .lw-film,#labWall .is-live .lw-print img{-webkit-mask:none;mask:none;border-radius:inherit}
+#labWall .is-live .lw-print img{inset:0;width:100%;height:100%;object-fit:contain}
+#labWall .is-live .lw-details{visibility:visible;opacity:1;transition:opacity .16s .09s}
+#labWall .is-tapped .lw-print,#labWall .is-tapped .lw-details{pointer-events:auto;cursor:zoom-out}
+#labWall .lw-return .lw-film{animation:lw-return .26s ease-out}
+@keyframes lw-reveal{from{scale:.72;opacity:.48}to{scale:1;opacity:1}}
+@keyframes lw-return{from{opacity:.46}to{opacity:1}}
+#labWall .lw-room.lw-still *::before,#labWall .lw-room.lw-still *::after{animation-play-state:paused!important}
 #labWall .lw-details{position:absolute;box-sizing:border-box;display:block;left:50%;width:var(--cw,0px);top:50%;padding:12px 16px 13px;background:#f9fcfffc;text-align:left;color:#142b48;white-space:normal;font:400 13px/1.5 var(--sans);opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--dx,0px)),var(--cy,0px));pointer-events:none;border-radius:0 0 7px 7px;box-shadow:0 14px 24px #10377726,0 0 0 2px #ffffffdb;transition:opacity .15s;overflow-wrap:anywhere}
 #labWall .lw-tile:not(.is-live):not(.lw-measure) .lw-details{display:none}
 #labWall .lw-title{display:flex;align-items:baseline;gap:9px;font:600 clamp(14px,1.2vw,17px)/1.3 var(--sans);letter-spacing:-.015em;text-wrap:pretty}
 #labWall .lw-year{color:var(--ocean);font:500 12px/1.3 var(--mono);letter-spacing:.02em}
 #labWall .lw-note{display:block;color:#364f6c;margin-top:4px;text-wrap:pretty}
-#labWall .lw-tile.is-live{z-index:30;transition-delay:0s;cursor:default}
-#labWall .lw-room.has-focus .lw-tile:not(.is-live) .lw-shift{opacity:.49}
-#labWall .lw-tile.is-live .lw-shift{opacity:1}
-#labWall .is-live .lw-print,#labWall .lw-return .lw-print{transition:transform .38s cubic-bezier(.2,.78,.24,1),box-shadow .3s}
-#labWall .is-live .lw-print{transform:translate3d(var(--dx),var(--dy),0) scale(var(--zoom))!important;border-radius:2px 2px 0 0;box-shadow:0 0 0 1px white,0 8px 22px -3px #12356870}
-#labWall .is-live .lw-print::before{opacity:0}
-#labWall .is-live .lw-details{opacity:1;visibility:visible;transition-delay:.21s}
-#labWall .is-live:focus-visible .lw-print{outline:1px solid var(--accent);outline-offset:1px}
-#labWall .is-tapped .lw-print,#labWall .is-tapped .lw-details{pointer-events:auto;cursor:zoom-out}
 #labWall .lw-footer,#labWall .lw-controls,#labWall .lw-hint,#labWall .lw-footer button{display:flex;align-items:center}
 #labWall .lw-footer{justify-content:space-between;gap:12px;margin-top:10px;color:#536781;min-height:40px}
 #labWall .lw-hint{gap:8px;font-size:13px}
@@ -290,18 +303,11 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 @media(hover:hover){#labWall .lw-footer button:hover{background:#e9f4ff}}
 #labWall .lw-room.lw-still .lw-light *{animation-play-state:paused!important;transition:none}
 @media(max-width:940px) and (min-width:711px){#labWall .lw-number{display:none}}
-@media(max-width:940px){
- #labWall .lw-print{box-shadow:0 0 0 2px #ffffffe6,0 3px 2px 1px #7ca2ca63,0 6px 16px #23508f47}
- #labWall .lw-print::before{inset:-3px}
-}
 /* Small screens: the enlarged photograph is a separate image, never a composited scale-up. */
 #labWall .lw-tile[hidden],#labWall .lw-reader[hidden]{display:none!important}
 #labWall.lw-phone{margin-inline:-12px}
 #labWall.lw-phone.lw-phone-sample{width:min(366px,100%);margin-inline:auto}
 #labWall.lw-phone .lw-room{aspect-ratio:1/1.34;max-width:485px;margin-inline:auto}
-#labWall.lw-phone .lw-room-art{background-image:url('./assets/lab-space-portrait.webp')}
-#labWall.lw-phone .lw-beam{width:55%;height:28%}
-#labWall.lw-phone .lw-ripple{width:46%;top:83.2%}
 #labWall.lw-phone .lw-footer{display:flex;margin:9px auto 0;max-width:485px;gap:2px}
 #labWall.lw-phone .lw-hint{display:none}
 #labWall.lw-phone .lw-controls{width:100%;gap:0}
@@ -315,10 +321,6 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 #labWall.lw-phone .lw-footer .lw-play{padding:0 7px}
 #labWall.lw-phone .lw-footer .lw-freeze svg{display:none}
 #labWall.lw-phone .lw-tile{left:var(--tx);top:var(--ty);width:var(--tw);transform:none!important;transition:none;cursor:pointer}
-#labWall.lw-phone .lw-tile::before{inset:-2px}
-#labWall.lw-phone .lw-tile .lw-print{transform:none!important;transition:none;border-radius:4px;box-shadow:0 0 0 2px #fff,0 5px 16px #274b7954}
-#labWall.lw-phone .lw-tile[data-plane="near"] .lw-print{box-shadow:0 0 0 3px #fffffff0,0 10px 22px -4px #183e7470}
-#labWall.lw-phone .lw-tile .lw-shift{opacity:1;transition:none}
 #labWall.lw-phone .lw-tile .lw-details{display:none}
 #labWall.lw-phone .lw-tile:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 #labWall.lw-phone .lw-room.has-focus .lw-tile{visibility:hidden;pointer-events:none}
@@ -339,7 +341,7 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 #labWall.lw-phone .lw-room{container-type:inline-size}
 #labWall.lw-phone .lw-reader.lw-vertical img{max-height:min(88cqw,53svh)}
 @media(max-width:380px){#labWall.lw-phone .lw-controls button{min-width:34px}#labWall.lw-phone .lw-footer .lw-play span{display:none}#labWall.lw-phone .lw-reader .lw-title{font-size:14px}#labWall .lw-reader figcaption{padding:6px 9px 8px}}
-@media(prefers-reduced-motion:reduce){#labWall .lw-room *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#labWall .lw-room *,#labWall .lw-room *::before,#labWall .lw-room *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><a class="skip" href="#main">跳至主要內容 / Skip to content</a><div aria-hidden="true" class="progress" id="progress"></div>
@@ -650,25 +652,21 @@ const labWall=(()=>{
   ['來訪學者與團隊成員的合照。','A group portrait with a visiting researcher.'],
   ['與國際研究夥伴共進晚餐，延續研究交流。','The conversation continued over dinner with international colleagues.']
  ];
- // Optical centre (x, y), projected width in percent, yaw and roll in degrees.
+ // Centres and diameters in percent of the room. The same photos open at their native aspect ratios.
  const wide=[
-  [48.8,54.4,18.6, -3, 1.0],
-  [21.1,72.2,15.6, 14,-4.0],
-  [74.5,23.8,14.4,-16, 4.2],
-  [11.7,23.5,13.6, 16,-5.4],
-  [80.8,74.1,15.3,-14, 3.2],
-  [28.6,37.9,11.5, 10, 2.6],
-  [55.3,18.7,10.1, -8,-3.7],
-  [65.5,53.3, 8.9,-10,-3.8],
-  [39.4,14.2, 9.1,  5, 4.2],
-  [92.0,28.4, 7.1,-16, 3.8],
-  [37.3,84.4, 8.8,  7,-2.8]
+  [45.9,50.5,21.5],[21.7,73.6,14.8],[66.8,25,13.5],[10.4,31.2,13.8],[76.7,73,14.5],
+  [25.4,26.3,10.1],[88.5,31.6,10.8],[61.2,66.2,9.8],[38.1,14.1,8.25],[92.8,72.9,8.45],[34.6,83.2,8.3]
  ];
- // More room for group faces without changing the desktop depth effect.
  const tall=[
-  [36.5,17.5,58],[75.2,47.6,40],[25.2,56,40],[72,82.2,43],
-  [32,18.3,48],[76,48.1,39],[25.6,59.7,40],[71.6,82.5,42],
-  [31,21,52],[78.5,50,32],[32,78,50]
+  [35,24.1,53],[76.5,46.8,36],[24,61.2,37],[63,81.4,38],
+  [34.4,23.4,51],[75.8,46,37],[25.1,61,38],[67.1,80.8,39.4],
+  [34.5,24,51],[73.8,51.2,40],[33,77.4,46]
+ ];
+ // Width relative to the bubble, vertical centre, and clear band on the source photograph.
+ const films=[
+  [92,.506,31,90],[91,.628,35,84],[92,.469,19,85],[104,.496,27,79],
+  [89,.612,42,82],[99,.491,32,77],[101,.571,35,79],[92,.455,24,77],
+  [91,.473,27,79],[83,.448,24,72],[91,.468,24,78]
  ];
  const compactView=matchMedia('(max-width:710px)');
  const phoneSample=new URLSearchParams(location.search).get('gallery')==='phone';
@@ -686,7 +684,7 @@ const labWall=(()=>{
   const t=tiles[i],[cx,cy,size]=tall[i];
   const dpr=window.devicePixelRatio||1;
   const snap=n=>Math.round(n*dpr)/dpr;
-  const w=snap(width*size/100),h=snap(w/ratio(i));
+  const w=snap(width*size/100),h=w;
   t.style.width=w+'px';t.style.height=h+'px';
   t.style.left=snap(cx*width/100+dx-w/2)+'px';
   t.style.top=snap(cy*width*.0134+dy-h/2)+'px';
@@ -732,13 +730,19 @@ const labWall=(()=>{
  const ratio=i=>i===0?1706/960:i===9?800/1067:4/3;
  const label=(b,s)=>{b.setAttribute('aria-label',s);b.title=s};
  function tile(g,i){
-  const [x,y,w,yaw,roll]=wide[i],[tx,ty,tw]=tall[i],ar=ratio(i);
-  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--aspect:${ar};--yaw:${yaw}deg;--roll:${roll}deg;--pitch:${(i%3-1)*3}deg;--layer:${Math.round(w)}`;
-  return `<button class="lw-tile" data-plane="${i<5?'near':i<7?'middle':'far'}" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}" aria-describedby="lw-note-${i}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><img src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="lazy" decoding="async" draggable="false"></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><span class="lw-note" id="lw-note-${i}">${esc(tr(...notes[i]))}</span></span></span></span></button>`;
+  const [x,y,w]=wide[i],[tx,ty,tw]=tall[i];
+  const [size,focus,above,below]=films[i];
+  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--clear-top:${above}%;--clear-end:${below}%`;
+  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}" aria-describedby="lw-note-${i}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-film"><img src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="lazy" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><span class="lw-note" id="lw-note-${i}">${esc(tr(...notes[i]))}</span></span></span></span></button>`;
  }
  function light(){
-  const specks=Array.from({length:28},(_,i)=>`<i class="lw-dust" style="--sx:${6+i*31%90}%;--sy:${10+i*47%84}%;--sz:${1+i%3}px;--rate:${5+(i*19%57)/10}s;--start:-${(i*27%93)/10}s"></i>`).join('');
-  return `<div class="lw-light" aria-hidden="true"><div class="lw-room-art"><i class="lw-beam"></i><i class="lw-ripple"></i><i class="lw-ripple"></i>${specks}</div></div>`;
+  const points=[[7,70,4.7],[19,14,1.9],[30,51,2.9],[53,11,2.2],[56,81,3.9],[72,45,1.6],[80,16,3.7],[96,50,2.5],[12,85,1.6],[41,87,1.5],[64,91,1.9],[4,12,1.4],[83,92,2.9],[16,53,1.3],[32,12,2],[50,88,2.2],[70,9,1.1],[54,28,1.05],[81,50,2.15],[59,39,1.15],[27,93,1.2]];
+  const specks=Array.from({length:28},(_,i)=>[6+i*31%90,10+i*47%84,1+i%3]);
+  const drops=points.concat(specks).map(([x,y,d],i)=>{
+   const small=i>=points.length;
+   return `<i class="${small?'lw-dust':'lw-mote'}" style="--sx:${x}%;--sy:${y}%;--sz:${d}${small?'px':'%'};--rate:${4.6+(i*19%57)/10}s;--start:-${(i*27%93)/10}s"></i>`;
+  }).join('');
+  return `<div class="lw-light" aria-hidden="true"><div class="lw-room-art">${drops}</div></div>`;
  }
  const clamp=(v,lo,hi)=>lo<=hi?Math.max(lo,Math.min(v,hi)):(lo+hi)/2;
  function position(){
@@ -767,7 +771,7 @@ const labWall=(()=>{
   const py=clamp(y-ch/2,lo+ph/2,hi-ph/2-ch);
   const dx=px-cx,dy=py-cy;
   t.style.setProperty('--dx',dx+'px');t.style.setProperty('--dy',dy+'px');
-  t.style.setProperty('--zoom',pw/r.width);t.style.setProperty('--cy',(dy+ph/2-1)+'px');
+  t.style.setProperty('--ch',ph+'px');t.style.setProperty('--cy',(dy+ph/2-1)+'px');
  }
  function close(){
   if(active>=0){
@@ -787,8 +791,14 @@ const labWall=(()=>{
   play.setAttribute('aria-pressed',String(on));label(play,word);
   if(on)timer=setInterval(()=>step(1,'play'),5200);
  }
- function stop(){if(timer)setPlay(false);close()}
+ let pending=-1,dwell=0;
+ function cancelHover(){
+  if(dwell)clearTimeout(dwell);
+  pending=-1;dwell=0;
+ }
+ function stop(){cancelHover();if(timer)setPlay(false);close()}
  function show(i,kind){
+  cancelHover();
   if(timer&&kind!=='play')setPlay(false);
   if(active!==i)close();
   active=last=i;mode=kind;
@@ -816,56 +826,36 @@ const labWall=(()=>{
  ];
  let bodies=[],prevTime=0,visible=true,observer,roomWidth=0;
  let targetX=0,targetY=0,lookX=0,lookY=0,lastMotion=null;
+ // Motion is calculated on the centres. Focused photos stay still while the rest drift around them.
  function pose(i,elapsed,width,mobile,cameraX,cameraY){
   const [rx,ry,period,phase,depth]=orbits[i];
-  const [,,,yaw,roll]=(mobile?tall:wide)[i];
-  const a=elapsed*(2*Math.PI/period)+phase;
-  const u=elapsed*(2*Math.PI/(period*1.38))+phase*1.6;
-  const z=elapsed*(2*Math.PI/(period*1.53))+phase*2.2;
-  const front=(depth+.35)/1.35,unit=width/(mobile?374:1200);
-  const swing=(mobile ? .44 : 1)*unit;
-  const glide=mobile?8:31;
-  // The Z translation is projected through an 850px lens. Each photo remains one rigid plane.
-  const travel=(mobile ? .74 : 1)*(.054+.073*front)*Math.sin(z);
-  const dx=swing*rx*(Math.sin(u)*.87+.13*Math.cos(2*a))+cameraX*glide*unit*depth;
-  const dy=swing*ry*(.89*Math.sin(a)+.11*Math.cos(u))+cameraY*glide*.49*unit*depth;
-  if(mobile)return {dx,dy};
-  const rz=roll+(1.5+1.15*front)*Math.sin(u+.55);
-  const ryaw=yaw+Math.cos(z+.8)*4.8-cameraX*depth*5;
-  const pitch=3.6*Math.sin(a-.55)+cameraY*depth*3.5;
-  return {dx,dy,rz,ryaw,pitch,z:850*travel};
+  const t=elapsed*2*Math.PI/period,amp=width/(mobile?1350:1560);
+  const dx=amp*rx*(.88*Math.sin(.74*t+phase*1.42)+.12*Math.cos(2*t+phase))+cameraX*width*.019*depth;
+  const dy=amp*ry*(.91*Math.sin(t+phase)+.09*Math.cos(.74*t+phase))+cameraY*width*.012*depth;
+  const scale=mobile?1:1+(.036+.023*depth)*Math.sin(.66*t+phase*2.2);
+  return {dx,dy,scale};
  }
- // Keep the projected glass plates apart, even at the nearest part of a loop.
- function spaceFrames(states,width,mobile){
-  const layout=mobile?tall:wide,height=width*(mobile?1.43:.45);
-  const gap=mobile?5:Math.max(6,width*.009);
-  const boxes=states.map((v,i)=>{
-   const [x,y,w]=layout[i],hw=width*w/200,hh=hw/ratio(i);
-   const roll=Math.abs(v.rz)*Math.PI/180;
-   const k=850/(850-v.z-hw*Math.abs(Math.sin(v.ryaw*Math.PI/180))-hh*.1);
-   return {x:width*x/100,y:height*y/100,hw,hh,
-    halfX:(hw+hh*roll)*k,halfY:(hh+hw*roll)*k};
+ function spaceFrames(states,width){
+  const height=width*.45,gap=width*.011;
+  const p=states.map(({dx,dy,scale},i)=>{
+   const [x,y,size]=wide[i];
+   return {x:width*x/100+dx,y:height*y/100+dy,r:width*size*scale/200};
   });
   for(let pass=0;pass<4;pass++){
-   for(let i=0;i<states.length;i++){
-    const u=states[i],b=boxes[i];
-    for(let j=i+1;j<states.length;j++){
-     const v=states[j],c=boxes[j];
-     const sx=b.x-c.x,sy=b.y-c.y;
-     const ex=b.halfX+c.halfX+gap-Math.abs(sx+u.dx-v.dx);
-     const ey=b.halfY+c.halfY+gap-Math.abs(sy+u.dy-v.dy);
-     if(ex<=0||ey<=0)continue;
-     // Keep neighbours on the same side of one another as they approach.
-     const across=Math.abs(sx)*(b.hh+c.hh)>Math.abs(sy)*(b.hw+c.hw);
-     const axis=across?'dx':'dy',dir=Math.sign(across?sx:sy);
-     const push=dir*Math.min(across?ex:ey,Math.min(ex,ey)*1.5);
-     const share=c.hw/(b.hw+c.hw);
-     u[axis]+=push*share;v[axis]-=push*(1-share);
+   for(let i=0;i<p.length;i++){
+    const a=p[i];
+    for(let j=i+1;j<p.length;j++){
+     const b=p[j],x=a.x-b.x,y=a.y-b.y,d=Math.hypot(x,y)||1;
+     const overlap=a.r+b.r+gap-d;
+     if(overlap<=0)continue;
+     const share=b.r/(a.r+b.r),fx=x*overlap/d,fy=y*overlap/d;
+     a.x+=fx*share;a.y+=fy*share;b.x-=fx*(1-share);b.y-=fy*(1-share);
     }
-    u.dx=clamp(u.dx,b.halfX+gap-b.x,width-b.x-b.halfX-gap);
-    u.dy=clamp(u.dy,b.halfY+gap-b.y,height-b.y-b.halfY-gap);
+    a.x=clamp(a.x,a.r+gap,width-a.r-gap);
+    a.y=clamp(a.y,a.r+gap,height-a.r-gap);
    }
   }
+  p.forEach((a,i)=>{states[i].dx=a.x-width*wide[i][0]/100;states[i].dy=a.y-height*wide[i][1]/100});
   return states;
  }
  function draw(time){
@@ -894,12 +884,12 @@ const labWall=(()=>{
     b.camX+=(lookX-b.camX)*spring;b.camY+=(lookY-b.camY)*spring;
     return pose(i,b.time,width,mobile,b.camX,b.camY);
    });
-   spaceFrames(positions,width,mobile);
+   spaceFrames(positions,width);
    for(let i=0;i<bodies.length;i++){
     const b=bodies[i],v=positions[i];
     if(i===active||b.returning)continue;
     b.tile.style.transform=`translate3d(calc(-50% + ${v.dx.toFixed(2)}px),calc(-50% + ${v.dy.toFixed(2)}px),0)`;
-    b.print.style.transform=`perspective(850px) translateZ(${v.z.toFixed(2)}px) rotateZ(${v.rz.toFixed(2)}deg) rotateY(${v.ryaw.toFixed(2)}deg) rotateX(${v.pitch.toFixed(2)}deg)`;
+    b.print.style.transform='scale('+v.scale.toFixed(4)+')';
    }
   }
   raf=requestAnimationFrame(draw);
@@ -951,7 +941,7 @@ const labWall=(()=>{
   root.classList.add('lw-ready');
   root.setAttribute('role','region');root.setAttribute('aria-label',tr('實驗室照片牆','Lab photo wall'));
   root.innerHTML=`<div class="lw-room" id="gallery">${light()}${photos.map(tile).join('')}<figure class="lw-reader" hidden aria-live="polite"></figure></div>
-  <div class="lw-footer"><span class="lw-hint">${icon('M4 3l6 17 2.5-7.5L20 10 4 3zM14 14l6 6')}<span class="lw-mouse">${tr('移到照片上查看圖說','Hover over a photo to see its story')}</span><span class="lw-touch">${tr('輕觸照片查看圖說','Tap for details')}</span></span>
+  <div class="lw-footer"><span class="lw-hint">${icon('M4 3l6 17 2.5-7.5L20 10 4 3zM14 14l6 6')}<span class="lw-mouse">${tr('移到氣泡上查看合照與圖說','Hover over a bubble to see the photo and caption')}</span><span class="lw-touch">${tr('輕觸氣泡查看合照與圖說','Tap a bubble for the photo and caption')}</span></span>
   <div class="lw-controls"><span class="lw-number" aria-hidden="true">${tr(photos.length+' 張照片',photos.length+' photos')}</span>
   <button type="button" class="lw-prev" aria-label="${tr('上一張','Previous photo')}">${icon('M20 12H4m7-7-7 7 7 7')}</button>
   <button type="button" class="lw-play"></button>
@@ -973,11 +963,16 @@ const labWall=(()=>{
   root.querySelector('.lw-prev').onclick=()=>pageOrPhoto(-1);
   root.querySelector('.lw-next').onclick=()=>pageOrPhoto(1);
   room.onpointermove=e=>{if(!phone&&!still&&e.pointerType==='mouse')drift(e.clientX,e.clientY)};
-  room.onpointerleave=()=>{if(mode==='hover')close();drift()};
+  room.onpointerleave=()=>{cancelHover();if(mode==='hover')close();drift()};
   room.onclick=e=>{if(e.target===room)stop()};
   tiles.forEach((t,i)=>{
-   t.onpointermove=e=>{if(!phone&&e.pointerType==='mouse'&&!timer&&active!==i)show(i,'hover')};
-   t.onpointerleave=()=>{if(mode==='hover'&&i===active)close()};
+   // Avoid opening every bubble the cursor crosses in transit.
+   t.onpointermove=e=>{
+    if(phone||e.pointerType!=='mouse'||timer||active===i||pending===i)return;
+    cancelHover();pending=i;
+    dwell=setTimeout(()=>{if(!phone&&pending===i&&!timer)show(i,'hover')},115);
+   };
+   t.onpointerleave=()=>{if(pending===i)cancelHover();if(mode==='hover'&&i===active)close()};
    t.onfocus=()=>{if(!phone&&t.matches(':focus-visible'))show(i,'key')};
    t.onblur=()=>{if(!phone&&mode==='key'&&active===i)close()};
    t.onclick=e=>{
@@ -1003,16 +998,16 @@ const labWall=(()=>{
   };
  }
  document.addEventListener('pointerdown',e=>{if(active>=0&&!root.contains(e.target))stop()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active>=0)stop()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(active>=0||pending>=0))stop()});
  document.addEventListener('focusin',e=>{if(active>=0&&!root.contains(e.target))stop()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();syncLoop()});
  window.addEventListener('resize',()=>{
   if(!room)return;
-  if(phone!==mobileMode()){stop();switchLayout()}
+  if(phone!==mobileMode()||phoneSample){stop();switchLayout()}
   else if(phone){if(roomWidth!==room.getBoundingClientRect().width)layoutSheet()}
   else{roomWidth=0;position()}
  });
- window.addEventListener('scroll',()=>{if(active>=0&&!phone)stop()},{passive:true});
+ window.addEventListener('scroll',()=>{if(!phone&&(pending>=0||active>=0))stop()},{passive:true});
  return {mount,siteMotion};
 })();
 function renderGallery(){
