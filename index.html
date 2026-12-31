@@ -263,13 +263,13 @@ html{scroll-padding-top:108px} section[id],#lab-life,#awards,#peopleGrid{scroll-
 @keyframes lw-spark{0%,100%{opacity:.22}46%{opacity:.97}73%{opacity:.52}}
 #labWall .lw-film{z-index:2;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 83%,#000e 89%,transparent 98%);mask-image:radial-gradient(closest-side,#000 83%,#000e 89%,transparent 98%)}
 #labWall .lw-print img{display:block;position:absolute;margin:0;max-width:none;top:var(--photo-y);left:var(--photo-x);width:var(--photo-w);height:auto;opacity:1;user-select:none;pointer-events:none;transform:none;filter:none;
- -webkit-mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 53% 88% at 50% var(--focus),#000 80%,transparent 100%);
+ -webkit-mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 122% at 50% var(--focus),#000 var(--edge),transparent 100%);
  -webkit-mask-composite:source-in;
- mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 53% 88% at 50% var(--focus),#000 80%,transparent 100%);mask-composite:intersect}
+ mask-image:linear-gradient(transparent,#000 var(--clear-top),#000 var(--clear-end),transparent),radial-gradient(ellipse 50.5% 122% at 50% var(--focus),#000 var(--edge),transparent 100%);mask-composite:intersect}
 #labWall .lw-tile:focus-visible{outline:2px solid var(--ocean);outline-offset:4px}
 #labWall .lw-tile.is-live{z-index:30;cursor:default}
 #labWall .lw-room.has-focus .lw-tile:not(.is-live) .lw-shift{opacity:.52}
-#labWall:not(.lw-phone) .is-live .lw-print{inset:50% auto auto 50%;width:var(--cw);height:var(--ch);transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))!important;border-radius:10px 10px 0 0;background:#f9fcff;box-shadow:0 0 0 2px white,0 8px 22px -3px #12356870;}
+#labWall:not(.lw-phone) .is-live .lw-print{inset:50% auto auto 50%!important;width:var(--cw);height:var(--ch);transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))!important;border-radius:10px 10px 0 0;background:#f9fcff;box-shadow:0 0 0 2px white,0 8px 22px -3px #12356870;}
 #labWall:not(.lw-phone) .is-live .lw-film{animation:lw-reveal .25s cubic-bezier(.2,.75,.21,1)}
 #labWall .is-live .lw-print::before,#labWall .is-live .lw-print::after{display:none}
 #labWall .is-live .lw-film,#labWall .is-live .lw-print img{-webkit-mask:none;mask:none;border-radius:inherit}
@@ -664,9 +664,9 @@ const labWall=(()=>{
  ];
  // Width relative to the bubble, vertical centre, and clear band on the source photograph.
  const films=[
-  [92,.506,31,90],[91,.628,35,84],[92,.469,19,85],[104,.496,27,79],
-  [89,.612,42,82],[99,.491,32,77],[101,.571,35,79],[92,.455,24,77],
-  [91,.473,27,79],[83,.448,24,72],[91,.468,24,78]
+  [92,.506,31,90],[90,.628,35,84],[92,.469,19,85],[104,.496,27,79],
+  [88,.612,42,82],[99,.491,32,77],[101,.571,35,79],[92,.455,24,77],
+  [91,.473,27,79],[75,.55,22,88],[91,.468,24,78]
  ];
  const compactView=matchMedia('(max-width:710px)');
  const phoneSample=new URLSearchParams(location.search).get('gallery')==='phone';
@@ -695,7 +695,7 @@ const labWall=(()=>{
    t.hidden=phone&&!inSheet(i);
    if(phone){
     if(!t.hidden)placePhone(i,roomWidth);
-    t.style.transform='';bodies[i].print.style.transform='';
+    t.style.transform='';bodies[i].print.style.inset='';bodies[i].inset='';
    }else{
     t.style.left=t.style.top=t.style.width=t.style.height='';
    }
@@ -732,7 +732,7 @@ const labWall=(()=>{
  function tile(g,i){
   const [x,y,w]=wide[i],[tx,ty,tw]=tall[i];
   const [size,focus,above,below]=films[i];
-  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--clear-top:${above}%;--clear-end:${below}%`;
+  const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--edge:${i===4?95:[1,2,9].includes(i)?89:81}%;--clear-top:${above}%;--clear-end:${below}%`;
   return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}" aria-describedby="lw-note-${i}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-film"><img src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="lazy" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><span class="lw-note" id="lw-note-${i}">${esc(tr(...notes[i]))}</span></span></span></span></button>`;
  }
  function light(){
@@ -885,11 +885,17 @@ const labWall=(()=>{
     return pose(i,b.time,width,mobile,b.camX,b.camY);
    });
    spaceFrames(positions,width);
+   const dpr=window.devicePixelRatio||1,snap=v=>Math.round(v*dpr)/dpr;
    for(let i=0;i<bodies.length;i++){
     const b=bodies[i],v=positions[i];
     if(i===active||b.returning)continue;
-    b.tile.style.transform=`translate3d(calc(-50% + ${v.dx.toFixed(2)}px),calc(-50% + ${v.dy.toFixed(2)}px),0)`;
-    b.print.style.transform='scale('+v.scale.toFixed(4)+')';
+    // Snap the moving image boundaries to physical pixels, keeping the photo at its rendered resolution.
+    const [x,y,diam]=wide[i],radius=width*diam/200;
+    const cx=width*x/100,cy=width*.0045*y;
+    const dx=snap(cx+v.dx)-cx,dy=snap(cy+v.dy)-cy;
+    b.tile.style.transform=`translate3d(calc(-50% + ${dx.toFixed(3)}px),calc(-50% + ${dy.toFixed(3)}px),0)`;
+    const inset=(radius-snap(radius*v.scale)).toFixed(3)+'px';
+    if(b.inset!==inset){b.print.style.inset=inset;b.inset=inset}
    }
   }
   raf=requestAnimationFrame(draw);
