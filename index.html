@@ -727,13 +727,15 @@ const labWall=(()=>{
  const fmt=n=>String(n).padStart(2,'0');
  const caption=g=>[g.year,tr(g.zh,g.title)].filter(Boolean).join(' ');
  const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
- const ratio=i=>i===0?1706/960:i===9?800/1067:4/3;
+ // Reserve each full image box before lazy loading, including the portrait whose top is above the clipping circle.
+ const nativeSizes=[[1706,960],[1477,1108],[1477,1108],[1477,1108],[1477,1108],[1280,960],[1479,1109],[960,720],[1066,800],[800,1067],[1067,800]];
+ const ratio=i=>nativeSizes[i][0]/nativeSizes[i][1];
  const label=(b,s)=>{b.setAttribute('aria-label',s);b.title=s};
  function tile(g,i){
   const [x,y,w]=wide[i],[tx,ty,tw]=tall[i];
   const [size,focus,above,below]=films[i];
   const style=`--x:${x}%;--y:${y}%;--w:${w}%;--tx:${tx}%;--ty:${ty}%;--tw:${tw}%;--layer:${Math.round(w)};--flow:${4.1+i*.32}s;--lag:-${(i*2.73)%7}s;--photo-x:${(100-size)/2}%;--photo-y:${(50-focus*size/ratio(i)).toFixed(2)}%;--photo-w:${size}%;--focus:${focus*100}%;--edge:${i===4?95:[1,2,9].includes(i)?89:81}%;--clear-top:${above}%;--clear-end:${below}%`;
-  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}" aria-describedby="lw-note-${i}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-film"><img src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="lazy" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><span class="lw-note" id="lw-note-${i}">${esc(tr(...notes[i]))}</span></span></span></span></button>`;
+  return `<button class="lw-tile" type="button" style="${style}" aria-expanded="false" aria-label="${esc(caption(g))}" aria-describedby="lw-note-${i}"><span class="lw-shift"><span class="lw-float"><span class="lw-print"><span class="lw-film"><img width="${nativeSizes[i][0]}" height="${nativeSizes[i][1]}" src="${esc(assetURL(g.img))}" alt="${esc(caption(g))}" loading="${ratio(i)<1?'eager':'lazy'}" decoding="async" draggable="false"></span></span><span class="lw-details"><span class="lw-title">${g.year?'<span class="lw-year">'+esc(g.year)+'</span>':''}${esc(tr(g.zh,g.title))}</span><span class="lw-note" id="lw-note-${i}">${esc(tr(...notes[i]))}</span></span></span></span></button>`;
  }
  function light(){
   const points=[[7,70,4.7],[19,14,1.9],[30,51,2.9],[53,11,2.2],[56,81,3.9],[72,45,1.6],[80,16,3.7],[96,50,2.5],[12,85,1.6],[41,87,1.5],[64,91,1.9],[4,12,1.4],[83,92,2.9],[16,53,1.3],[32,12,2],[50,88,2.2],[70,9,1.1],[54,28,1.05],[81,50,2.15],[59,39,1.15],[27,93,1.2]];
